@@ -1,0 +1,53 @@
+@startuml
+class SpritebatchExtension <<static>> {
+    + {static} Begin(spriteBatch:SpriteBatch, spriteBatchBeginState:SpriteBatchBeginState) : void
+    + {static} BeginDrawEnd(sb:SpriteBatch, task:DrawTask, gameTime:GameTime, state:SpriteBatchBeginState) : void
+    + {static} Draw(spriteBatch:SpriteBatch, texture:Texture2D, x:float, y:float, width:float, height:float, color:Color, angle:float) : void
+    + {static} Draw(spriteBatch:SpriteBatch, texture:Texture2D, location:Vector2, size:Vector2, color:Color, angle:float) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, scale:float, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, scale:Vector2, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, dest:Rectangle, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, x:int, y:int, height:int, width:int, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, x:float, y:float, height:float, width:float, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, scale:Vector2, color:Color, rotation:float, origin:Vector2) : void
+    + {static} DrawBox(spriteBatch:SpriteBatch, sprite:_Sprite, dest:Rectangle, scale:float, color:Color) : void
+    + {static} PutPixel(spriteBatch:SpriteBatch, x:float, y:float, color:Color) : void
+    + {static} PutPixel(spriteBatch:SpriteBatch, position:Vector2, color:Color) : void
+    + {static} PutPixel(spriteBatch:SpriteBatch, position:Vector2, color:Color, size:float) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, x1:float, y1:float, x2:float, y2:float, color:Color) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, x1:float, y1:float, x2:float, y2:float, color:Color, thickness:float) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point1:Vector2, point2:Vector2, color:Color) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point1:Vector2, point2:Vector2, color:Color, thickness:float) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point:Vector2, length:float, angle:float, color:Color) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point:Vector2, length:float, angle:float, color:Color, thickness:float) : void
+    + {static} DrawPolygon(spriteBatch:SpriteBatch, position:Vector2, points:List<Vector2>, color:Color, thickness:float) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, color:Color) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, color:Color, thickness:float) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, x:float, y:float, radius:float, sides:int, color:Color) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, x:float, y:float, radius:float, sides:int, color:Color, thickness:float) : void
+    + {static} DrawArc(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, startingAngle:float, radians:float, color:Color) : void
+    + {static} DrawArc(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, startingAngle:float, radians:float, color:Color, thickness:float) : void
+    + {static} DrawRectangle(sb:SpriteBatch, x:int, y:int, w:int, h:int, color:Color, thickness:float) : void
+    + {static} DrawRectangle(sb:SpriteBatch, begin:Point, end:Point, color:Color, thickness:float) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, rect:Rectangle, color:Color, thickness:float) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, rect:RectangleF, color:Color, thickness:float) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color, thickness:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:Rectangle, color:Color) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:Rectangle, color:Color, angle:float, origine:Vector2) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color, angle:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color, angle:float, origin:Vector2) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:RectangleF, color:Color, angle:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:RectangleF, color:Color, angle:float, origin:Vector2) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, x:float, y:float, w:float, h:float, color:Color) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, x:float, y:float, w:float, h:float, color:Color, angle:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, x:float, y:float, w:float, h:float, color:Color, angle:float, ox:float, oy:float) : void
+    + {static} DrawSpacing(spriteBatch:SpriteBatch, spacing:Spacing, rect:Rectangle, color:Color) : void
+    + {static} DrawSpacing(spriteBatch:SpriteBatch, spacing:Spacing, rect:RectangleF, color:Color) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, boundary:Rectangle, alignement:TextAlignement, style:TextStyle, color:Color, scale:float) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, boundary:Rectangle, color:Color, alignement:Anchor, scale:float, offset:Point?) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, boundary:Rectangle, color:Color, origin:Anchor, alignement:Anchor, scale:float, offset:Point?) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, pos:Vector2, color:Color, origin:Anchor, scale:float, offset:Vector2?) : void
+}
+@enduml

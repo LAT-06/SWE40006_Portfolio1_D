@@ -1,0 +1,10 @@
+@startuml
+class SpawnAreaFeature {
+    + <<const>> SPAWN_AREA_SIZE : int = 3
+    + SpawnLevelName : string <<get>> <<set>> = "overworld"
+    + <<override>> Apply(gen:Generator, world:World) : void
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+}
+WorldFeature <|-- SpawnAreaFeature
+@enduml

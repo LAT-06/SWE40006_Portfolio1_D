@@ -1,0 +1,13 @@
+@startuml
+class ComponentExplosive {
+    + DamageMyself : bool <<get>>
+    + Range : float <<get>>
+    + Damages : float <<get>>
+    + Detonated : bool <<get>>
+    + ComponentExplosive(damageMyself:bool, range:float, damages:float)
+    + Detonate() : void
+    + GetPowerByDistance(distance:float) : float
+    + GetDamages(distance:float) : float
+}
+EntityComponent <|-- ComponentExplosive
+@enduml

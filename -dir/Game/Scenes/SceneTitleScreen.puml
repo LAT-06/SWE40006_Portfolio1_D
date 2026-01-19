@@ -1,0 +1,9 @@
+@startuml
+class SceneTitleScreen {
+    + <<override>> Load() : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> Unload() : void
+}
+Scene <|-- SceneTitleScreen
+@enduml

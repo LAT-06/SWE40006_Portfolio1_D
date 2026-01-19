@@ -1,0 +1,9 @@
+@startuml
+abstract class PlacableItemTag {
+    + CanBePlaceOn : List<Tile> <<get>> <<set>>
+    + ConsumeItem : bool <<get>> <<set>> = true
+    + <<override>> InteracteOn(user:Entity, coords:Coordinates) : void
+    + {abstract} Place(level:Level, tile:Coordinates, facing:Direction) : void
+}
+InteractItemTag <|-- PlacableItemTag
+@enduml

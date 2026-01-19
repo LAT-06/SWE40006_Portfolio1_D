@@ -1,0 +1,14 @@
+@startuml
+class ItemEntity {
+    + Item : Item <<get>> <<set>>
+    + SpeedX : float <<get>> <<set>>
+    + SpeedY : float <<get>> <<set>>
+    + ItemEntity()
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + Pickup(entity:Entity) : bool
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+}
+Entity <|-- ItemEntity
+@enduml

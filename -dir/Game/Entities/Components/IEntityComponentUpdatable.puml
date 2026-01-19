@@ -1,0 +1,5 @@
+@startuml
+interface IEntityComponentUpdatable {
+    Update(gameTime:GameTime) : void
+}
+@enduml

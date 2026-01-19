@@ -1,0 +1,15 @@
+@startuml
+class GuiHelper <<static>> {
+    - {static} _loaded : bool = false
+    - {static} TopLeft : Sprite
+    - {static} TopRight : Sprite
+    - {static} BottomLeft : Sprite
+    - {static} BottomRight : Sprite
+    - {static} Top : Sprite
+    - {static} Bottom : Sprite
+    - {static} Left : Sprite
+    - {static} Right : Sprite
+    - {static} LoadSprites() : void
+    + {static} DrawBox(sb:SpriteBatch, Bound:Rectangle, size:int) : void
+}
+@enduml

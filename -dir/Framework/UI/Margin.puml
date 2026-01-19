@@ -1,0 +1,10 @@
+@startuml
+class Margin {
+    + Color : Color <<get>> <<set>>
+    + Margin()
+    + Margin(all:int)
+    + Margin(horizontal:int, vertical:int)
+    + Margin(top:int, bottom:int, left:int, right:int)
+}
+Spacing <|-- Margin
+@enduml

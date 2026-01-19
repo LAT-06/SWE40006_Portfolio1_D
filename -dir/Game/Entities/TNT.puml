@@ -1,0 +1,13 @@
+@startuml
+class TNT {
+    - _age : float
+    - _delay : float
+    - _sprite : _Sprite
+    + TNT()
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+}
+Entity <|-- TNT
+@enduml

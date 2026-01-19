@@ -1,0 +1,15 @@
+@startuml
+class WidgetHotBar {
+    + Inventory : ItemStorage <<get>> <<set>>
+    - _offset : float = 0f
+    - _selected : int = 0
+    +  <<event>> ItemSelected : EventHandler 
+    + WidgetHotBar(inventory:ItemStorage)
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + GetSelectedItem() : Item
+    + Next() : void
+    + Previouse() : void
+}
+Widget <|-- WidgetHotBar
+@enduml

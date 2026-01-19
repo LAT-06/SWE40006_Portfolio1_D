@@ -1,0 +1,6 @@
+@startuml
+class Vector2Extention <<static>> {
+    + {static} GetXVector2(vector:Vector2) : Vector2
+    + {static} GetYVector2(vector:Vector2) : Vector2
+}
+@enduml

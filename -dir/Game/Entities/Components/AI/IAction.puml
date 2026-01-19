@@ -1,0 +1,7 @@
+@startuml
+interface IAction {
+    IsStillRunning(agent:Agent) : bool
+    Perform(agent:Agent, gameTime:GameTime) : void
+    DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+}
+@enduml

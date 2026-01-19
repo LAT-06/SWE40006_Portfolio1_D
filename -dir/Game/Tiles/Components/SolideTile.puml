@@ -1,0 +1,6 @@
+@startuml
+class SolideTile {
+    + <<virtual>> CanPassThrought(entity:Entity) : bool
+}
+TileComponent <|-- SolideTile
+@enduml

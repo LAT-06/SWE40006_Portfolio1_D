@@ -1,0 +1,6 @@
+@startuml
+class LayoutDock {
+    # <<override>> DoLayout() : void
+}
+Layout <|-- LayoutDock
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class Stairs {
+    + Destination : int <<get>> <<set>> = 1
+    + GoUp : bool <<get>> <<set>> = false
+    - _spriteUp : _Sprite
+    - _spriteDown : _Sprite
+    + Stairs()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+}
+Entity <|-- Stairs
+@enduml

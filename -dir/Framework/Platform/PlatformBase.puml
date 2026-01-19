@@ -1,0 +1,15 @@
+@startuml
+abstract class PlatformBase {
+    + Family : PlatformFamily <<get>> <<set>>
+    +  <<event>> TextInput : EventHandler<PlatformTextInputEventArg> 
+    + RaiseTextInput(c:char, key:Keys) : void
+    + <<virtual>> Stop() : void
+    + {abstract} Initialize() : void
+    + {abstract} GetPlatformName() : string
+    + {abstract} GetScreenWidth() : int
+    + {abstract} GetScreenHeight() : int
+    + {abstract} GetStorageFolder() : string
+    + {abstract} Update() : void
+    + <<virtual>> GetScreenScaling() : float
+}
+@enduml

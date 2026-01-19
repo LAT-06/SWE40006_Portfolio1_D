@@ -1,0 +1,6 @@
+@startuml
+class Bench {
+    + Bench()
+}
+Entity <|-- Bench
+@enduml

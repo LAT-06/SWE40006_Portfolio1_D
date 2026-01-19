@@ -1,0 +1,14 @@
+@startuml
+class StairCaseFeature {
+    - _progress : float = 0f
+    - _from : LevelGenerator
+    - _to : LevelGenerator
+    + CanbegeneratedOn : List<Tile> <<get>> <<set>>
+    + StairesCount : int <<get>> <<set>> = 5
+    + StairCaseFeature(from:LevelGenerator, to:LevelGenerator)
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, world:World) : void
+}
+WorldFeature <|-- StairCaseFeature
+@enduml

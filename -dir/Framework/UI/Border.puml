@@ -1,0 +1,10 @@
+@startuml
+class Border {
+    + Color : Color <<get>> <<set>>
+    + Border()
+    + Border(all:int)
+    + Border(horizontal:int, vertical:int)
+    + Border(top:int, bottom:int, left:int, right:int)
+}
+Spacing <|-- Border
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+class TerrainLayer {
+    + Tile : Tile <<get>> <<set>>
+    + Function : GeneratorFunctions <<get>> <<set>>
+    + Threashold : float <<get>> <<set>> = 1f
+    + Priority : int <<get>> <<set>> = 0
+    + TileRequired : List<Tile> <<get>> <<set>>
+}
+class Terrain {
+    + Layers : List<TerrainLayer> <<get>> <<set>>
+    - _progress : float = 0
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+LevelFeature <|-- Terrain
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class WidgetFancyPanel {
+    - _background : Sprite
+    + WidgetFancyPanel()
+    + <<override>> RefreshLayout() : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+WidgetPanel <|-- WidgetFancyPanel
+@enduml

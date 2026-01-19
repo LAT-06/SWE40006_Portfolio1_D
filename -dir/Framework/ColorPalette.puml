@@ -1,0 +1,11 @@
+@startuml
+class ColorPalette <<static>> {
+    + {static} Accent : Color <<get>>
+    + {static} BorderIdle : Color <<get>>
+    + {static} BorderOver : Color <<get>>
+    + {static} BorderDown : Color <<get>>
+    + {static} BackgroundIdle : Color <<get>>
+    + {static} BackgroundOver : Color <<get>>
+    + {static} BackgroundDown : Color <<get>>
+}
+@enduml

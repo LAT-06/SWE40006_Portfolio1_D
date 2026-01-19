@@ -1,0 +1,10 @@
+@startuml
+class Menu {
+    + GameState : GameState
+    + PauseGame : bool <<get>> <<set>> = false
+    + EscapeToClose : bool <<get>> <<set>> = false
+    + Menu(gameState:GameState)
+    + <<override>> Update(gameTime:GameTime) : void
+}
+WidgetPanel <|-- Menu
+@enduml

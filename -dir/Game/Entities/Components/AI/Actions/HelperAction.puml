@@ -1,0 +1,6 @@
+@startuml
+class HelperAction <<static>> {
+    - {static} WalkablePredicat(tile:Tile) : bool
+    + {static} MoveTo(ag:Agent, coords:Coordinates, speed:float, usePathFinding:bool, maxDistance:int) : bool
+}
+@enduml

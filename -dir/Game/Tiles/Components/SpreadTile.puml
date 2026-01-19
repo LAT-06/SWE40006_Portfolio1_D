@@ -1,0 +1,9 @@
+@startuml
+class Spread {
+    + SpreadTo : List<Tile> <<get>> <<set>>
+    + SpreadChance : int <<get>> <<set>> = 10
+    + Update(tile:Tile, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+}
+TileComponent <|-- Spread
+IUpdatableTileComponent <|-- Spread
+@enduml

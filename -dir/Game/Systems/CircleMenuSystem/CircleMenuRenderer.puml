@@ -1,0 +1,9 @@
+@startuml
+class CircleMenuRenderer {
+    + <<const>> DISTANCE_FROM_ENTITY : float = 24f
+    + <<const>> SELECTED_SIZE : float = 1.5f
+    + CircleMenuRenderer()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- CircleMenuRenderer
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+class Particle {
+    + X : float <<get>> <<set>>
+    + Y : float <<get>> <<set>>
+    + AccelerationX : float <<get>> <<set>> = 0f
+    + AccelerationY : float <<get>> <<set>> = 0f
+    + Size : float <<get>> <<set>> = 2f
+    + Life : float <<get>> <<set>> = 3f
+    + FadeOut : float <<get>> <<set>> = 3f
+    + FadeOutAnimation : float <<get>>
+    + FadeOutEasing : EasingFunctions <<get>> <<set>>
+    + IsAffectedByGravity : bool <<get>> <<set>> = false
+    + SetAcceleration(ax:float, ay:float) : Particle
+    + SetPosition(x:float, y:float) : Particle
+    + Update(particleSystem:ParticleSystem, gameTime:GameTime) : void
+    + <<virtual>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+@enduml

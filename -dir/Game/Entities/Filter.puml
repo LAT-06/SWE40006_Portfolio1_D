@@ -1,0 +1,11 @@
+@startuml
+class Filter {
+    + <<readonly>> AnyType : HashSet<Type>
+    + <<readonly>> AllType : HashSet<Type>
+    + <<readonly>> NoneType : HashSet<Type>
+    + AnyOf(includeAnyType:Type[]) : Filter
+    + AllOf(includeAllType:Type[]) : Filter
+    + NoneOf(excludeType:Type[]) : Filter
+    + Reset() : void
+}
+@enduml

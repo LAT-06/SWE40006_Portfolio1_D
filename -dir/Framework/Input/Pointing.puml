@@ -1,0 +1,15 @@
+@startuml
+class Pointing {
+    - _oldMouseState : MouseState
+    - _mouseState : MouseState
+    + Update() : void
+    + AreaDown(area:Rectangle) : bool
+    + WasAreaDown(area:Rectangle) : bool
+    + AreaUp(area:Rectangle) : bool
+    + AreaClick(area:Rectangle) : bool
+    + GetPosition() : Point
+    + GetDeltaPosition() : Point
+    + AreaOver(area:Rectangle) : bool
+    + WasOver(area:Rectangle) : bool
+}
+@enduml

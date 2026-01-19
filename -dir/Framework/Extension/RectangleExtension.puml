@@ -1,0 +1,20 @@
+@startuml
+enum Anchor {
+    TopLeft,
+    Top,
+    TopRight,
+    Left,
+    Center,
+    Right,
+    BottomLeft,
+    Bottom,
+    BottomRight,
+}
+class RectangleExtension <<static>> {
+    + {static} Padding(rect:Rectangle, top:int, bottom:int, left:int, right:int) : Rectangle
+    + {static} Padding(rect:Rectangle, all:int) : Rectangle
+    + {static} Marging(rect:Rectangle, top:int, bottom:int, left:int, right:int) : Rectangle
+    + {static} Marging(rect:Rectangle, all:int) : Rectangle
+    + {static} GetAnchorPoint(rect:Rectangle, anchor:Anchor) : Point
+}
+@enduml

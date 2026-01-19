@@ -1,0 +1,6 @@
+@startuml
+class SoundEffectPool {
+    + Sounds : List<SoundEffect> <<get>> <<set>>
+    + PickRandom() : SoundEffect
+}
+@enduml

@@ -1,0 +1,6 @@
+@startuml
+class ComponentCastShadow {
+    + Scale : float <<get>> <<set>> = 1f
+}
+EntityComponent <|-- ComponentCastShadow
+@enduml

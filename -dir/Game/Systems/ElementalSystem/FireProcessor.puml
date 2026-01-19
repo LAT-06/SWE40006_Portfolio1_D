@@ -1,0 +1,10 @@
+@startuml
+class FireProcessor {
+    + {static} <<readonly>> FIRE_SPREAD_RANGE : float = 32f
+    + {static} <<readonly>> FIRE_DAMAGES : float = 1f
+    + {static} <<readonly>> CHANCE_TO_BREAK_FROM_FIRE : float = 0.01f
+    + FireProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- FireProcessor
+@enduml

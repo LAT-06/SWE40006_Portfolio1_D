@@ -1,0 +1,6 @@
+@startuml
+class Furnace {
+    + Furnace()
+}
+Entity <|-- Furnace
+@enduml

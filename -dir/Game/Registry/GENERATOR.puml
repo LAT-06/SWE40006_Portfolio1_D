@@ -1,0 +1,13 @@
+@startuml
+class GENERATOR <<static>> {
+    + {static} DEFAULT : Generator
+    + {static} FLAT : Generator
+    + {static} FLAT_LEVEL : LevelGenerator
+    + {static} OVERWORLD : LevelGenerator
+    + {static} CAVE : LevelGenerator
+    + {static} DUNGEON : LevelGenerator
+    + {static} DEEP_CAVE : LevelGenerator
+    + {static} GENERATORS : Dictionary<string, Generator>
+    + {static} Initialize() : void
+}
+@enduml

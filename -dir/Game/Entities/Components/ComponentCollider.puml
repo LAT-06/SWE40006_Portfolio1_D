@@ -1,0 +1,13 @@
+@startuml
+class ComponentCollider {
+    + CollidePredicat : Func<Entity, bool>
+    - <<readonly>> _hitbox : RectangleF
+    + ComponentCollider(hitbox:Rectangle)
+    + GetHitBox() : RectangleF
+    + ToRectangle() : Rectangle
+    + CanCollideWith(e:Entity) : bool
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentCollider
+IEntityComponentOverlay <|-- ComponentCollider
+@enduml

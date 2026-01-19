@@ -1,0 +1,26 @@
+@startuml
+class BspTreeNode {
+    + HasChildrens : bool <<get>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    + Parent : BspTreeNode <<get>>
+    + Item0 : BspTreeNode <<get>>
+    + Item1 : BspTreeNode <<get>>
+    + BspTreeNode(x:int, y:int, width:int, height:int, parent:BspTreeNode)
+    + SplitVecticaly(where:int) : void
+    + SplitHorizontaly(where:int) : void
+    + Split(where:int, verticaly:bool) : void
+    + Clear() : void
+    + GetCenter() : Point
+    + ToRectangle() : Rectangle
+}
+class BspTree {
+    + Root : BspTreeNode <<get>>
+    + BspTree(x:int, y:int, width:int, height:int)
+    + BspTree(width:int, height:int)
+    + {static} BuildBspTree(x:int, y:int, width:int, height:int, depth:int, rnd:Random) : BspTree
+    - {static} BuildLeaf(parent:BspTreeNode, depth:int, rnd:Random) : void
+}
+@enduml

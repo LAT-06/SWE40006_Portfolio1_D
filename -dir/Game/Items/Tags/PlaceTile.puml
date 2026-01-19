@@ -1,0 +1,8 @@
+@startuml
+class PlaceTile {
+    - _tile : Tile
+    + PlaceTile(tile:Tile)
+    + <<override>> Place(level:Level, tile:Coordinates, facing:Direction) : void
+}
+PlacableItemTag <|-- PlaceTile
+@enduml

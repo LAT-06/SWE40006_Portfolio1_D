@@ -1,0 +1,8 @@
+@startuml
+class Functions <<static>> {
+    + {static} Island() : GeneratorFunctions
+    + {static} Flat(value:float) : GeneratorFunctions
+    + {static} Perlin(octaves:int, persistance:double, scretch:double, offsetX:double, offsetY:double) : GeneratorFunctions
+    + {static} Combine(funA:GeneratorFunctions, funB:GeneratorFunctions) : GeneratorFunctions
+}
+@enduml

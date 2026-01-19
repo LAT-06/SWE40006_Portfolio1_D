@@ -1,0 +1,6 @@
+@startuml
+class TabOption {
+    + TabOption()
+}
+Tab <|-- TabOption
+@enduml

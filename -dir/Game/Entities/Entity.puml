@@ -1,0 +1,53 @@
+@startuml
+class Entity {
+    + X : float <<get>>
+    + Y : float <<get>>
+    + Position : Vector2 <<get>> <<set>>
+    + Initialized : bool <<get>> = false
+    + Removed : bool <<get>> <<set>> = true
+    + Blueprint : EntityBlueprint <<get>> <<set>>
+    + Coordinates : Coordinates <<get>>
+    + FacingCoordinates : Coordinates <<get>>
+    + Facing : Direction <<get>> <<set>>
+    + SortingOffset : int <<get>> <<set>> = 0
+    + Componenents : List<EntityComponent> <<get>> <<set>>
+    + ParticleSystem : ParticleSystem <<get>>
+    + FacingVector : Point <<get>>
+    + Identifier : string <<get>>
+    + TileOver : Tile <<get>> <<set>>
+    + GameState : GameState <<get>>
+    + World : World <<get>>
+    + Level : Level <<get>> <<set>>
+    + Entity()
+    + AddComponent(component:T) : T
+    + GetComponent() : T
+    + GetEntityComponent(type:Type) : EntityComponent
+    + HasComponent(component:T) : bool
+    + HasComponent(type:Type) : bool
+    + HasComponent() : bool
+    + HasAnyComponent(types:Type[]) : bool
+    + HasNoneComponent(types:Type[]) : bool
+    + HasAllComponent(types:Type[]) : bool
+    + Match(filter:Filter) : bool
+    <<internal>> Initialize(level:Level, world:World, gameState:GameState) : void
+    + Load(store:EntityStorage) : Entity
+    + Save() : EntityStorage
+    + Remove() : void
+    + SetPosition(x:float, y:float) : void
+    + MemberOf(groupe:Groupe<EntityBlueprint>) : bool
+    - {static} <<readonly>> DirectionToAnchore : Dictionary<Direction, Anchor>
+    + GetFacingArea(size:int) : Rectangle
+    + GetFacingEntities(areaSize:int) : List<Entity>
+    + GetFacingEntity(area:int) : Entity
+    + GetEntitiesInRadius(radius:float) : IEnumerable<Entity>
+    - _lastUpdateTick : int
+    + Update(gameTime:GameTime) : void
+    - _lastDrawTick : int
+    + Draw(spriteBatchPool:LevelSpriteBatchPool, gameTime:GameTime) : void
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<virtual>> OnLoad(store:EntityStorage) : void
+    + <<virtual>> OnSave(store:EntityStorage) : void
+    + <<virtual>> OnUpdate(gameTime:GameTime) : void
+    + <<virtual>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class Charsets <<static>> {
+    + {static} Backspace : char <<get>>
+    + {static} <<readonly>> Special : char[]
+    + {static} Braces : string <<get>>
+    + {static} Numeric : string <<get>>
+    + {static} LowerCase : string <<get>>
+    + {static} UpperCase : string <<get>>
+    + {static} Alpha : string <<get>>
+    + {static} AlphaNumeric : string <<get>>
+    + {static} ASCII : string <<get>>
+}
+@enduml

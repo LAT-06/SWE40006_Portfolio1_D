@@ -1,0 +1,9 @@
+@startuml
+class TileRenderComposite {
+    + Sprite : Sprite <<get>>
+    + TileRenderComposite(sprite:Sprite)
+    + <<override>> Draw(spriteBatch:SpriteBatch, coords:Coordinates, level:Level) : void
+    + DrawCorner(spriteBatch:SpriteBatch, a:bool, b:bool, c:bool, case1:Point, case2:Point, case3:Point, case4:Point, case5:Point, x:int, y:int) : void
+}
+TileRenderConnected <|-- TileRenderComposite
+@enduml

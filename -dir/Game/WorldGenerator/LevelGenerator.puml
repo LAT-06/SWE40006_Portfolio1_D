@@ -1,0 +1,8 @@
+@startuml
+class LevelGenerator {
+    + Id : int <<get>> <<set>> = 0
+    + Name : string <<get>> <<set>> = "none"
+    + Properties : LevelProperties <<get>> <<set>>
+    + Features : List<LevelFeature> <<get>> <<set>>
+}
+@enduml

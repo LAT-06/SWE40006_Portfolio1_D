@@ -1,0 +1,7 @@
+@startuml
+class ComponentBreakable {
+    + DropInventory : bool <<get>> <<set>> = false
+    + Break(item:Item) : void
+}
+EntityComponent <|-- ComponentBreakable
+@enduml

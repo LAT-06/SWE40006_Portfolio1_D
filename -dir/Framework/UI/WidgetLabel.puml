@@ -1,0 +1,11 @@
+@startuml
+class WidgetLabel {
+    + Text : string <<get>> <<set>> = "label"
+    + TextSize : float <<get>> <<set>> = 1f
+    + Font : SpriteFont <<get>> <<set>>
+    + TextColor : Color <<get>> <<set>>
+    + TextAlignement : TextAlignement <<get>> <<set>>
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetLabel
+@enduml

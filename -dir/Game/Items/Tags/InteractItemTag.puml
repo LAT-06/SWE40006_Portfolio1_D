@@ -1,0 +1,6 @@
+@startuml
+abstract class InteractItemTag {
+    + {abstract} InteracteOn(user:Entity, pos:Coordinates) : void
+}
+ItemTag <|-- InteractItemTag
+@enduml

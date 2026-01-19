@@ -1,0 +1,10 @@
+@startuml
+class LEVELS <<static>> {
+    - {static} _levelProperties : Dictionary<string, LevelProperties>
+    + {static} SURFACE : LevelProperties
+    + {static} UNDERGROUND : LevelProperties
+    + {static} GetProperties(name:string) : LevelProperties
+    + {static} Register(level:LevelProperties) : LevelProperties
+    + {static} Initialize() : void
+}
+@enduml

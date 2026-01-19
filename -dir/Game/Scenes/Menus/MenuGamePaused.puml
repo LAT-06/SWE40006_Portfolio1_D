@@ -1,0 +1,16 @@
+@startuml
+abstract class InventoryTab {
+    + GameState : GameState <<get>>
+    + InventoryTab(gameState:GameState)
+}
+class MenuGamePaused {
+    - _inventory : WidgetItemContainer
+    - _crafting : CraftingTab
+    + MenuGamePaused(gameState:GameState)
+    + InitializeComponents() : void
+    - CloseBtnOnMouseClick(sender:Widget) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Tab <|-- InventoryTab
+Menu <|-- MenuGamePaused
+@enduml

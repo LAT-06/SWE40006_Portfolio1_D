@@ -1,0 +1,9 @@
+@startuml
+class Camera {
+    + FocusEntity : Entity <<get>> <<set>>
+    + Coordinates : Coordinates <<get>>
+    + Camera(focusEntity:Entity)
+    + JumpToFocusEntity() : void
+    + <<override>> Animate(gameTime:GameTime) : void
+}
+@enduml

@@ -1,0 +1,8 @@
+@startuml
+enum LayoutTileDirection {
+    TopToBottom,
+    BottomToTop,
+    LeftToRight,
+    RightToLeft,
+}
+@enduml

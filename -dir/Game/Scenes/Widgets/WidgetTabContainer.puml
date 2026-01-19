@@ -1,0 +1,32 @@
+@startuml
+class Tab {
+    + Transparent : bool <<get>> <<set>> = false
+    + Icon : Sprite <<get>> <<set>>
+    + Content : Layout <<get>> <<set>>
+    + Color : Color <<get>> <<set>>
+}
+enum TabAnchore {
+    Top= 0,
+    Bottom= 1,
+    Right= 2,
+    Left= 3,
+    None,
+}
+class WidgetTabContainer {
+    - _background : Sprite
+    - _tab : Sprite
+    - _tabSelected : Sprite
+    - _clientArea : Rectangle <<get>>
+    - _clientAreaBound : Rectangle <<get>>
+    + TabAnchore : TabAnchore <<get>> <<set>>
+    + SelectedTab : Tab <<get>> <<set>>
+    + Tabs : List<Tab> <<get>> <<set>>
+    + WidgetTabContainer()
+    + <<override>> RefreshLayout() : void
+    - GetTabBound(index:int) : Rectangle
+    - GetTabIconBound(index:int, isSelected:bool) : Rectangle
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetTabContainer
+@enduml

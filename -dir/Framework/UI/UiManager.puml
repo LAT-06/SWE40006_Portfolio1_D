@@ -1,0 +1,10 @@
+@startuml
+class UiManager {
+    + Enabled : bool <<get>> <<set>> = true
+    + DefaultFont : SpriteFont <<get>> <<set>>
+    + DebugFont : SpriteFont <<get>> <<set>>
+    + ScaleFactor : float <<get>>
+    + FocusWidget : Widget <<get>> <<set>>
+    + RefreshLayout() : void
+}
+@enduml

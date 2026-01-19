@@ -1,0 +1,11 @@
+@startuml
+class WidgetCheckBox {
+    + Checked : bool <<get>> <<set>> = false
+    + Text : string <<get>> <<set>> = "Checkbox"
+    - _check : Sprite
+    - _unChecked : Sprite
+    + WidgetCheckBox()
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetCheckBox
+@enduml

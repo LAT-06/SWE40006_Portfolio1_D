@@ -1,0 +1,6 @@
+@startuml
+abstract class EntityComponent {
+    + Owner : Entity
+    + Priority : byte <<get>> <<set>> = 0
+}
+@enduml

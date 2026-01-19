@@ -1,0 +1,6 @@
+@startuml
+abstract class TileRender {
+    + Tile : Tile <<get>> <<set>>
+    + {abstract} Draw(spriteBatch:SpriteBatch, coords:Coordinates, level:Level) : void
+}
+@enduml

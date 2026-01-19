@@ -1,0 +1,7 @@
+@startuml
+class ComponentCraftingStation {
+    + Recipes : List<Recipe> <<get>>
+    + ComponentCraftingStation(recipes:List<Recipe>)
+}
+EntityComponent <|-- ComponentCraftingStation
+@enduml

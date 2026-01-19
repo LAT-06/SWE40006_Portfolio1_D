@@ -1,0 +1,6 @@
+@startuml
+interface IEntityComponentSaveLoad {
+    OnGameSave(store:EntityStorage) : void
+    OnGameLoad(store:EntityStorage) : void
+}
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class WidgetButton {
+    + Text : string <<get>> <<set>> = "Button"
+    + Font : SpriteFont <<get>> <<set>>
+    + IdleStyle : Style <<get>> <<set>>
+    + OverStyle : Style <<get>> <<set>>
+    + DownStyle : Style <<get>> <<set>>
+    + WidgetButton()
+    + WidgetButton(text:string)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetButton
+@enduml

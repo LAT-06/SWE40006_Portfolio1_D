@@ -1,0 +1,8 @@
+@startuml
+class TileRenderSpriteSheet {
+    - spriteSheet : SpriteSheet
+    + TileRenderSpriteSheet(spriteSheet:SpriteSheet)
+    + <<override>> Draw(spriteBatch:SpriteBatch, coords:Coordinates, level:Level) : void
+}
+TileRenderConnected <|-- TileRenderSpriteSheet
+@enduml

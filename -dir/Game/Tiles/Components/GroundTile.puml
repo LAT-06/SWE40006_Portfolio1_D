@@ -1,0 +1,7 @@
+@startuml
+class GroundTile {
+    + MoveSpeed : float <<get>> <<set>> = 1f
+    + <<virtual>> SteppedOn(entity:Entity, coords:Coordinates) : void
+}
+TileComponent <|-- GroundTile
+@enduml

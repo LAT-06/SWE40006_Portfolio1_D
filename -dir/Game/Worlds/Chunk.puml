@@ -1,0 +1,18 @@
+@startuml
+class Chunk {
+    + <<const>> SIZE : int = 16
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Tiles : Tile[,] <<get>> <<set>>
+    + Entities : List<Entity> <<get>> <<set>>
+    + Data : Dictionary<string, object>[,] <<get>> <<set>>
+    + EntitiesOnTiles : List<Entity>[,] <<get>> <<set>>
+    + CachedTileConnection : TileConnection[,] <<get>> <<set>>
+    + Level : Level <<get>> <<set>>
+    + Chunk(x:int, y:int)
+    + AddEntity(e:Entity) : void
+    + RemoveEntity(e:Entity) : void
+    + {static} Load(store:ChunkStorage) : Chunk
+    + Save() : ChunkStorage
+}
+@enduml

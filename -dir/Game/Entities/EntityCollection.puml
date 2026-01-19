@@ -1,0 +1,6 @@
+@startuml
+class EntityCollection {
+    + SortForRender() : void
+}
+"List`1" "<Entity>" <|-- EntityCollection
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class RecipeCost {
+    + Item : Item <<get>>
+    + Count : int <<get>>
+    + RecipeCost(item:Item, count:int)
+}
+@enduml

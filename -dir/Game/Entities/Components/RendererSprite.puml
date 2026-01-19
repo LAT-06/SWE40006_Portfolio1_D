@@ -1,0 +1,10 @@
+@startuml
+class RendererSprite {
+    + Sprite : _Sprite <<get>> <<set>>
+    + Offset : Vector2 <<get>> <<set>>
+    + RendererSprite(sprite:_Sprite)
+    + RendererSprite(sprite:_Sprite, offset:Vector2)
+    + <<override>> Render(spriteBatch:SpriteBatch, entity:Entity, position:Vector2, gameTime:GameTime) : void
+}
+Renderer <|-- RendererSprite
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+class ComponentMovable {
+    - _sx : float = 0
+    - _sy : float = 0
+    + Speed : Vector2 <<get>>
+    + IsMoving : bool <<get>>
+    + Move(sx:float, sy:float) : void
+    + MoveTo(coords:Coordinates, speed:float) : void
+    + MoveTo(x:float, y:float, speed:float) : void
+}
+EntityComponent <|-- ComponentMovable
+@enduml

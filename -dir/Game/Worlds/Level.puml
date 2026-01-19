@@ -1,0 +1,66 @@
+@startuml
+class Level {
+    + Id : int <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    + Size : Point <<get>>
+    + Properties : LevelProperties <<get>>
+    + IsInitialized : bool <<get>> = false
+    + Chunks : Chunk[,] <<get>> <<set>>
+    + ParticleSystem : ParticleSystem <<get>>
+    + Minimap : Minimap <<get>> <<set>>
+    - _gameState : GameState
+    - _world : World
+    - {static} <<readonly>> LightBlend : BlendState
+    + Level(properties:LevelProperties, width:int, height:int)
+    + Initialize(world:World, gameState:GameState) : void
+    + Update(gameTime:GameTime) : void
+    + Draw(spriteBatchPool:LevelSpriteBatchPool, gameTime:GameTime) : void
+    - FinalizeDraw(spriteBatchPool:LevelSpriteBatchPool) : void
+    + {static} Load(store:LevelStorage) : Level
+    + Save() : LevelStorage
+    + GetChunkAt(t:Coordinates) : Chunk
+    + GetChunkAt(tx:int, ty:int) : Chunk
+    + GetTile(t:Coordinates) : Tile
+    + GetTile(tx:int, ty:int) : Tile
+    + SetTile(t:Coordinates, tile:Tile) : bool
+    + SetTile(tx:int, ty:int, tile:Tile) : bool
+    + IsAll(area:Rectangle) : bool
+    + IsAll(area:Rectangle, tile:Tile) : bool
+    + IsAll(area:Rectangle, predicat:Predicate<Tile>) : bool
+    + GetTileDataAt(t:Coordinates) : Dictionary<string, object>
+    + GetTileDataAt(tx:int, ty:int) : Dictionary<string, object>
+    + GetTileData(t:Coordinates, dataName:string, defaultValue:T) : T
+    + GetTileData(tx:int, ty:int, dataName:string, defaultValue:T) : T
+    + SetTileDataAt(t:Coordinates, data:Dictionary<string, object>) : void
+    + SetTileDataAt(tx:int, ty:int, data:Dictionary<string, object>) : void
+    <<internal>> SetTileData(t:Coordinates, dataName:string, value:T) : void
+    + SetTileData(tx:int, ty:int, dataName:string, value:T) : void
+    + ClearTileDataAt(tilePosition:Coordinates) : void
+    + ClearTileDataAt(tx:int, ty:int) : void
+    + GetTileConnection(t:Coordinates) : TileConnection
+    + GetTileConnection(tx:int, ty:int) : TileConnection
+    + SetTileConnection(t:Coordinates, tileConnection:TileConnection) : void
+    + SetTileConnection(tx:int, ty:int, tileConnection:TileConnection) : void
+    + AddEntityAt(blueprint:EntityBlueprint, coordinates:Coordinates) : Entity
+    + AddEntityAt(entity:Entity, coordinates:Coordinates) : Entity
+    + AddEntityAt(blueprint:EntityBlueprint, coordinates:Coordinates, offset:Vector2) : Entity
+    + AddEntityAt(entity:Entity, coordinates:Coordinates, offset:Vector2) : Entity
+    + AddEntityAt(blueprint:EntityBlueprint, tx:int, ty:int, offX:float, offY:float) : Entity
+    + AddEntityAt(e:Entity, tx:int, ty:int, offX:float, offY:float) : Entity
+    + AddEntity(e:Entity) : void
+    + RemoveEntity(e:Entity) : void
+    + AnyEntityAt(coords:Coordinates) : bool
+    + QueryCoordinates(center:Vector2, radius:float) : IEnumerable<Coordinates>
+    + QueryCoordinates(c:CircleF) : IEnumerable<Coordinates>
+    + QueryCoordinates(r:Rectangle) : IEnumerable<Coordinates>
+    + QueryCoordinates(r:RectangleF) : IEnumerable<Coordinates>
+    + QueryEntity(center:Vector2, radius:float) : IEnumerable<Entity>
+    + QueryEntity(c:CircleF) : IEnumerable<Entity>
+    + QueryEntity(tx:int, ty:int) : IEnumerable<Entity>
+    + QueryEntity(coords:Coordinates) : IEnumerable<Entity>
+    + QueryEntity(r:Rectangle) : IEnumerable<Entity>
+    + QueryEntity(r:RectangleF) : IEnumerable<Entity>
+}
+@enduml

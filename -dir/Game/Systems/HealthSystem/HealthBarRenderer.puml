@@ -1,0 +1,9 @@
+@startuml
+class HealthBarRenderer {
+    + <<const>> HEALTH_BAR_WIDTH : float = 24f
+    + <<const>> HEALTH_BAR_HEIGHT : float = 2f
+    + HealthBarRenderer()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- HealthBarRenderer
+@enduml

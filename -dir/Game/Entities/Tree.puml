@@ -1,0 +1,8 @@
+@startuml
+class EntityTree {
+    - <<readonly>> treeSprite : Sprite
+    + EntityTree()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Entity <|-- EntityTree
+@enduml

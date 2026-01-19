@@ -1,0 +1,6 @@
+@startuml
+class EquipmentTab {
+    + EquipmentTab()
+}
+Tab <|-- EquipmentTab
+@enduml

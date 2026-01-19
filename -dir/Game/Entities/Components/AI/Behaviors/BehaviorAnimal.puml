@@ -1,0 +1,12 @@
+@startuml
+class BehaviorAnimal {
+    + NaturalEnvironment : List<Tile> <<get>> <<set>>
+    + MoveSpeedWandering : float <<get>> <<set>> = 1f
+    + IdleChance : float <<get>> <<set>> = 0.5f
+    + IdleTime : float <<get>> <<set>> = 1.0f
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<virtual>> IaAborted(agent:Agent, why:AgentAbortReason) : void
+    + IaFinish(agent:Agent) : void
+}
+Behavior <|-- BehaviorAnimal
+@enduml

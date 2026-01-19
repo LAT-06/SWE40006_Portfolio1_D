@@ -1,0 +1,12 @@
+@startuml
+class ComponentPushable {
+    + IsPushBy : Entity <<get>>
+    + CanBePushBy : List<EntityBlueprint> <<get>> <<set>>
+    + CanBePushByAnything : bool <<get>>
+    + Push(pusher:Entity, direction:Direction, strength:float) : bool
+    + Push(pusher:Entity, sx:float, sy:float) : bool
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentPushable
+IEntityComponentDrawable <|-- ComponentPushable
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+class ProgressRepporter {
+    + Progress : float <<get>>
+    + Status : string <<get>>
+    +  <<event>> ProgressChange : EventHandler<float> 
+    +  <<event>> StatusChange : EventHandler<string> 
+    + RepportStatus(status:string) : void
+    + Report(progress:float) : void
+}
+@enduml

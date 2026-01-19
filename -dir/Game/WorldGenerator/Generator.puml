@@ -1,0 +1,11 @@
+@startuml
+class Generator {
+    + LevelsGenerators : List<LevelGenerator> <<get>> <<set>>
+    + WorldFeatures : List<WorldFeature> <<get>> <<set>>
+    + Seed : int <<get>> <<set>> = 0
+    + Size : int <<get>> <<set>> = 1024
+    + Noise : Noise <<get>>
+    + Random : Random <<get>>
+    + Generate(job:Job) : World
+}
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class ValueExtension <<static>> {
+    + {static} WriteBit(value:byte, selectedBit:byte, bit:bool) : byte
+    + {static} WriteBit(value:int, selectedBit:byte, bit:bool) : int
+    + {static} ReadBit(value:byte, selectedBit:int) : bool
+    + {static} ReadBit(value:int, selectedBit:int) : bool
+    + {static} Clamp(val:T, min:T, max:T) : T
+}
+@enduml

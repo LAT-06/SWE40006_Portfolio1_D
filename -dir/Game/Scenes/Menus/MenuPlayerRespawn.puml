@@ -1,0 +1,6 @@
+@startuml
+class MenuPlayerRespawn {
+    + MenuPlayerRespawn(gameState:GameState)
+}
+Menu <|-- MenuPlayerRespawn
+@enduml

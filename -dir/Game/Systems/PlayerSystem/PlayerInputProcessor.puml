@@ -1,0 +1,22 @@
+@startuml
+enum PlayerInput {
+    MoveLeft,
+    MoveRight,
+    MoveUp,
+    MoveDown,
+    Action,
+    Attack,
+    Pickup,
+    DropItem,
+    AddWaypoint,
+    ZoomIn,
+    ZoomOut,
+}
+class PlayerInputProcessor {
+    + <<const>> PLAYER_MOVE_SPEED : float = 1f
+    + PlayerInputProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+    + HandleInput(player:Entity, input:PlayerInput) : void
+}
+EntityUpdateSystem <|-- PlayerInputProcessor
+@enduml

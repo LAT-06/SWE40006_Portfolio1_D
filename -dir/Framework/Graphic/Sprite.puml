@@ -1,0 +1,17 @@
+@startuml
+class Sprite {
+    - <<readonly>> Sheet : SpriteSheet
+    - <<readonly>> SubSpriteSize : Point
+    + Bound : Rectangle <<get>>
+    + Size : Vector2 <<get>>
+    + Sprite(sheet:SpriteSheet, index:int)
+    + Sprite(sheet:SpriteSheet, position:Point)
+    + Sprite(sheet:SpriteSheet, position:Point, size:Point, subSpriteSize:Point?)
+    + Sprite(sheet:SpriteSheet, index:int, subSpriteSize:Point)
+    + Draw(spriteBatch:SpriteBatch, position:Vector2, color:Color) : void
+    + Draw(spriteBatch:SpriteBatch, position:Vector2, scale:float, color:Color) : void
+    + Draw(spriteBatch:SpriteBatch, position:Vector2, scale:Vector2, color:Color) : void
+    + Draw(spriteBatch:SpriteBatch, destination:Rectangle, color:Color) : void
+    + DrawSubSprite(spriteBatch:SpriteBatch, position:Vector2, subSprite:Point, color:Color) : void
+}
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+class SceneLoadingScreen {
+    - _loadingDone : bool
+    - _once : bool = true
+    - _time : float = 0.1f
+    - _sb : SpriteBatch
+    + {static} Initialized : bool = false
+    + <<override>> Load() : void
+    + <<override>> Unload() : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+}
+Scene <|-- SceneLoadingScreen
+@enduml

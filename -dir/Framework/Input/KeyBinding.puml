@@ -1,0 +1,6 @@
+@startuml
+class KeyBinding {
+    + Keyboardkey : Keys <<get>> <<set>>
+    + GamePadButton : Buttons <<get>> <<set>>
+}
+@enduml

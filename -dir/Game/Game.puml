@@ -1,0 +1,23 @@
+@startuml
+class Game <<static>> {
+    + {static} <<readonly>> Unit : int = 16
+    + {static} <<readonly>> Title : string = "PixelMC"
+    + {static} <<readonly>> SubTitle : string = "\"UIA\""
+    + {static} <<readonly>> Version : string = "LAT_10558512"
+    + {static} <<readonly>> VersionNumber : int = 2
+    + {static} LastGameFile : string <<get>>
+    + {static} ConfigFile : string <<get>>
+    + {static} ServersFile : string <<get>>
+    + {static} SavesFolder : string <<get>>
+    + {static} ModsFolder : string <<get>>
+    + {static} PlayersFolder : string <<get>>
+    + {static} Initialize() : void
+    + {static} SetLastGame(path:string) : void
+    + {static} GetLastGame() : string
+    + {static} GoToTileScreen() : void
+    + {static} GoToMainMenu() : void
+    + {static} Play(gamePath:string) : void
+    + {static} New(name:string, seedString:string, generator:Generator) : void
+    + {static} New(name:string, seed:int, generator:Generator) : void
+}
+@enduml

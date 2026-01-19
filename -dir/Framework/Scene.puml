@@ -1,0 +1,14 @@
+@startuml
+abstract class Scene {
+    + Container : Widget <<get>> <<set>>
+    # Scene()
+    + <<virtual>> GetDebugInfo() : string
+    + RefreshLayout() : void
+    + Update(gameTime:GameTime) : void
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + {abstract} Load() : void
+    + {abstract} OnUpdate(gameTime:GameTime) : void
+    + {abstract} OnDraw(gameTime:GameTime) : void
+    + {abstract} Unload() : void
+}
+@enduml

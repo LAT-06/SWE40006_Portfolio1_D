@@ -1,0 +1,5 @@
+@startuml
+class ItemTag {
+    <<internal>> AttachedItem : Item <<get>> <<set>>
+}
+@enduml

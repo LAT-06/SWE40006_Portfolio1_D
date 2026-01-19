@@ -1,0 +1,7 @@
+@startuml
+class WidgetSprite {
+    + Sprite : Sprite <<get>> <<set>> = null
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetSprite
+@enduml

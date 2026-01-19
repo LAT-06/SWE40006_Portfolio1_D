@@ -1,0 +1,24 @@
+@startuml
+class Coordinates {
+    + {static} Zero : Coordinates <<get>>
+    + X : int <<get>> <<set>>
+    + Y : int <<get>> <<set>>
+    + WorldX : int <<get>>
+    + WorldY : int <<get>>
+    + Coordinates(x:int, y:int)
+    + ToOnScreenPosition() : Point
+    + GetCenter() : Vector2
+    + ToRectangle() : Rectangle
+    + Distance(to:Coordinates) : float
+    + IsColliding(e:Entity, width:int, height:int) : bool
+    + IsColliding(rect:Rectangle) : bool
+    + IsColliding(x:float, y:float, width:int, height:int) : bool
+    + ToPoint() : Point
+    + ToVector2() : Vector2
+    + AsNode() : PathFinder.Node
+    + InLevelBound(level:Level) : bool
+    # Equals(other:Coordinates) : bool
+    + <<override>> Equals(obj:object) : bool
+    + <<override>> GetHashCode() : int
+}
+@enduml

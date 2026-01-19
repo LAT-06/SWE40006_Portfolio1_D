@@ -1,0 +1,13 @@
+@startuml
+enum Direction {
+    North= 0,
+    East= 1,
+    South= 2,
+    West= 3,
+}
+class DirectionMethodes <<static>> {
+    + {static} ToDirection(vec:Vector2) : Direction
+    + {static} ToPoint(dir:Direction) : Point
+    + {static} ToVector2(dir:Direction) : Vector2
+}
+@enduml

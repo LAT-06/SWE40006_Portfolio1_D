@@ -1,0 +1,17 @@
+@startuml
+class Decorator {
+    + CanBePlantOn : List<Tile> <<get>> <<set>>
+    + PlacingFunction : GeneratorFunctions <<get>> <<set>>
+    + Threashold : float <<get>> <<set>> = 1f
+    + Chance : int <<get>> <<set>> = 1
+    + RandomOffset : int <<get>> <<set>> = 4
+    + Spacing : int <<get>> <<set>> = 1
+    - _progress : float = 0
+    - _blueprint : EntityBlueprint
+    + Decorator(blueprint:EntityBlueprint)
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+    + <<override>> GetName() : string
+}
+LevelFeature <|-- Decorator
+@enduml

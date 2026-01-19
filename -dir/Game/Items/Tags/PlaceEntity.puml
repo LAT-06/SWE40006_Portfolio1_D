@@ -1,0 +1,8 @@
+@startuml
+class PlaceEntity {
+    - <<readonly>> _blueprint : EntityBlueprint
+    + PlaceEntity(blueprint:EntityBlueprint)
+    + <<override>> Place(level:Level, coords:Coordinates, facing:Direction) : void
+}
+PlacableItemTag <|-- PlaceEntity
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class Padding {
+    + Padding()
+    + Padding(all:int)
+    + Padding(horizontal:int, vertical:int)
+    + Padding(top:int, bottom:int, left:int, right:int)
+}
+Spacing <|-- Padding
+@enduml

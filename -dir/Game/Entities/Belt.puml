@@ -1,0 +1,9 @@
+@startuml
+class Belt {
+    - {static} _sprites : Sprite[]
+    + Belt()
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Entity <|-- Belt
+@enduml

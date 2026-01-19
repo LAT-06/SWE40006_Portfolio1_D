@@ -1,0 +1,10 @@
+@startuml
+class MenuChest {
+    - <<readonly>> _inventoryA : WidgetItemContainer
+    - <<readonly>> _inventoryB : WidgetItemContainer
+    + MenuChest(entity:Entity, chest:Entity, gameState:GameState)
+    - Tranfer(sender:Widget) : void
+    - CloseBtnOnMouseClick(sender:Widget) : void
+}
+Menu <|-- MenuChest
+@enduml

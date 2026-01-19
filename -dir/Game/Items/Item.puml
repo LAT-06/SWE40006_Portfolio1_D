@@ -1,0 +1,15 @@
+@startuml
+class Item {
+    + Id : int <<get>>
+    + Sprite : _Sprite <<get>>
+    + Name : string <<get>>
+    - _tags : List<ItemTag>
+    + Item(name:string, sprite:_Sprite)
+    + HasTag() : bool
+    + Tag() : T
+    + AddTag(tag:ItemTag) : void
+    + AddTags(tags:ItemTag[]) : void
+    + Drop(level:Level, x:float, y:float, quantity:int) : void
+    + Drop(level:Level, tilePosition:Coordinates, quantity:int) : void
+}
+@enduml

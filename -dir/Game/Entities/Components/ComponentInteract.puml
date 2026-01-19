@@ -1,0 +1,20 @@
+@startuml
+class ComponentInteract {
+    - _cursor : Sprite
+    - _cursorTile : Sprite
+    - _cursorEntity : Sprite
+    - _isEntitySelected : bool = false
+    - _cursorTileX : float = 0
+    - _cursorTileY : float = 0
+    - _cursorX : float = 0
+    - _cursorY : float = 0
+    + ComponentInteract()
+    + SelectedTile : Coordinates <<get>>
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + Update(gameTime:GameTime) : void
+    + Do(item:Item) : void
+}
+EntityComponent <|-- ComponentInteract
+IEntityComponentOverlay <|-- ComponentInteract
+IEntityComponentUpdatable <|-- ComponentInteract
+@enduml

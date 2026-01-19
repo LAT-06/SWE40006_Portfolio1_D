@@ -1,0 +1,14 @@
+@startuml
+class Config {
+    + MasterVolume : float <<get>> <<set>> = 1f
+    + MusicVolume : float <<get>> <<set>> = 1f
+    + EffectVolume : float <<get>> <<set>> = 1f
+    + ScreenWidth : int <<get>> <<set>> = 1366
+    + ScreenHeight : int <<get>> <<set>> = 768
+    + Fullscreen : bool <<get>> <<set>> = false
+    + UIScaling : float <<get>> <<set>> = 1f
+    + Save(file:string) : void
+    + Load(file:string) : void
+    + Apply() : void
+}
+@enduml

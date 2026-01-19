@@ -1,0 +1,14 @@
+@startuml
+abstract class EntityDrawSystem {
+    + {abstract} Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+abstract class EntityUpdateSystem {
+    + {abstract} Update(entity:Entity, gameTime:GameTime) : void
+}
+class EntitySystem {
+    + Enable : bool <<get>> <<set>> = true
+    + Filter : Filter <<get>>
+}
+EntitySystem <|-- EntityDrawSystem
+EntitySystem <|-- EntityUpdateSystem
+@enduml

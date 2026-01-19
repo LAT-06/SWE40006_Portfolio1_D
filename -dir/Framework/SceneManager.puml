@@ -1,0 +1,17 @@
+@startuml
+class SceneManager {
+    - _currentScene : Scene
+    - _nextScene : Scene
+    - _background : ParalaxeBackground
+    - _spritebatch : SpriteBatch
+    - _switchlock : object
+    + SceneManager()
+    + Initialize() : void
+    + SetBackground(background:ParalaxeBackground) : void
+    + GetCurrentScene() : Scene
+    + Switch(nextScene:Scene) : void
+    + Update(gameTime:GameTime) : void
+    + Draw(gameTime:GameTime) : void
+    - SwitchInternal() : void
+}
+@enduml

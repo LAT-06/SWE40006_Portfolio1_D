@@ -1,0 +1,32 @@
+@startuml
+struct RectangleF {
+    + {static} <<readonly>> Empty : RectangleF
+    + RectangleF(x:float, y:float, width:float, height:float)
+    + RectangleF(location:Vector2, size:Vector2)
+    + {static} FromLtrb(left:float, top:float, right:float, bottom:float) : RectangleF
+    + Location : Vector2 <<get>> <<set>>
+    + Size : Vector2 <<get>> <<set>>
+    + X : float <<get>> <<set>>
+    + Y : float <<get>> <<set>>
+    + Width : float <<get>> <<set>>
+    + Height : float <<get>> <<set>>
+    + Left : float <<get>>
+    + Top : float <<get>>
+    + Right : float <<get>>
+    + Bottom : float <<get>>
+    + IsEmpty : bool <<get>>
+    + <<override>> Equals(obj:object) : bool
+    + Contains(x:float, y:float) : bool
+    + Contains(pt:Vector2) : bool
+    + Contains(rect:RectangleF) : bool
+    + <<override>> GetHashCode() : int
+    + Inflate(x:float, y:float) : RectangleF
+    + Intersect(rect:RectangleF) : void
+    + {static} Intersect(a:RectangleF, b:RectangleF) : RectangleF
+    + IntersectsWith(rect:RectangleF) : bool
+    + {static} Union(a:RectangleF, b:RectangleF) : RectangleF
+    + Offset(off:Vector2) : RectangleF
+    + Offset(ox:float, oy:float) : RectangleF
+    + <<override>> ToString() : string
+}
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class Color2Particle {
+    - maxLife : float
+    + Color : Color <<get>> <<set>>
+    + FadingColor : Color <<get>> <<set>>
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Particle <|-- Color2Particle
+@enduml

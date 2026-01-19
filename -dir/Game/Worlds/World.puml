@@ -1,0 +1,16 @@
+@startuml
+class World {
+    + GameState : GameState
+    + Levels : List<Level>
+    + DayNightCycle : DayNightCycle <<get>>
+    + PlayerSpawnLevel : string <<get>> <<set>> = "overworld"
+    + World()
+    + {static} Load(store:WorldStorage) : World
+    + Save() : WorldStorage
+    + SpawnPlayer(player:Player) : void
+    + GetLevel(name:string) : Level
+    + GetLevel(id:int) : Level
+    + AddLevel(level:Level) : void
+    + Initialize(gameState:GameState) : void
+}
+@enduml

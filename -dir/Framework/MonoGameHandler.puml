@@ -1,0 +1,21 @@
+@startuml
+class MonoGameHandler {
+    + UpdateTime : int <<get>> = 0
+    + DrawTime : int <<get>> = 0
+    + Graphics : GraphicsDeviceManager <<get>>
+    - _updateStopwatch : Stopwatch
+    - _drawStopwatch : Stopwatch
+    +  <<event>> OnInitialize : EventHandler 
+    +  <<event>> OnLoadContent : EventHandler 
+    +  <<event>> OnUnloadContent : EventHandler 
+    +  <<event>> OnUpdate : GameloopEventHandler 
+    +  <<event>> OnDraw : GameloopEventHandler 
+    + Ticks : int <<get>> = 0
+    + MonoGameHandler()
+    # <<override>> Initialize() : void
+    # <<override>> LoadContent() : void
+    # <<override>> UnloadContent() : void
+    # <<override>> Update(gameTime:GameTime) : void
+    # <<override>> Draw(gameTime:GameTime) : void
+}
+@enduml

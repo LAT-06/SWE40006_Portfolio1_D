@@ -1,0 +1,12 @@
+@startuml
+class RendererCreature {
+    - {static} <<readonly>> FRAMES : int[]
+    - {static} <<readonly>> PICKEDUP_ENTITY_OFFSETS : Vector2[]
+    - _defaultSprite : _Sprite
+    - _liftingSprite : _Sprite
+    - _waterEffect : _Sprite
+    + RendererCreature(defaultSprite:_Sprite, liftingSprite:_Sprite)
+    + <<override>> Render(spriteBatch:SpriteBatch, entity:Entity, position:Vector2, gameTime:GameTime) : void
+}
+Renderer <|-- RendererCreature
+@enduml

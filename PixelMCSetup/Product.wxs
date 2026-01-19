@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="PixelMC Setup" Language="1033" Version="1.0.0.0" Manufacturer="Lam An Thinh" UpgradeCode="829a271a-8c59-4e26-89f1-804674cb6bf2">
+		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate EmbedCab="yes" />
+
+		<Feature Id="ProductFeature" Title="PixelMC" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+		</Feature>
+	</Product>
+
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFilesFolder">
+				<Directory Id="INSTALLFOLDER" Name="PixelMC" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+			
+			<Component Id="MainApp" Guid="*">
+				<File Id="PixelMC.exe" Source="$(var.PixelMC.TargetDir)PixelMC.exe" KeyPath="yes" />
+			</Component>
+
+			<Component Id="AppLogic" Guid="*">
+				<File Id="PixelMC.dll" Source="$(var.PixelMC.TargetDir)PixelMC.dll" />
+			</Component>
+
+			<Component Id="MonoGameLib" Guid="*">
+				<File Id="MonoGame.Framework.dll" Source="$(var.PixelMC.TargetDir)MonoGame.Framework.dll" />
+			</Component>
+
+			<Component Id="RuntimeConfig" Guid="*">
+				<File Id="PixelMC.runtimeconfig.json" Source="$(var.PixelMC.TargetDir)PixelMC.runtimeconfig.json" />
+			</Component>
+            
+            <Component Id="DepsJson" Guid="*">
+				<File Id="PixelMC.deps.json" Source="$(var.PixelMC.TargetDir)PixelMC.deps.json" />
+			</Component>
+
+		</ComponentGroup>
+	</Fragment>
+</Wix>

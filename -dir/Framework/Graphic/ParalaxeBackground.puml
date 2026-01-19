@@ -1,0 +1,8 @@
+@startuml
+class ParalaxeBackground {
+    + Layers : ParalaxeLayer[]
+    + Position : double = 0
+    + ParalaxeBackground(layers:ParalaxeLayer[])
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+@enduml

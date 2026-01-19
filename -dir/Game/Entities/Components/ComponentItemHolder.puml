@@ -1,0 +1,9 @@
+@startuml
+class ComponentItemHolder {
+    + HoldedItem : Item <<get>> <<set>> = null
+    + OnGameLoad(store:EntityStorage) : void
+    + OnGameSave(store:EntityStorage) : void
+}
+EntityComponent <|-- ComponentItemHolder
+IEntityComponentSaveLoad <|-- ComponentItemHolder
+@enduml

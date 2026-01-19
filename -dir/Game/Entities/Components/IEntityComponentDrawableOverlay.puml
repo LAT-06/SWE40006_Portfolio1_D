@@ -1,0 +1,5 @@
+@startuml
+interface IEntityComponentOverlay {
+    Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+@enduml

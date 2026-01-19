@@ -1,0 +1,17 @@
+@startuml
+class WidgetTextBox {
+    - _cursorIndex : int = 0
+    - _text : string = ""
+    + Style : Style <<get>> <<set>>
+    + FocusedStyle : Style <<get>> <<set>>
+    + AcceptedChar : string <<get>> <<set>>
+    + Text : string <<get>> <<set>>
+    + CursorIndex : int <<get>> <<set>>
+    + WidgetTextBox()
+    - OnTextInput(sender:object, e:PlatformTextInputEventArg) : void
+    - HandleSpecialChar(c:char, key:Keys) : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetTextBox
+@enduml

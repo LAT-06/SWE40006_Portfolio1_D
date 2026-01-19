@@ -1,0 +1,7 @@
+@startuml
+class ColoredParticle {
+    + Color : Color <<get>> <<set>>
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Particle <|-- ColoredParticle
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class LevelProperties {
+    + Name : string <<get>>
+    + AffectedByDayNightCycle : bool <<get>>
+    + AmbiantLight : Color <<get>>
+    + AmbiantTemperature : float <<get>>
+    + LevelProperties(name:string, affectedByDayNightCycle:bool, ambiantLight:Color, ambiantTemperature:float)
+}
+@enduml

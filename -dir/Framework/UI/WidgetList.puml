@@ -1,0 +1,29 @@
+@startuml
+abstract class ListItem {
+    + Parent : WidgetList
+    + {abstract} Draw(spriteBatch:SpriteBatch, host:Rectangle, gameTime:GameTime) : void
+}
+class ListItemText {
+    + Text : string <<get>> <<set>>
+    + ListItemText(text:string)
+    + <<override>> Draw(spriteBatch:SpriteBatch, host:Rectangle, gameTime:GameTime) : void
+}
+class WidgetList {
+    - _scrollOffset : int
+    + AlowUnselecting : bool <<get>> <<set>> = true
+    + ItemHeight : int <<get>> <<set>> = 48
+    + BackColor : Color <<get>> <<set>>
+    + SelectedItem : ListItem <<get>> = null
+    + OverItem : ListItem <<get>> = null
+    + Items : List<ListItem> <<get>>
+    - GetItemBound(index:int) : Rectangle
+    + SelectFirst() : void
+    + AddItem(item:ListItem) : void
+    + RemoveItem(item:ListItem) : void
+    + Clear() : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+ListItem <|-- ListItemText
+Widget <|-- WidgetList
+@enduml

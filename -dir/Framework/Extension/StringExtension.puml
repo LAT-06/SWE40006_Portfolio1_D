@@ -1,0 +1,5 @@
+@startuml
+class StringExtension <<static>> {
+    + {static} CombineWith(basePath:string, relative:string) : string
+}
+@enduml

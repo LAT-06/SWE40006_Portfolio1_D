@@ -1,0 +1,11 @@
+@startuml
+class Player {
+    + <<const>> MAX_SPEED : float
+    + LastLevel : int <<get>> <<set>>
+    + Player()
+    - Health_Killed(sender:object, e:System.EventArgs) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+}
+Entity <|-- Player
+@enduml

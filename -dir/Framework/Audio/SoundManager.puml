@@ -1,0 +1,12 @@
+@startuml
+class SoundManager {
+    - _transition : float = 1f
+    + SoundEffectInstances : List<SoundEffectInstance> <<get>> <<set>>
+    + PlayingSong : Song <<get>> <<set>>
+    + NextSong : Song <<get>> <<set>>
+    + Play(soundEffectPool:SoundEffectPool, RandomPitch:bool) : void
+    + Play(soundEffect:SoundEffect, RandomPitch:bool) : void
+    + Play(song:Song) : void
+    + Update(gameTime:GameTime) : void
+}
+@enduml

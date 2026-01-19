@@ -1,0 +1,8 @@
+@startuml
+class PlatformTextInputEventArg {
+    + Character : char <<get>>
+    + Key : Keys <<get>>
+    + PlatformTextInputEventArg(character:char, key:Keys)
+}
+EventArgs <|-- PlatformTextInputEventArg
+@enduml

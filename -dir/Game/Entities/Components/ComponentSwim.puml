@@ -1,0 +1,11 @@
+@startuml
+class ComponentSwim {
+    + IsSwiming : bool <<get>> <<set>> = false
+    + ShowAnimation : bool <<get>> <<set>> = true
+    + WasSwiming : bool <<get>> <<set>> = false
+    + IsSwimingPainfull : bool <<get>> <<set>> = true
+    + Update(gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentSwim
+IEntityComponentUpdatable <|-- ComponentSwim
+@enduml

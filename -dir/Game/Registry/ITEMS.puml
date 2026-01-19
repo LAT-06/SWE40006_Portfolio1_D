@@ -1,0 +1,34 @@
+@startuml
+class ITEMS <<static>> {
+    + {static} <<readonly>> ById : List<Item>
+    + {static} <<readonly>> ByName : Dictionary<string, Item>
+    + {static} BELT : Item
+    + {static} BOAT : Item
+    + {static} CHEST : Item
+    + {static} COAL : Item
+    + {static} CRAFTING_BENCH : Item
+    + {static} FURNACE : Item
+    + {static} GRASS_PATCH : Item
+    + {static} IRON_ORE : Item
+    + {static} LIGHTER : Item
+    + {static} PINE_CONE : Item
+    + {static} RAW_FISH : Item
+    + {static} SAND : Item
+    + {static} STONE : Item
+    + {static} TNT : Item
+    + {static} TORCH : Item
+    + {static} LANTERN : Item
+    + {static} WOOD_FLOOR : Item
+    + {static} MATERIAL_WOOD_LOG : Item
+    + {static} MATERIAL_WOOD_PLANK : Item
+    + {static} MATERIAL_WOOD_STICK : Item
+    + {static} WOOD_WALL : Item
+    + {static} WOOD_AXE : Item
+    + {static} WOOD_SWORD : Item
+    + {static} WOOD_PICKAXE : Item
+    + {static} WOOD_SHOVEL : Item
+    + {static} WOOD_HOE : Item
+    + {static} Initialize() : void
+    + {static} AttachTags() : void
+}
+@enduml

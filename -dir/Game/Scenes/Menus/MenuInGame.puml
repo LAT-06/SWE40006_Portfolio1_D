@@ -1,0 +1,7 @@
+@startuml
+class MenuInGame {
+    + MenuInGame(gameState:GameState)
+    + <<override>> Update(gameTime:GameTime) : void
+}
+Menu <|-- MenuInGame
+@enduml

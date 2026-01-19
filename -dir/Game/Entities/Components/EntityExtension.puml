@@ -1,0 +1,14 @@
+@startuml
+class EntityExtension <<static>> {
+    + {static} Pickup(entity:Entity, target:Entity) : void
+    + {static} Mount(entity:Entity, ride:Entity) : void
+    + {static} UnMount(entity:Entity) : void
+    + {static} InteractWith(entity:Entity, target:Entity, item:Item) : void
+    + {static} InteractWith(entity:Entity, coords:Coordinates, item:Item) : void
+    + {static} IsMoving(entity:Entity) : bool
+    + {static} IsSwimming(entity:Entity) : bool
+    + {static} IsHolding(entity:Entity) : bool
+    + {static} IsRiding(entity:Entity) : bool
+    + {static} GetHoldedEntity(entity:Entity) : Entity
+}
+@enduml

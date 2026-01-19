@@ -1,0 +1,7 @@
+@startuml
+class ComponentDropable {
+    + Items : List<Drop> <<get>> <<set>>
+    + Drop() : void
+}
+EntityComponent <|-- ComponentDropable
+@enduml

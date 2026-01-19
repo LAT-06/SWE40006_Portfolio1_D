@@ -1,0 +1,11 @@
+@startuml
+class ActionMoveToLocation {
+    - <<readonly>> _destination : Coordinates
+    - <<readonly>> _speed : float
+    + ActionMoveToLocation(destination:Coordinates, speed:float)
+    + IsStillRunning(agent:Agent) : bool
+    + Perform(agent:Agent, gameTime:GameTime) : void
+    + DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+}
+IAction <|-- ActionMoveToLocation
+@enduml

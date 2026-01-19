@@ -1,0 +1,9 @@
+@startuml
+class DesktopMainMenu {
+    + <<override>> Load() : void
+    + <<override>> Unload() : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+}
+Scene <|-- DesktopMainMenu
+@enduml

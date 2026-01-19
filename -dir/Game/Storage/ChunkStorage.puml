@@ -1,0 +1,12 @@
+@startuml
+class ChunkStorage {
+    + Registry : Dictionary<string, string> <<get>> <<set>>
+    + X : int <<get>> <<set>>
+    + Y : int <<get>> <<set>>
+    + Level : int <<get>> <<set>>
+    + Tiles : int[] <<get>> <<set>>
+    + Data : Dictionary<string, object>[] <<get>> <<set>>
+    + Entities : List<EntityStorage> <<get>> <<set>>
+    + ChunkStorage()
+}
+@enduml

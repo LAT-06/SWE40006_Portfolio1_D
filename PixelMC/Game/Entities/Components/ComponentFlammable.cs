@@ -1,0 +1,31 @@
+﻿using PixelMC.Framework;
+using PixelMC.Framework.Extension;
+
+namespace PixelMC.Entities.Components
+{
+    public class ComponentFlammable : EntityComponent
+    {
+        public bool IsBurning { get; private set; } = false;
+        public bool GotExtinguish { get; set; } = false;
+        public float BurnningTimer { get; set; } = 0f;
+
+        public void SetInFire()
+        {
+            if (!IsBurning)
+            {
+                IsBurning = true;
+                BurnningTimer = Rise.Rnd.NextFloat(7) + 3f;
+            }
+        }
+
+        public void Extinguish()
+        {
+            if (IsBurning)
+            {
+                IsBurning = false;
+                GotExtinguish = true;
+                BurnningTimer = 0f;
+            }
+        }
+    }
+}

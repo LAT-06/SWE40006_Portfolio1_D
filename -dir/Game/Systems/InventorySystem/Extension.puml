@@ -1,0 +1,6 @@
+@startuml
+class Extension <<static>> {
+    + {static} HoldedItem(entity:Entity) : Item
+    + {static} HoldItem(entity:Entity, item:Item) : bool
+}
+@enduml

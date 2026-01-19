@@ -1,0 +1,13 @@
+@startuml
+class Recipe {
+    + Result : Item <<get>> <<set>>
+    + Quantity : int <<get>> <<set>>
+    + Costs : List<RecipeCost> <<get>> <<set>>
+    + Recipe(result:Item, quantity:int)
+    + Recipe(result:Item, quantity:int, costs:RecipeCost[])
+    + AddCost(item:Item, quantity:int) : Recipe
+    + <<virtual>> CanBeCrafted(inventory:ItemStorage) : bool
+    + <<virtual>> Craft(inventory:ItemStorage) : bool
+    + <<virtual>> Craft(materialStorage:ItemStorage, destinationStorage:ItemStorage) : bool
+}
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class CircleMenuProcessor {
+    + CircleMenuProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- CircleMenuProcessor
+@enduml

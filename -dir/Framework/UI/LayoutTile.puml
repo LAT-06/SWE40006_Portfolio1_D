@@ -1,0 +1,7 @@
+@startuml
+class LayoutTile {
+    + Flow : LayoutTileDirection <<get>> <<set>>
+    # <<override>> DoLayout() : void
+}
+Layout <|-- LayoutTile
+@enduml

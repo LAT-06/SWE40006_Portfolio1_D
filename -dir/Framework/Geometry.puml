@@ -1,0 +1,9 @@
+@startuml
+class Geometry <<static>> {
+    - {static} <<readonly>> CircleCache : Dictionary<string, List<Vector2>>
+    + {static} Circle(radius:float, sides:int) : List<Vector2>
+    + {static} Arc(radius:float, sides:int, startingAngle:float, radians:float) : List<Vector2>
+    + {static} Line(p0:Point, p1:Point, action:Action<Point>) : void
+    + {static} Line(x:int, y:int, x2:int, y2:int, action:Action<Point>) : void
+}
+@enduml

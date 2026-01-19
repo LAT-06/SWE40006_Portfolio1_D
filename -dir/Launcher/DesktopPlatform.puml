@@ -1,0 +1,14 @@
+@startuml
+class DesktopPlatform {
+    - Window_TextInput(sender:object, e:Microsoft.Xna.Framework.TextInputEventArgs) : void
+    + <<override>> GetPlatformName() : string
+    + <<override>> GetScreenWidth() : int
+    + <<override>> GetScreenHeight() : int
+    + <<override>> GetStorageFolder() : string
+    + <<override>> Stop() : void
+    + <<override>> Initialize() : void
+    + <<override>> GetScreenScaling() : float
+    + <<override>> Update() : void
+}
+PlatformBase <|-- DesktopPlatform
+@enduml

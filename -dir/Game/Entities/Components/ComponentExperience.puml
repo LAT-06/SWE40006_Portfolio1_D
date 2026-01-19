@@ -1,0 +1,8 @@
+@startuml
+class ComponentExperience {
+    + XP : int <<get>> = 0
+    + TakeXP(points:int) : void
+    + TakeXP(orb:XpOrb) : void
+}
+EntityComponent <|-- ComponentExperience
+@enduml

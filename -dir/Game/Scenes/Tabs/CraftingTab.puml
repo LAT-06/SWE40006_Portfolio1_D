@@ -1,0 +1,16 @@
+@startuml
+class CraftingListItem {
+    - _recipe : Recipe
+    - _storage : ItemStorage
+    + CraftingListItem(recipe:Recipe, storage:ItemStorage)
+    + GetRecipe() : Recipe
+    + <<override>> Draw(spriteBatch:SpriteBatch, host:Rectangle, gameTime:GameTime) : void
+}
+class CraftingTab {
+    + CraftingList : WidgetList <<get>>
+    + CraftingTab(gameState:GameState, recipies:List<Recipe>)
+    - Craft(widget:Widget) : void
+}
+ListItem <|-- CraftingListItem
+InventoryTab <|-- CraftingTab
+@enduml

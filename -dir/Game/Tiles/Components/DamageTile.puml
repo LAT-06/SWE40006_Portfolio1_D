@@ -1,0 +1,12 @@
+@startuml
+class DamageTile {
+    + ReplacementTile : Tile <<get>> <<set>>
+    + MaxDamages : float <<get>> <<set>> = 5f
+    + {static} damageSprites : Sprite[]
+    + DamageTile()
+    + Draw(tile:Tile, spriteBatch:SpriteBatch, position:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+    + Hurt(damages:float, position:Coordinates, level:Level) : void
+}
+TileComponent <|-- DamageTile
+IDrawableTileComponent <|-- DamageTile
+@enduml

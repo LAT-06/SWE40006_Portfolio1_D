@@ -1,0 +1,14 @@
+@startuml
+class DebugManager {
+    - _sb : SpriteBatch
+    - fps : float
+    - ups : float
+    + HELP : bool <<get>> <<set>>
+    + GENERAL : bool <<get>> <<set>>
+    + GAME : bool <<get>> <<set>>
+    + UI : bool <<get>> <<set>>
+    + DebugManager()
+    + Update(gameTime:GameTime) : void
+    + Draw(gameTime:GameTime) : void
+}
+@enduml

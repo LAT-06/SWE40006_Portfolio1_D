@@ -1,0 +1,51 @@
+@startuml
+class Resources <<static>> {
+    + {static} ParalaxeForest : ParalaxeBackground
+    + {static} ParalaxeMontain : ParalaxeBackground
+    + {static} Sprites : _SpriteAtlas
+    + {static} SprPickup : Sprite
+    + {static} SprUnderWater : Sprite
+    + {static} MinimapIcon : Sprite[]
+    + {static} FontAlagard : SpriteFont
+    + {static} FontHack : SpriteFont
+    + {static} FontRomulus : SpriteFont
+    + {static} TileCreatures : SpriteSheet
+    + {static} TileEntities : SpriteSheet
+    + {static} TileGrass : SpriteSheet
+    + {static} TileGui : SpriteSheet
+    + {static} TileIcons : SpriteSheet
+    + {static} TileItems : SpriteSheet
+    + {static} TileMinimapIcon : SpriteSheet
+    + {static} TileRock : SpriteSheet
+    + {static} TileTiles : SpriteSheet
+    + {static} ImgZombie : Texture2D
+    + {static} ImgPlayer : Texture2D
+    + {static} ImgChicken : Texture2D
+    + {static} ImgDog : Texture2D
+    + {static} ImgCreatures : Texture2D
+    + {static} ImgEngineLogo : Texture2D
+    + {static} ImgEntities : Texture2D
+    + {static} ImgGrass : Texture2D
+    + {static} ImgGui : Texture2D
+    + {static} ImgHevadeaLogo : Texture2D
+    + {static} ImgIcons : Texture2D
+    + {static} ImgItems : Texture2D
+    + {static} ImgMap : Texture2D
+    + {static} ImgMapIcon : Texture2D
+    + {static} ImgMapOver : Texture2D
+    + {static} ImgHealthbar : Texture2D
+    + {static} ImgRock : Texture2D
+    + {static} ImgSwing : Texture2D
+    + {static} ImgTiles : Texture2D
+    + {static} MakerLogo : Texture2D
+    + {static} ImgWater : Texture2D
+    + {static} ImgLight : Texture2D
+    + {static} ImgShadow : Texture2D
+    + {static} UiClick : SoundEffect
+    + {static} UiOver : SoundEffect
+    + {static} PoolSwings : SoundEffectPool
+    + {static} Theme0 : Song
+    + {static} Overworld0 : Song
+    + {static} Load() : void
+}
+@enduml

@@ -1,0 +1,6 @@
+@startuml
+abstract class Renderer {
+    + {abstract} Render(spriteBatch:SpriteBatch, entity:Entity, position:Vector2, gameTime:GameTime) : void
+}
+EntityComponent <|-- Renderer
+@enduml

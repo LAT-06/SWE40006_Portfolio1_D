@@ -1,0 +1,9 @@
+@startuml
+class WidgetPanel {
+    + Content : Widget <<get>> <<set>> = null
+    + <<override>> RefreshLayout() : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetPanel
+@enduml

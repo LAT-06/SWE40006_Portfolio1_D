@@ -1,0 +1,7 @@
+@startuml
+class RECIPIES <<static>> {
+    + {static} <<readonly>> BenchCrafted : List<Recipe>
+    + {static} <<readonly>> HandCrafted : List<Recipe>
+    + {static} InitializeHandCraftedRecipe() : void
+}
+@enduml

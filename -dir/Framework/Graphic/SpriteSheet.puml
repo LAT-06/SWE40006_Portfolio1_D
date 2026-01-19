@@ -1,0 +1,11 @@
+@startuml
+class SpriteSheet {
+    - <<readonly>> TileCount : Point
+    + <<readonly>> Texture : Texture2D
+    + <<readonly>> TileSize : Point
+    + SpriteSheet(texture:Texture2D, tileSize:Point)
+    + GetTile(Index:int) : Rectangle
+    <<internal>> GetTile(position:Point) : Rectangle
+    + Draw(spriteBatch:SpriteBatch, index:int, destination:Rectangle, color:Color) : void
+}
+@enduml

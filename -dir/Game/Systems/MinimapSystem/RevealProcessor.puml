@@ -1,0 +1,8 @@
+@startuml
+class RevealProcessor {
+    + <<const>> REVEAL_RANGE : int = 16
+    + RevealProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- RevealProcessor
+@enduml

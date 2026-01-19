@@ -1,0 +1,12 @@
+@startuml
+struct CircleF {
+    + X : float <<get>>
+    + Y : float <<get>>
+    + Radius : float <<get>>
+    + Position : Vector2 <<get>>
+    + Bound : RectangleF <<get>>
+    + CircleF(x:float, y:float, radius:float)
+    + CircleF(pos:Vector2, radius:float)
+    + Containe(p:Vector2) : bool
+}
+@enduml

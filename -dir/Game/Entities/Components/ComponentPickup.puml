@@ -1,0 +1,14 @@
+@startuml
+class ComponentPickup {
+    + PickedUpEntity : Entity <<get>>
+    + Offset : int <<get>> <<set>> = 16
+    + Do() : void
+    + HasPickedUpEntity() : bool
+    + PickupEntity(entity:Entity) : bool
+    + LayDownEntity() : bool
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+}
+EntityComponent <|-- ComponentPickup
+IEntityComponentSaveLoad <|-- ComponentPickup
+@enduml

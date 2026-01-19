@@ -1,0 +1,9 @@
+@startuml
+abstract class TileRenderConnected {
+    + ConnectTo : List<Tile> <<get>> <<set>>
+    + OnlyRenderOnConnection : bool = false
+    + DoNotConnectToMe : bool <<get>> <<set>> = false
+    + GetTileConnection(level:Level, pos:Coordinates) : TileConnection
+}
+TileRender <|-- TileRenderConnected
+@enduml

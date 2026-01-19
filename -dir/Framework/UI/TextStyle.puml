@@ -1,0 +1,8 @@
+@startuml
+enum TextStyle {
+    Regular,
+    Bold,
+    DropShadow,
+    Rectangle,
+}
+@enduml

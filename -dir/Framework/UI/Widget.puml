@@ -1,0 +1,54 @@
+@startuml
+enum Dock {
+    Top,
+    Right,
+    Bottom,
+    Left,
+    Fill,
+    None,
+}
+enum MouseState {
+    Over,
+    Down,
+    None,
+}
+class Widget {
+    - _enabled : bool = true
+    + Enabled : bool <<get>> <<set>>
+    + Disabled : bool <<get>> <<set>>
+    + Focused : bool <<get>>
+    + CanGetFocus : bool <<get>> <<set>>
+    + Padding : Spacing <<get>> <<set>>
+    + Spacing : Spacing <<get>> <<set>>
+    + UnitBound : Rectangle <<get>> <<set>>
+    + UnitHost : Rectangle <<get>>
+    + UnitOffset : Point <<get>> <<set>>
+    # Bound : Rectangle <<get>>
+    # Host : Rectangle <<get>>
+    # Offset : Point <<get>>
+    + Dock : Dock <<get>> <<set>>
+    + Anchor : Anchor <<get>> <<set>>
+    + Origine : Anchor <<get>> <<set>>
+    + MouseState : MouseState <<get>> <<set>>
+    +  <<event>> MouseClick : WidgetEventHandler 
+    +  <<event>> MouseHold : WidgetEventHandler 
+    + <<virtual>> RefreshLayout() : void
+    + <<virtual>> Update(gameTime:GameTime) : void
+    + <<virtual>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + {static} Scale(v:float) : float
+    + {static} Scale(v:int) : int
+    + {static} Scale(s:Spacing) : Spacing
+    + {static} Scale(p:Point) : Point
+    + {static} Scale(p:Vector2) : Vector2
+    + {static} Scale(rect:Rectangle) : Rectangle
+    + {static} Scale(rect:RectangleF) : RectangleF
+    + Enable() : void
+    + Disable() : void
+    + Toggle() : void
+    + UpdateInternal(gameTime:GameTime) : void
+    + DrawIternal(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    - HandleInput() : void
+    + RegisterMouseClickEvent(func:WidgetEventHandler) : Widget
+    + RegisterMouseClickEvent(func:Action) : Widget
+}
+@enduml

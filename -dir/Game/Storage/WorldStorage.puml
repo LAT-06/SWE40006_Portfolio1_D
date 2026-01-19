@@ -1,0 +1,9 @@
+@startuml
+class WorldStorage {
+    + Time : double <<get>> <<set>> = 0
+    + SaveVersion : int <<get>> <<set>> = 1
+    + PlayerSpawnLevel : string <<get>> <<set>> = "null"
+    + Levels : List<string> <<get>> <<set>>
+    + WorldStorage()
+}
+@enduml

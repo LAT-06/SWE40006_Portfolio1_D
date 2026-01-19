@@ -1,0 +1,8 @@
+@startuml
+class WidgetMinimap {
+    - _gameState : GameState
+    + WidgetMinimap(gameState:GameState)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetMinimap
+@enduml

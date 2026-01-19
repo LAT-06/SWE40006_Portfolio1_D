@@ -1,0 +1,7 @@
+@startuml
+class Chest {
+    + Chest()
+    - EntityInteracte(sender:object, args:InteractEventArg) : void
+}
+Entity <|-- Chest
+@enduml

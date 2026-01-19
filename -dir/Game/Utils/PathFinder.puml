@@ -1,0 +1,20 @@
+@startuml
+class PathFinder <<static>> {
+    - {static} GetNode(nodes:Node[,], level:Level, x:int, y:int, walkable:Predicate<Tile>) : Node
+    + {static} GetNeighbour(nodes:Node[,], level:Level, node:Node, walkable:Predicate<Tile>) : List<Node>
+    + {static} GetPath(level:Level, result:List<Node>, startNode:Node, endNode:Node, walkable:Predicate<Tile>, openSetThreshold:int) : bool
+}
+class Node {
+    + Neighbour : List<Node> <<get>> <<set>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Walkable : bool <<get>> <<set>> = true
+    + Visited : bool <<get>> <<set>> = false
+    + GlobalGoal : float <<get>> <<set>>
+    + LocalGoal : float <<get>> <<set>>
+    + Parent : Node <<get>> <<set>>
+    + Node(x:int, y:int)
+    + DistanceTo(node:Node) : float
+}
+PathFinder +-- Node
+@enduml

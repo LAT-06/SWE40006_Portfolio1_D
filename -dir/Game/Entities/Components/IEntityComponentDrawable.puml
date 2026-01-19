@@ -1,0 +1,5 @@
+@startuml
+interface IEntityComponentDrawable {
+    Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+@enduml

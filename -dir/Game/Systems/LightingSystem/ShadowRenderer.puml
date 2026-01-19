@@ -1,0 +1,7 @@
+@startuml
+class ShadowSystem {
+    + ShadowSystem()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- ShadowSystem
+@enduml

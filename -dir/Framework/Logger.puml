@@ -1,0 +1,19 @@
+@startuml
+enum LoggerLevel {
+    None,
+    Debug,
+    Fine,
+    Info,
+    Warning,
+    Error,
+    Severe,
+}
+class Logger <<static>> {
+    + {static} Log(ex:Exception) : void
+    + {static} Log(message:string) : void
+    + {static} Log(level:LoggerLevel, message:string) : void
+    + {static} Log(message:string) : void
+    + {static} Log(level:LoggerLevel, message:string) : void
+    + {static} Log(callingClass:string, level:LoggerLevel, message:string) : void
+}
+@enduml

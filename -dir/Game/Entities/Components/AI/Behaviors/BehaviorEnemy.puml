@@ -1,0 +1,15 @@
+@startuml
+class BehaviorEnemy {
+    + AgroRange : float <<get>> <<set>> = 5f
+    + FollowRange : float <<get>> <<set>> = 7f
+    + MoveSpeedAgro : float <<get>> <<set>> = 0.5f
+    + Targets : Groupe<EntityBlueprint> <<get>> <<set>>
+    + Target : Entity <<get>> = null
+    - _lastTagetPosition : Coordinates = null
+    - _targetsOnSight : List<Entity>
+    - CheckLineOfSight(coords:Coordinates) : bool
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> DrawDebug(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+BehaviorAnimal <|-- BehaviorEnemy
+@enduml

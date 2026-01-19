@@ -1,0 +1,11 @@
+@startuml
+class Noise {
+    - <<readonly>> _permutation : int[]
+    + Noise(seed:int)
+    + Generate(x:double, y:double, z:double, octaves:int, persistence:double) : double
+    + Generate(x:double, y:double, z:double) : double
+    + Grad(hash:int, x:double, y:double, z:double) : double
+    + Fade(t:double) : double
+    + Lerp(a:double, b:double, x:double) : double
+}
+@enduml

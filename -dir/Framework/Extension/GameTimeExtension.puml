@@ -1,0 +1,6 @@
+@startuml
+class GameTimeExtension <<static>> {
+    + {static} GetDeltaTime(gameTime:GameTime) : float
+    + {static} GetTotalTime(gameTime:GameTime) : float
+}
+@enduml

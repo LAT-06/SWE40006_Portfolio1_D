@@ -1,0 +1,12 @@
+@startuml
+class ComponentMove {
+    - _moveTick : int
+    + IsMoving : bool <<get>>
+    + NoClip : bool <<get>> <<set>> = false
+    + MoveTo(tilePosition:Coordinates, speed:float, setFacing:bool) : void
+    + MoveTo(x:float, y:float, speed:float, setFacing:bool) : void
+    + Do(sx:float, sy:float, facing:Direction) : bool
+    + Do(sx:float, sy:float) : bool
+}
+EntityComponent <|-- ComponentMove
+@enduml

@@ -1,0 +1,5 @@
+@startuml
+class REGISTRY <<static>> {
+    + {static} Initialize() : void
+}
+@enduml

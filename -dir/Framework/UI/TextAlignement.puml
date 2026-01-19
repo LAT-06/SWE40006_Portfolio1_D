@@ -1,0 +1,9 @@
+@startuml
+enum TextAlignement {
+    Center,
+    Left,
+    Right,
+    Top,
+    Bottom,
+}
+@enduml

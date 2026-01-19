@@ -1,0 +1,9 @@
+@startuml
+class ComponentLightSource {
+    + Power : int <<get>> <<set>> = 32
+    + Color : Color <<get>> <<set>>
+    + IsOn : bool <<get>> <<set>> = false
+    + IsOff : bool <<get>>
+}
+EntityComponent <|-- ComponentLightSource
+@enduml

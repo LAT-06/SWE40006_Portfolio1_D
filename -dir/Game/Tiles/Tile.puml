@@ -1,0 +1,18 @@
+@startuml
+class Tile {
+    - _render : TileRender
+    - _tags : List<TileComponent>
+    + Name : string <<get>>
+    + BlockLineOfSight : bool <<get>> <<set>> = false
+    + MinimapColor : Color <<get>>
+    + Render : TileRender <<get>> <<set>>
+    + Tile(name:string, minimapColor:Color?)
+    + Tile(name:string, renderer:TileRender, minimapColor:Color?)
+    + Update(coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+    + Draw(spriteBatch:SpriteBatch, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+    + HasTag() : bool
+    + Tag() : T
+    + AddTag(tag:TileComponent) : void
+    + AddTag(tags:TileComponent[]) : void
+}
+@enduml

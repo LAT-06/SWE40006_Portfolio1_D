@@ -1,0 +1,13 @@
+@startuml
+class SceneGameplay {
+    + <<readonly>> GameState : GameState
+    + SceneGameplay(gameState:GameState)
+    - Game_CurrentMenuChange(oldMenu:Menu, newMenu:Menu) : void
+    + <<override>> Load() : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+    + <<override>> Unload() : void
+    + <<override>> GetDebugInfo() : string
+}
+Scene <|-- SceneGameplay
+@enduml

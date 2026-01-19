@@ -1,0 +1,6 @@
+@startuml
+class JsonWriter <<static>> {
+    + {static} ToJson(item:object) : string
+    - {static} AppendValue(stringBuilder:StringBuilder, item:object) : void
+}
+@enduml

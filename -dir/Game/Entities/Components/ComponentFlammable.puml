@@ -1,0 +1,10 @@
+@startuml
+class ComponentFlammable {
+    + IsBurning : bool <<get>> = false
+    + GotExtinguish : bool <<get>> <<set>> = false
+    + BurnningTimer : float <<get>> <<set>> = 0f
+    + SetInFire() : void
+    + Extinguish() : void
+}
+EntityComponent <|-- ComponentFlammable
+@enduml

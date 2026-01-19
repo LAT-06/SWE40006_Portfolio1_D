@@ -1,0 +1,16 @@
+@startuml
+class _SpriteAtlas {
+    + <<const>> CELL_SIZE : int = 8
+    + Bitmap : Bitmap <<get>>
+    + Texture : Texture2D <<get>>
+    + Sprites : Dictionary<string, _Sprite> <<get>>
+    - <<readonly>> _graphic : Graphics
+    - <<readonly>> _freeArea : bool[,]
+    + _SpriteAtlas(width:int, height:int, path:string)
+    + GetSprite(name:string) : _Sprite
+    + GetSprites(name:string) : List<_Sprite>
+    - InsertSprites(path:string) : List<_Sprite>
+    - GetPosition(width:int, height:int) : Point
+    - InsertSprite(name:string, bitmap:Bitmap) : void
+}
+@enduml

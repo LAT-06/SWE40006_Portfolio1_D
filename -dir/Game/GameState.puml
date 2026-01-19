@@ -1,0 +1,26 @@
+@startuml
+class GameState {
+    - _currentMenu : Menu
+    - _spriteBatchPool : LevelSpriteBatchPool
+    + SavePath : string <<get>> <<set>> = "./test/"
+    + Camera : Camera <<get>> <<set>>
+    + World : World <<get>> <<set>>
+    + LocalPlayer : PlayerSession <<get>> <<set>>
+    + Systems : List<EntitySystem> <<get>> <<set>>
+    + CurrentMenu : Menu <<get>> <<set>>
+    +  <<event>> CurrentMenuChange : CurrentMenuChangeHandler 
+    + Initialize() : void
+    + Draw(gameTime:GameTime) : void
+    + Update(gameTime:GameTime) : void
+    + QuickSave() : void
+    + SaveAndExit() : void
+    + GetSavePath() : string
+    + GetLevelSavePath(level:Level) : string
+    + GetLevelMinimapSavePath(level:Level) : string
+    + GetLevelMinimapDataPath(level:Level) : string
+    + Load(job:Job, saveFolder:string) : GameState
+    + LoadLevel(job:Job, gameState:GameState, levelName:string) : Level
+    + Save(job:Job, savePath:string) : void
+    - SaveLevel(job:Job, level:Level) : void
+}
+@enduml

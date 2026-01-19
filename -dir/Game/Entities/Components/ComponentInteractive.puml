@@ -1,0 +1,14 @@
+@startuml
+class InteractEventArg {
+    + <<readonly>> Direction : Direction
+    + <<readonly>> Entity : Entity
+    + <<readonly>> Item : Item
+    + InteractEventArg(entity:Entity, direction:Direction, item:Item)
+}
+class ComponentInteractive {
+    +  <<event>> Interacted : OnInteractHandle 
+    + Interacte(entity:Entity, attackDirection:Direction, item:Item) : void
+}
+EventArgs <|-- InteractEventArg
+EntityComponent <|-- ComponentInteractive
+@enduml

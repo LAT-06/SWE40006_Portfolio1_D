@@ -1,0 +1,18 @@
+@startuml
+class ItemStorage {
+    + Items : Dictionary<int, int> <<get>> <<set>>
+    + Capacity : int <<get>>
+    + ItemStorage(capacity:int)
+    + Add(item:Item, quantity:int) : int
+    + Add(item:Item) : bool
+    + HasFreeSlot() : bool
+    + Count() : int
+    + Count(item:Item) : int
+    + GetStackCount() : int
+    + GetStack(index:int) : Item
+    + Remove(item:Item, quantity:int) : void
+    + GetFreeSpace() : int
+    + DropOnGround(level:Level, x:float, y:float) : void
+    + DropOnGround(level:Level, item:Item, pos:Coordinates, count:int) : void
+}
+@enduml

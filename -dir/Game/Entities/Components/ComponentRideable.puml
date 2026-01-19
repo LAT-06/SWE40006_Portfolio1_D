@@ -1,0 +1,6 @@
+@startuml
+class ComponentRideable {
+    + Rider : Entity <<get>> <<set>>
+}
+EntityComponent <|-- ComponentRideable
+@enduml

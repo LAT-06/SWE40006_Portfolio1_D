@@ -1,0 +1,66 @@
+@startuml
+class Mathf <<static>> {
+    + <<const>> Deg2Rad : float = 0.0174533f
+    + <<const>> Deg2Grad : float = 1.1111111f
+    + <<const>> Epsilon : float = 1.4013e-045f
+    + <<const>> ExponentialE : float = 2.71828f
+    + <<const>> GoldenRatio : float = 1.61803f
+    + <<const>> Grad2Deg : float = 0.9f
+    + <<const>> Grad2Rad : float = 0.015708f
+    + <<const>> Infinity : float
+    + <<const>> NegativeInfinity : float
+    + <<const>> PI : float = 3.14159f
+    + <<const>> HALFPI : float
+    + <<const>> Rad2Deg : float = 57.2958f
+    + <<const>> Rad2Grad : float = 63.6619772f
+    + <<const>> TwoPI : float
+    + {static} Abs(a:int) : int
+    + {static} Abs(a:float) : float
+    + {static} Acos(a:float) : float
+    + {static} Approximately(a:float, b:float) : bool
+    + {static} Asin(a:float) : float
+    + {static} Atan(a:float) : float
+    + {static} Atan2(y:float, x:float) : float
+    + {static} Ceil(a:float) : float
+    + {static} CeilToInt(a:float) : int
+    + {static} Clamp(value:int, min:int, max:int) : int
+    + {static} Clamp(value:float, min:float, max:float) : float
+    + {static} Clamp01(value:float) : float
+    + {static} Clamp01(value:double) : double
+    + {static} ClosestPowerOfTwo(a:int) : int
+    + {static} Cos(a:float) : float
+    + {static} Exp(power:float) : float
+    + {static} Floor(a:float) : float
+    + {static} FloorToInt(a:float) : int
+    + {static} IsPowerOfTwo(value:int) : bool
+    + {static} Lerp(from:float, to:float, t:float) : float
+    + {static} Log(value:float) : float
+    + {static} Log10(value:float) : float
+    + {static} Max(a:int, b:int) : int
+    + {static} Max(a:float, b:float) : float
+    + {static} Max(values:int[]) : int
+    + {static} Max(values:float[]) : float
+    + {static} Min(a:int, b:int) : int
+    + {static} Min(a:float, b:float) : float
+    + {static} Min(values:int[]) : int
+    + {static} Min(values:float[]) : float
+    + {static} NextPowerOfTwo(a:int) : int
+    + {static} Pow(f:float, p:float) : float
+    + {static} RoughlyEqual(a:float, b:float, threshold:float) : bool
+    + {static} Round(f:float) : float
+    + {static} Round(f:float, decimals:int) : float
+    + {static} Round(f:float, decimals:int, mode:MidpointRounding) : float
+    + {static} RoundToInt(f:float) : int
+    + {static} RoundToInt(f:float, decimals:int) : int
+    + {static} RoundToInt(f:float, decimals:int, mode:MidpointRounding) : int
+    + {static} Sign(f:float) : float
+    + {static} Sin(f:float) : float
+    + {static} Sqrt(f:float) : float
+    + {static} Tan(f:float) : float
+    + {static} Distance(vec0:Vector2, vec1:Vector2) : float
+    + {static} Distance(aX:float, aY:float, bX:float, bY:float) : float
+    + {static} DistanceManhattan(aX:float, aY:float, bX:float, bY:float) : float
+    + {static} InRange(min:int, max:int, value:int) : bool
+    + {static} InRange(min:float, max:float, value:float) : bool
+}
+@enduml

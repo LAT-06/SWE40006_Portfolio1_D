@@ -1,0 +1,9 @@
+@startuml
+class XpOrb {
+    + Value : int <<get>> = 1
+    + XpOrb()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+}
+Entity <|-- XpOrb
+@enduml

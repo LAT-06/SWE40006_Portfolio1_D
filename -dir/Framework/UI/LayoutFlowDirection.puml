@@ -1,0 +1,8 @@
+@startuml
+enum LayoutFlowDirection {
+    TopToBottom,
+    BottomToTop,
+    LeftToRight,
+    RightToLeft,
+}
+@enduml

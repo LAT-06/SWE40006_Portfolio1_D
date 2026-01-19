@@ -1,0 +1,13 @@
+@startuml
+class LoadingScene {
+    - _job : Job
+    - _progressLabel : WidgetLabel
+    - _progressBar : WidgetProgress
+    + LoadingScene(job:Job)
+    + <<override>> Load() : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> Unload() : void
+}
+Scene <|-- LoadingScene
+@enduml

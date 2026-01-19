@@ -1,0 +1,8 @@
+@startuml
+class CollectionExtension <<static>> {
+    + {static} ForEarch(collection:IEnumerable<T>, action:Action<T>) : IEnumerable<T>
+    + {static} Clone(listToClone:IList<T>) : IList<T>
+    + {static} Pop(list:List<T>) : T
+    + {static} Push(list:List<T>, item:T) : void
+}
+@enduml

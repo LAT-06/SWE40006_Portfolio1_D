@@ -1,0 +1,10 @@
+@startuml
+class ActionWait {
+    - _time : float = 0f
+    + ActionWait(time:float)
+    + DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+    + IsStillRunning(agent:Agent) : bool
+    + Perform(agent:Agent, gameTime:GameTime) : void
+}
+IAction <|-- ActionWait
+@enduml

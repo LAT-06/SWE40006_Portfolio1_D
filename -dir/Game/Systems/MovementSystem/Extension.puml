@@ -1,0 +1,9 @@
+@startuml
+class Extension <<static>> {
+    + {static} Move(e:Entity, sx:float, sy:float) : void
+    - {static} CheckColision(e:Entity, l:Level, hb:RectangleF, ox:float, oy:float) : void
+    + {static} MoveTo(e:Entity, coords:Coordinates, speed:float) : void
+    + {static} MoveTo(e:Entity, x:float, y:float) : void
+    + {static} IsMoving(e:Entity) : bool
+}
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class SpriteRenderSystem {
+    + SpriteRenderSystem()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- SpriteRenderSystem
+@enduml

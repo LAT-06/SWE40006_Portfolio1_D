@@ -1,0 +1,16 @@
+@startuml
+class BspDecorator {
+    + Padding : Spacing <<get>> <<set>>
+    + Depth : int <<get>> <<set>> = 3
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + GenerateWall : bool <<get>> <<set>> = false
+    + GenerateFloor : bool <<get>> <<set>> = false
+    + GeneratePath : bool <<get>> <<set>> = false
+    + Wall : Tile <<get>> <<set>>
+    + Floor : Tile <<get>> <<set>>
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+    - Build(node:BspTreeNode, rnd:Random, level:Level) : void
+}
+LevelFeature <|-- BspDecorator
+@enduml

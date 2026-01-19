@@ -1,0 +1,9 @@
+@startuml
+class MonoGameExtension <<static>> {
+    + {static} IsLegalCharacter(font:SpriteFont, c:char) : bool
+    + {static} GetCenter(tex:Texture2D) : Vector2
+    + {static} Clear(tex:Texture2D, c:Color) : void
+    + {static} SetPixel(tex:Texture2D, x:int, y:int, c:Color) : void
+    + {static} GetTexture2DFromBitmap(device:GraphicsDevice, bitmap:Bitmap) : Texture2D
+}
+@enduml

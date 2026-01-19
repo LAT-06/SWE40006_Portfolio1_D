@@ -1,0 +1,10 @@
+@startuml
+class WidgetPlayerStats {
+    - <<readonly>> _energy : Sprite
+    - <<readonly>> _hearth : Sprite
+    - <<readonly>> _player : Player
+    + WidgetPlayerStats(player:Player)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetPlayerStats
+@enduml

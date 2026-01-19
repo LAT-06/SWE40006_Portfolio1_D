@@ -1,0 +1,14 @@
+@startuml
+class JsonReader <<static>> {
+    - {static} splitArrayPool : Stack<List<string>>
+    - {static} stringBuilder : StringBuilder
+    - {static} <<readonly>> fieldInfoCache : Dictionary<Type, Dictionary<string, FieldInfo>>
+    - {static} <<readonly>> propertyInfoCache : Dictionary<Type, Dictionary<string, PropertyInfo>>
+    + {static} FromJson(json:string) : T
+    - {static} AppendUntilStringEnd(appendEscapeCharacter:bool, startIdx:int, json:string) : int
+    - {static} Split(json:string) : List<string>
+    <<internal>> {static} ParseValue(type:Type, json:string) : object
+    - {static} ParseAnonymousValue(json:string) : object
+    - {static} ParseObject(type:Type, json:string) : object
+}
+@enduml

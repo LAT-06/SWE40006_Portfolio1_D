@@ -1,0 +1,14 @@
+@startuml
+class HouseFeature {
+    + Wall : Tile <<get>> <<set>>
+    + Floor : Tile <<get>> <<set>>
+    + MinSize : Point <<get>> <<set>>
+    + MaxSize : Point <<get>> <<set>>
+    + CanBePlacedOn : List<Tile> <<get>> <<set>>
+    - _progress : float = 0f
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+LevelFeature <|-- HouseFeature
+@enduml

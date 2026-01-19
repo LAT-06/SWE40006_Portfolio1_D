@@ -1,0 +1,24 @@
+@startuml
+class DayStage {
+    + <<readonly>> Name : string
+    + <<readonly>> Duration : double
+    + <<readonly>> LightColor : Color
+    + DayStage(name:string, duration:double, lightColor:Color)
+}
+class DayNightCycle {
+    - _stages : List<DayStage>
+    - _previousStage : DayStage
+    - _currentStage : DayStage
+    + Time : double <<get>> <<set>>
+    + CycleDuration : double <<get>>
+    + Transition : double <<get>> <<set>> = 5
+    + TimeOfTheDay : double <<get>>
+    + DayCount : int <<get>>
+    + DayNightCycle(dayStages:DayStage[])
+    + GetDayStage(time:double) : DayStage
+    + GetCurrentStage() : DayStage
+    + GetTimeOfTheCurrentStage() : double
+    + UpdateTime(elapsedTime:double) : void
+    + GetAmbiantLight() : Color
+}
+@enduml

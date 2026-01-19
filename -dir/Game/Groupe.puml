@@ -1,0 +1,8 @@
+@startuml
+class "Groupe`1"<T> {
+    + Name : string <<get>>
+    + Members : List<T> <<get>> <<set>>
+    + Groupe(name:string)
+    + Groupe(name:string, members:T[])
+}
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class BreakableTile {
+    + ReplacementTile : Tile <<get>> <<set>>
+    + Break(position:Coordinates, level:Level) : void
+}
+TileComponent <|-- BreakableTile
+@enduml

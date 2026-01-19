@@ -1,0 +1,7 @@
+@startuml
+class "GenericEntityBlueprint`1"<T> {
+    + GenericEntityBlueprint(name:string)
+    + <<override>> Construct() : Entity
+}
+EntityBlueprint <|-- "GenericEntityBlueprint`1"
+@enduml

@@ -1,0 +1,8 @@
+@startuml
+class LightSystem {
+    + LightSystem()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+    + {static} DrawLight(spriteBatch:SpriteBatch, x:float, y:float, power:float, color:Color) : void
+}
+EntityDrawSystem <|-- LightSystem
+@enduml

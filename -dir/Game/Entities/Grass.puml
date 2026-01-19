@@ -1,0 +1,9 @@
+@startuml
+class Grass {
+    + Variant : int <<get>> <<set>> = 0
+    - {static} _sprites : Sprite[]
+    + Grass()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Entity <|-- Grass
+@enduml

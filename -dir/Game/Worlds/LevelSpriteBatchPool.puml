@@ -1,0 +1,12 @@
+@startuml
+class LevelSpriteBatchPool {
+    + Tiles : SpriteBatch <<get>>
+    + Entities : SpriteBatch <<get>>
+    + Overlay : SpriteBatch <<get>>
+    + Lights : SpriteBatch <<get>>
+    + Shadows : SpriteBatch <<get>>
+    + Generic : SpriteBatch <<get>>
+    + LevelSpriteBatchPool()
+    + Begin(camera:Camera) : void
+}
+@enduml

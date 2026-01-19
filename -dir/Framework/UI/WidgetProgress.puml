@@ -1,0 +1,9 @@
+@startuml
+class WidgetProgress {
+    + ProgressColor : Color <<get>> <<set>>
+    + Color : Color <<get>> <<set>>
+    + Value : float <<get>> <<set>> = 0f
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetProgress
+@enduml

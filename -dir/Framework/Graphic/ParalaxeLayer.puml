@@ -1,0 +1,7 @@
+@startuml
+class ParalaxeLayer {
+    + Texture : Texture2D <<get>>
+    + Factor : double <<get>>
+    + ParalaxeLayer(texture:Texture2D, factor:double)
+}
+@enduml

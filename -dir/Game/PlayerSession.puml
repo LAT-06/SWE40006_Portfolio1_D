@@ -1,0 +1,14 @@
+@startuml
+class PlayerSession {
+    + Name : string <<get>> <<set>>
+    + Token : int <<get>> <<set>>
+    + Entity : Player <<get>> <<set>>
+    + HasJoined : bool <<get>>
+    - _gameState : GameState
+    + PlayerSession(name:string, token:int, entity:Player)
+    + Join(gameState:GameState) : void
+    + Respawn() : void
+    + {static} Load(store:PlayerStorage) : PlayerSession
+    + Save() : PlayerStorage
+}
+@enduml

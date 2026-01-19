@@ -1,0 +1,7 @@
+@startuml
+class ActionItemTag {
+    + Action : Action<Entity, Coordinates>
+    + <<override>> InteracteOn(user:Entity, pos:Coordinates) : void
+}
+InteractItemTag <|-- ActionItemTag
+@enduml

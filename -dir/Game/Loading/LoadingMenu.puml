@@ -1,0 +1,11 @@
+@startuml
+class LoadingMenu {
+    - _job : Job
+    - _progressLabel : WidgetLabel
+    - _progressBar : WidgetProgress
+    + LoadingMenu(title:string, job:Job, gameState:GameState)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> Update(gameTime:GameTime) : void
+}
+Menu <|-- LoadingMenu
+@enduml

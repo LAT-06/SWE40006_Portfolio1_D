@@ -1,0 +1,11 @@
+@startuml
+class SpriteBatchBeginState {
+    + SortMode : SpriteSortMode <<get>> <<set>>
+    + BlendState : BlendState <<get>> <<set>> = null
+    + SamplerState : SamplerState <<get>> <<set>> = null
+    + DepthStencilState : DepthStencilState <<get>> <<set>> = null
+    + RasterizerState : RasterizerState <<get>> <<set>> = null
+    + Effect : Effect <<get>> <<set>> = null
+    + TransformMatrix : Matrix? <<get>> <<set>> = null
+}
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+class Spacing {
+    + All : float <<set>>
+    + Vertical : float <<set>>
+    + Horizontal : float <<set>>
+    + Top : float <<get>> <<set>> = 0
+    + Bottom : float <<get>> <<set>> = 0
+    + Left : float <<get>> <<set>> = 0
+    + Right : float <<get>> <<set>> = 0
+    + Spacing()
+    + Spacing(all:float)
+    + Spacing(horizontal:float, vertical:float)
+    + Spacing(top:float, bottom:float, left:float, right:float)
+    + Apply(rect:Rectangle) : Rectangle
+    + Apply(rect:RectangleF) : RectangleF
+    + {static} Lerp(from:Spacing, to:Spacing, v:float) : Spacing
+}
+@enduml

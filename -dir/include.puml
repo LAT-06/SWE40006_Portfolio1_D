@@ -1,0 +1,3146 @@
+@startuml
+class Charsets <<static>> {
+    + {static} Backspace : char <<get>>
+    + {static} <<readonly>> Special : char[]
+    + {static} Braces : string <<get>>
+    + {static} Numeric : string <<get>>
+    + {static} LowerCase : string <<get>>
+    + {static} UpperCase : string <<get>>
+    + {static} Alpha : string <<get>>
+    + {static} AlphaNumeric : string <<get>>
+    + {static} ASCII : string <<get>>
+}
+struct CircleF {
+    + X : float <<get>>
+    + Y : float <<get>>
+    + Radius : float <<get>>
+    + Position : Vector2 <<get>>
+    + Bound : RectangleF <<get>>
+    + CircleF(x:float, y:float, radius:float)
+    + CircleF(pos:Vector2, radius:float)
+    + Containe(p:Vector2) : bool
+}
+class Collision <<static>> {
+    + {static} Colliding(x1:float, y1:float, w1:float, h1:float, x2:float, y2:float, w2:float, h2:float) : bool
+}
+class ColorPalette <<static>> {
+    + {static} Accent : Color <<get>>
+    + {static} BorderIdle : Color <<get>>
+    + {static} BorderOver : Color <<get>>
+    + {static} BorderDown : Color <<get>>
+    + {static} BackgroundIdle : Color <<get>>
+    + {static} BackgroundOver : Color <<get>>
+    + {static} BackgroundDown : Color <<get>>
+}
+class Config {
+    + MasterVolume : float <<get>> <<set>> = 1f
+    + MusicVolume : float <<get>> <<set>> = 1f
+    + EffectVolume : float <<get>> <<set>> = 1f
+    + ScreenWidth : int <<get>> <<set>> = 1366
+    + ScreenHeight : int <<get>> <<set>> = 768
+    + Fullscreen : bool <<get>> <<set>> = false
+    + UIScaling : float <<get>> <<set>> = 1f
+    + Save(file:string) : void
+    + Load(file:string) : void
+    + Apply() : void
+}
+enum EasingFunctions {
+    Linear,
+    QuadraticEaseIn,
+    QuadraticEaseOut,
+    QuadraticEaseInOut,
+    CubicEaseIn,
+    CubicEaseOut,
+    CubicEaseInOut,
+    QuarticEaseIn,
+    QuarticEaseOut,
+    QuarticEaseInOut,
+    QuinticEaseIn,
+    QuinticEaseOut,
+    QuinticEaseInOut,
+    SineEaseIn,
+    SineEaseOut,
+    SineEaseInOut,
+    CircularEaseIn,
+    CircularEaseOut,
+    CircularEaseInOut,
+    ExponentialEaseIn,
+    ExponentialEaseOut,
+    ExponentialEaseInOut,
+    ElasticEaseIn,
+    ElasticEaseOut,
+    ElasticEaseInOut,
+    BackEaseIn,
+    BackEaseOut,
+    BackEaseInOut,
+    BounceEaseIn,
+    BounceEaseOut,
+    BounceEaseInOut,
+}
+class Easing <<static>> {
+    + {static} Interpolate(p:float, function:EasingFunctions) : float
+    + {static} Linear(p:float) : float
+    + {static} QuadraticEaseIn(p:float) : float
+    + {static} QuadraticEaseOut(p:float) : float
+    + {static} QuadraticEaseInOut(p:float) : float
+    + {static} CubicEaseIn(p:float) : float
+    + {static} CubicEaseOut(p:float) : float
+    + {static} CubicEaseInOut(p:float) : float
+    + {static} QuarticEaseIn(p:float) : float
+    + {static} QuarticEaseOut(p:float) : float
+    + {static} QuarticEaseInOut(p:float) : float
+    + {static} QuinticEaseIn(p:float) : float
+    + {static} QuinticEaseOut(p:float) : float
+    + {static} QuinticEaseInOut(p:float) : float
+    + {static} SineEaseIn(p:float) : float
+    + {static} SineEaseOut(p:float) : float
+    + {static} SineEaseInOut(p:float) : float
+    + {static} CircularEaseIn(p:float) : float
+    + {static} CircularEaseOut(p:float) : float
+    + {static} CircularEaseInOut(p:float) : float
+    + {static} ExponentialEaseIn(p:float) : float
+    + {static} ExponentialEaseOut(p:float) : float
+    + {static} ExponentialEaseInOut(p:float) : float
+    + {static} ElasticEaseIn(p:float) : float
+    + {static} ElasticEaseOut(p:float) : float
+    + {static} ElasticEaseInOut(p:float) : float
+    + {static} BackEaseIn(p:float) : float
+    + {static} BackEaseOut(p:float) : float
+    + {static} BackEaseInOut(p:float) : float
+    + {static} BounceEaseIn(p:float) : float
+    + {static} BounceEaseOut(p:float) : float
+    + {static} BounceEaseInOut(p:float) : float
+}
+class Geometry <<static>> {
+    - {static} <<readonly>> CircleCache : Dictionary<string, List<Vector2>>
+    + {static} Circle(radius:float, sides:int) : List<Vector2>
+    + {static} Arc(radius:float, sides:int, startingAngle:float, radians:float) : List<Vector2>
+    + {static} Line(p0:Point, p1:Point, action:Action<Point>) : void
+    + {static} Line(x:int, y:int, x2:int, y2:int, action:Action<Point>) : void
+}
+enum LoggerLevel {
+    None,
+    Debug,
+    Fine,
+    Info,
+    Warning,
+    Error,
+    Severe,
+}
+class Logger <<static>> {
+    + {static} Log(ex:Exception) : void
+    + {static} Log(message:string) : void
+    + {static} Log(level:LoggerLevel, message:string) : void
+    + {static} Log(message:string) : void
+    + {static} Log(level:LoggerLevel, message:string) : void
+    + {static} Log(callingClass:string, level:LoggerLevel, message:string) : void
+}
+class Mathf <<static>> {
+    + <<const>> Deg2Rad : float = 0.0174533f
+    + <<const>> Deg2Grad : float = 1.1111111f
+    + <<const>> Epsilon : float = 1.4013e-045f
+    + <<const>> ExponentialE : float = 2.71828f
+    + <<const>> GoldenRatio : float = 1.61803f
+    + <<const>> Grad2Deg : float = 0.9f
+    + <<const>> Grad2Rad : float = 0.015708f
+    + <<const>> Infinity : float
+    + <<const>> NegativeInfinity : float
+    + <<const>> PI : float = 3.14159f
+    + <<const>> HALFPI : float
+    + <<const>> Rad2Deg : float = 57.2958f
+    + <<const>> Rad2Grad : float = 63.6619772f
+    + <<const>> TwoPI : float
+    + {static} Abs(a:int) : int
+    + {static} Abs(a:float) : float
+    + {static} Acos(a:float) : float
+    + {static} Approximately(a:float, b:float) : bool
+    + {static} Asin(a:float) : float
+    + {static} Atan(a:float) : float
+    + {static} Atan2(y:float, x:float) : float
+    + {static} Ceil(a:float) : float
+    + {static} CeilToInt(a:float) : int
+    + {static} Clamp(value:int, min:int, max:int) : int
+    + {static} Clamp(value:float, min:float, max:float) : float
+    + {static} Clamp01(value:float) : float
+    + {static} Clamp01(value:double) : double
+    + {static} ClosestPowerOfTwo(a:int) : int
+    + {static} Cos(a:float) : float
+    + {static} Exp(power:float) : float
+    + {static} Floor(a:float) : float
+    + {static} FloorToInt(a:float) : int
+    + {static} IsPowerOfTwo(value:int) : bool
+    + {static} Lerp(from:float, to:float, t:float) : float
+    + {static} Log(value:float) : float
+    + {static} Log10(value:float) : float
+    + {static} Max(a:int, b:int) : int
+    + {static} Max(a:float, b:float) : float
+    + {static} Max(values:int[]) : int
+    + {static} Max(values:float[]) : float
+    + {static} Min(a:int, b:int) : int
+    + {static} Min(a:float, b:float) : float
+    + {static} Min(values:int[]) : int
+    + {static} Min(values:float[]) : float
+    + {static} NextPowerOfTwo(a:int) : int
+    + {static} Pow(f:float, p:float) : float
+    + {static} RoughlyEqual(a:float, b:float, threshold:float) : bool
+    + {static} Round(f:float) : float
+    + {static} Round(f:float, decimals:int) : float
+    + {static} Round(f:float, decimals:int, mode:MidpointRounding) : float
+    + {static} RoundToInt(f:float) : int
+    + {static} RoundToInt(f:float, decimals:int) : int
+    + {static} RoundToInt(f:float, decimals:int, mode:MidpointRounding) : int
+    + {static} Sign(f:float) : float
+    + {static} Sin(f:float) : float
+    + {static} Sqrt(f:float) : float
+    + {static} Tan(f:float) : float
+    + {static} Distance(vec0:Vector2, vec1:Vector2) : float
+    + {static} Distance(aX:float, aY:float, bX:float, bY:float) : float
+    + {static} DistanceManhattan(aX:float, aY:float, bX:float, bY:float) : float
+    + {static} InRange(min:int, max:int, value:int) : bool
+    + {static} InRange(min:float, max:float, value:float) : bool
+}
+class MonoGameHandler {
+    + UpdateTime : int <<get>> = 0
+    + DrawTime : int <<get>> = 0
+    + Graphics : GraphicsDeviceManager <<get>>
+    - _updateStopwatch : Stopwatch
+    - _drawStopwatch : Stopwatch
+    +  <<event>> OnInitialize : EventHandler 
+    +  <<event>> OnLoadContent : EventHandler 
+    +  <<event>> OnUnloadContent : EventHandler 
+    +  <<event>> OnUpdate : GameloopEventHandler 
+    +  <<event>> OnDraw : GameloopEventHandler 
+    + Ticks : int <<get>> = 0
+    + MonoGameHandler()
+    # <<override>> Initialize() : void
+    # <<override>> LoadContent() : void
+    # <<override>> UnloadContent() : void
+    # <<override>> Update(gameTime:GameTime) : void
+    # <<override>> Draw(gameTime:GameTime) : void
+}
+class Noise {
+    - <<readonly>> _permutation : int[]
+    + Noise(seed:int)
+    + Generate(x:double, y:double, z:double, octaves:int, persistence:double) : double
+    + Generate(x:double, y:double, z:double) : double
+    + Grad(hash:int, x:double, y:double, z:double) : double
+    + Fade(t:double) : double
+    + Lerp(a:double, b:double, x:double) : double
+}
+struct RectangleF {
+    + {static} <<readonly>> Empty : RectangleF
+    + RectangleF(x:float, y:float, width:float, height:float)
+    + RectangleF(location:Vector2, size:Vector2)
+    + {static} FromLtrb(left:float, top:float, right:float, bottom:float) : RectangleF
+    + Location : Vector2 <<get>> <<set>>
+    + Size : Vector2 <<get>> <<set>>
+    + X : float <<get>> <<set>>
+    + Y : float <<get>> <<set>>
+    + Width : float <<get>> <<set>>
+    + Height : float <<get>> <<set>>
+    + Left : float <<get>>
+    + Top : float <<get>>
+    + Right : float <<get>>
+    + Bottom : float <<get>>
+    + IsEmpty : bool <<get>>
+    + <<override>> Equals(obj:object) : bool
+    + Contains(x:float, y:float) : bool
+    + Contains(pt:Vector2) : bool
+    + Contains(rect:RectangleF) : bool
+    + <<override>> GetHashCode() : int
+    + Inflate(x:float, y:float) : RectangleF
+    + Intersect(rect:RectangleF) : void
+    + {static} Intersect(a:RectangleF, b:RectangleF) : RectangleF
+    + IntersectsWith(rect:RectangleF) : bool
+    + {static} Union(a:RectangleF, b:RectangleF) : RectangleF
+    + Offset(off:Vector2) : RectangleF
+    + Offset(ox:float, oy:float) : RectangleF
+    + <<override>> ToString() : string
+}
+class Rise <<static>> {
+    + {static} NoGraphic : bool <<get>> = false
+    + {static} BackgroundThread : ConcurrentQueue<Job>
+    + {static} GameLoopThread : ConcurrentQueue<Job>
+    + {static} Controller : Controller
+    + {static} Pointing : Pointing
+    + {static} Input : LegacyInputManager
+    + {static} Graphic : GraphicManager
+    + {static} Sound : SoundManager
+    + {static} Platform : PlatformBase
+    + {static} Debug : DebugManager
+    + {static} MonoGame : MonoGameHandler
+    + {static} Scene : SceneManager
+    + {static} Ui : UiManager
+    + {static} Resources : ResourcesManager
+    + {static} Rnd : Random
+    + {static} Config : Config
+    - {static} _startScene : Scene
+    - {static} _initializeAction : Action
+    + {static} InitializeNoGraphic(platform:PlatformBase) : void
+    + {static} Initialize(platform:PlatformBase) : void
+    + {static} Start(startScene:Scene, initializeAction:Action) : void
+    - {static} MonoGameOnInitialize(sender:object, eventArgs:EventArgs) : void
+    - {static} MonoGameOnLoadContent(sender:object, eventArgs:EventArgs) : void
+    - {static} MonoGameOnUnloadContent(sender:object, eventArgs:EventArgs) : void
+    - {static} MonoGameOnUpdate(sender:Microsoft.Xna.Framework.Game, gameTime:GameTime) : void
+    - {static} MonoGameOnDraw(sender:Microsoft.Xna.Framework.Game, gameTime:GameTime) : void
+}
+abstract class Scene {
+    + Container : Widget <<get>> <<set>>
+    # Scene()
+    + <<virtual>> GetDebugInfo() : string
+    + RefreshLayout() : void
+    + Update(gameTime:GameTime) : void
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + {abstract} Load() : void
+    + {abstract} OnUpdate(gameTime:GameTime) : void
+    + {abstract} OnDraw(gameTime:GameTime) : void
+    + {abstract} Unload() : void
+}
+class SceneManager {
+    - _currentScene : Scene
+    - _nextScene : Scene
+    - _background : ParalaxeBackground
+    - _spritebatch : SpriteBatch
+    - _switchlock : object
+    + SceneManager()
+    + Initialize() : void
+    + SetBackground(background:ParalaxeBackground) : void
+    + GetCurrentScene() : Scene
+    + Switch(nextScene:Scene) : void
+    + Update(gameTime:GameTime) : void
+    + Draw(gameTime:GameTime) : void
+    - SwitchInternal() : void
+}
+class Spacing {
+    + All : float <<set>>
+    + Vertical : float <<set>>
+    + Horizontal : float <<set>>
+    + Top : float <<get>> <<set>> = 0
+    + Bottom : float <<get>> <<set>> = 0
+    + Left : float <<get>> <<set>> = 0
+    + Right : float <<get>> <<set>> = 0
+    + Spacing()
+    + Spacing(all:float)
+    + Spacing(horizontal:float, vertical:float)
+    + Spacing(top:float, bottom:float, left:float, right:float)
+    + Apply(rect:Rectangle) : Rectangle
+    + Apply(rect:RectangleF) : RectangleF
+    + {static} Lerp(from:Spacing, to:Spacing, v:float) : Spacing
+}
+class Camera {
+    + FocusEntity : Entity <<get>> <<set>>
+    + Coordinates : Coordinates <<get>>
+    + Camera(focusEntity:Entity)
+    + JumpToFocusEntity() : void
+    + <<override>> Animate(gameTime:GameTime) : void
+}
+class Coordinates {
+    + {static} Zero : Coordinates <<get>>
+    + X : int <<get>> <<set>>
+    + Y : int <<get>> <<set>>
+    + WorldX : int <<get>>
+    + WorldY : int <<get>>
+    + Coordinates(x:int, y:int)
+    + ToOnScreenPosition() : Point
+    + GetCenter() : Vector2
+    + ToRectangle() : Rectangle
+    + Distance(to:Coordinates) : float
+    + IsColliding(e:Entity, width:int, height:int) : bool
+    + IsColliding(rect:Rectangle) : bool
+    + IsColliding(x:float, y:float, width:int, height:int) : bool
+    + ToPoint() : Point
+    + ToVector2() : Vector2
+    + AsNode() : PathFinder.Node
+    + InLevelBound(level:Level) : bool
+    # Equals(other:Coordinates) : bool
+    + <<override>> Equals(obj:object) : bool
+    + <<override>> GetHashCode() : int
+}
+class Game <<static>> {
+    + {static} <<readonly>> Unit : int = 16
+    + {static} <<readonly>> Title : string = "PixelMC"
+    + {static} <<readonly>> SubTitle : string = "\"UIA\""
+    + {static} <<readonly>> Version : string = "LAT_10558512"
+    + {static} <<readonly>> VersionNumber : int = 2
+    + {static} LastGameFile : string <<get>>
+    + {static} ConfigFile : string <<get>>
+    + {static} ServersFile : string <<get>>
+    + {static} SavesFolder : string <<get>>
+    + {static} ModsFolder : string <<get>>
+    + {static} PlayersFolder : string <<get>>
+    + {static} Initialize() : void
+    + {static} SetLastGame(path:string) : void
+    + {static} GetLastGame() : string
+    + {static} GoToTileScreen() : void
+    + {static} GoToMainMenu() : void
+    + {static} Play(gamePath:string) : void
+    + {static} New(name:string, seedString:string, generator:Generator) : void
+    + {static} New(name:string, seed:int, generator:Generator) : void
+}
+class GameState {
+    - _currentMenu : Menu
+    - _spriteBatchPool : LevelSpriteBatchPool
+    + SavePath : string <<get>> <<set>> = "./test/"
+    + Camera : Camera <<get>> <<set>>
+    + World : World <<get>> <<set>>
+    + LocalPlayer : PlayerSession <<get>> <<set>>
+    + Systems : List<EntitySystem> <<get>> <<set>>
+    + CurrentMenu : Menu <<get>> <<set>>
+    +  <<event>> CurrentMenuChange : CurrentMenuChangeHandler 
+    + Initialize() : void
+    + Draw(gameTime:GameTime) : void
+    + Update(gameTime:GameTime) : void
+    + QuickSave() : void
+    + SaveAndExit() : void
+    + GetSavePath() : string
+    + GetLevelSavePath(level:Level) : string
+    + GetLevelMinimapSavePath(level:Level) : string
+    + GetLevelMinimapDataPath(level:Level) : string
+    + Load(job:Job, saveFolder:string) : GameState
+    + LoadLevel(job:Job, gameState:GameState, levelName:string) : Level
+    + Save(job:Job, savePath:string) : void
+    - SaveLevel(job:Job, level:Level) : void
+}
+class "Groupe`1"<T> {
+    + Name : string <<get>>
+    + Members : List<T> <<get>> <<set>>
+    + Groupe(name:string)
+    + Groupe(name:string, members:T[])
+}
+class PlayerSession {
+    + Name : string <<get>> <<set>>
+    + Token : int <<get>> <<set>>
+    + Entity : Player <<get>> <<set>>
+    + HasJoined : bool <<get>>
+    - _gameState : GameState
+    + PlayerSession(name:string, token:int, entity:Player)
+    + Join(gameState:GameState) : void
+    + Respawn() : void
+    + {static} Load(store:PlayerStorage) : PlayerSession
+    + Save() : PlayerStorage
+}
+class Resources <<static>> {
+    + {static} ParalaxeForest : ParalaxeBackground
+    + {static} ParalaxeMontain : ParalaxeBackground
+    + {static} Sprites : _SpriteAtlas
+    + {static} SprPickup : Sprite
+    + {static} SprUnderWater : Sprite
+    + {static} MinimapIcon : Sprite[]
+    + {static} FontAlagard : SpriteFont
+    + {static} FontHack : SpriteFont
+    + {static} FontRomulus : SpriteFont
+    + {static} TileCreatures : SpriteSheet
+    + {static} TileEntities : SpriteSheet
+    + {static} TileGrass : SpriteSheet
+    + {static} TileGui : SpriteSheet
+    + {static} TileIcons : SpriteSheet
+    + {static} TileItems : SpriteSheet
+    + {static} TileMinimapIcon : SpriteSheet
+    + {static} TileRock : SpriteSheet
+    + {static} TileTiles : SpriteSheet
+    + {static} ImgZombie : Texture2D
+    + {static} ImgPlayer : Texture2D
+    + {static} ImgChicken : Texture2D
+    + {static} ImgDog : Texture2D
+    + {static} ImgCreatures : Texture2D
+    + {static} ImgEngineLogo : Texture2D
+    + {static} ImgEntities : Texture2D
+    + {static} ImgGrass : Texture2D
+    + {static} ImgGui : Texture2D
+    + {static} ImgHevadeaLogo : Texture2D
+    + {static} ImgIcons : Texture2D
+    + {static} ImgItems : Texture2D
+    + {static} ImgMap : Texture2D
+    + {static} ImgMapIcon : Texture2D
+    + {static} ImgMapOver : Texture2D
+    + {static} ImgHealthbar : Texture2D
+    + {static} ImgRock : Texture2D
+    + {static} ImgSwing : Texture2D
+    + {static} ImgTiles : Texture2D
+    + {static} MakerLogo : Texture2D
+    + {static} ImgWater : Texture2D
+    + {static} ImgLight : Texture2D
+    + {static} ImgShadow : Texture2D
+    + {static} UiClick : SoundEffect
+    + {static} UiOver : SoundEffect
+    + {static} PoolSwings : SoundEffectPool
+    + {static} Theme0 : Song
+    + {static} Overworld0 : Song
+    + {static} Load() : void
+}
+class DesktopPlatform {
+    - Window_TextInput(sender:object, e:Microsoft.Xna.Framework.TextInputEventArgs) : void
+    + <<override>> GetPlatformName() : string
+    + <<override>> GetScreenWidth() : int
+    + <<override>> GetScreenHeight() : int
+    + <<override>> GetStorageFolder() : string
+    + <<override>> Stop() : void
+    + <<override>> Initialize() : void
+    + <<override>> GetScreenScaling() : float
+    + <<override>> Update() : void
+}
+PlatformBase <|-- DesktopPlatform
+class Program <<static>> {
+    - {static} Main() : void
+}
+class SoundEffectPool {
+    + Sounds : List<SoundEffect> <<get>> <<set>>
+    + PickRandom() : SoundEffect
+}
+class SoundManager {
+    - _transition : float = 1f
+    + SoundEffectInstances : List<SoundEffectInstance> <<get>> <<set>>
+    + PlayingSong : Song <<get>> <<set>>
+    + NextSong : Song <<get>> <<set>>
+    + Play(soundEffectPool:SoundEffectPool, RandomPitch:bool) : void
+    + Play(soundEffect:SoundEffect, RandomPitch:bool) : void
+    + Play(song:Song) : void
+    + Update(gameTime:GameTime) : void
+}
+class JsonReader <<static>> {
+    - {static} splitArrayPool : Stack<List<string>>
+    - {static} stringBuilder : StringBuilder
+    - {static} <<readonly>> fieldInfoCache : Dictionary<Type, Dictionary<string, FieldInfo>>
+    - {static} <<readonly>> propertyInfoCache : Dictionary<Type, Dictionary<string, PropertyInfo>>
+    + {static} FromJson(json:string) : T
+    - {static} AppendUntilStringEnd(appendEscapeCharacter:bool, startIdx:int, json:string) : int
+    - {static} Split(json:string) : List<string>
+    <<internal>> {static} ParseValue(type:Type, json:string) : object
+    - {static} ParseAnonymousValue(json:string) : object
+    - {static} ParseObject(type:Type, json:string) : object
+}
+class JsonWriter <<static>> {
+    + {static} ToJson(item:object) : string
+    - {static} AppendValue(stringBuilder:StringBuilder, item:object) : void
+}
+class DebugManager {
+    - _sb : SpriteBatch
+    - fps : float
+    - ups : float
+    + HELP : bool <<get>> <<set>>
+    + GENERAL : bool <<get>> <<set>>
+    + GAME : bool <<get>> <<set>>
+    + UI : bool <<get>> <<set>>
+    + DebugManager()
+    + Update(gameTime:GameTime) : void
+    + Draw(gameTime:GameTime) : void
+}
+class GCListener {
+    + {static} Start() : void
+}
+class CollectionExtension <<static>> {
+    + {static} ForEarch(collection:IEnumerable<T>, action:Action<T>) : IEnumerable<T>
+    + {static} Clone(listToClone:IList<T>) : IList<T>
+    + {static} Pop(list:List<T>) : T
+    + {static} Push(list:List<T>, item:T) : void
+}
+class GameTimeExtension <<static>> {
+    + {static} GetDeltaTime(gameTime:GameTime) : float
+    + {static} GetTotalTime(gameTime:GameTime) : float
+}
+class HumanizeExtension <<static>> {
+    + {static} Humanize(timeSpan:TimeSpan) : string
+}
+class MonoGameExtension <<static>> {
+    + {static} IsLegalCharacter(font:SpriteFont, c:char) : bool
+    + {static} GetCenter(tex:Texture2D) : Vector2
+    + {static} Clear(tex:Texture2D, c:Color) : void
+    + {static} SetPixel(tex:Texture2D, x:int, y:int, c:Color) : void
+    + {static} GetTexture2DFromBitmap(device:GraphicsDevice, bitmap:Bitmap) : Texture2D
+}
+class RandomExtension <<static>> {
+    + {static} NextFloat(rnd:Random, max:float) : float
+    + {static} NextFloat(rnd:Random) : float
+    + {static} NextFloatRange(rnd:Random, max:float) : float
+    + {static} NextFloatRange(rnd:Random) : float
+    + {static} NextVector2(random:Random, minX:int, maxX:int, minY:int, maxY:int) : Vector2
+    + {static} NextVector2(random:Random, min:int, max:int) : Vector2
+    + {static} Pick(rnd:Random, values:T[]) : T
+    + {static} Pick(rnd:Random, values:List<T>) : T
+    + {static} Shuffle(rng:Random, array:T[]) : void
+    + {static} NextString(rnd:Random, length:int, charset:string) : string
+}
+enum Anchor {
+    TopLeft,
+    Top,
+    TopRight,
+    Left,
+    Center,
+    Right,
+    BottomLeft,
+    Bottom,
+    BottomRight,
+}
+class RectangleExtension <<static>> {
+    + {static} Padding(rect:Rectangle, top:int, bottom:int, left:int, right:int) : Rectangle
+    + {static} Padding(rect:Rectangle, all:int) : Rectangle
+    + {static} Marging(rect:Rectangle, top:int, bottom:int, left:int, right:int) : Rectangle
+    + {static} Marging(rect:Rectangle, all:int) : Rectangle
+    + {static} GetAnchorPoint(rect:Rectangle, anchor:Anchor) : Point
+}
+class SpritebatchExtension <<static>> {
+    + {static} Begin(spriteBatch:SpriteBatch, spriteBatchBeginState:SpriteBatchBeginState) : void
+    + {static} BeginDrawEnd(sb:SpriteBatch, task:DrawTask, gameTime:GameTime, state:SpriteBatchBeginState) : void
+    + {static} Draw(spriteBatch:SpriteBatch, texture:Texture2D, x:float, y:float, width:float, height:float, color:Color, angle:float) : void
+    + {static} Draw(spriteBatch:SpriteBatch, texture:Texture2D, location:Vector2, size:Vector2, color:Color, angle:float) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, scale:float, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, scale:Vector2, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, dest:Rectangle, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, x:int, y:int, height:int, width:int, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, x:float, y:float, height:float, width:float, color:Color) : void
+    + {static} DrawSprite(spriteBatch:SpriteBatch, sprite:_Sprite, location:Vector2, scale:Vector2, color:Color, rotation:float, origin:Vector2) : void
+    + {static} DrawBox(spriteBatch:SpriteBatch, sprite:_Sprite, dest:Rectangle, scale:float, color:Color) : void
+    + {static} PutPixel(spriteBatch:SpriteBatch, x:float, y:float, color:Color) : void
+    + {static} PutPixel(spriteBatch:SpriteBatch, position:Vector2, color:Color) : void
+    + {static} PutPixel(spriteBatch:SpriteBatch, position:Vector2, color:Color, size:float) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, x1:float, y1:float, x2:float, y2:float, color:Color) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, x1:float, y1:float, x2:float, y2:float, color:Color, thickness:float) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point1:Vector2, point2:Vector2, color:Color) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point1:Vector2, point2:Vector2, color:Color, thickness:float) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point:Vector2, length:float, angle:float, color:Color) : void
+    + {static} DrawLine(spriteBatch:SpriteBatch, point:Vector2, length:float, angle:float, color:Color, thickness:float) : void
+    + {static} DrawPolygon(spriteBatch:SpriteBatch, position:Vector2, points:List<Vector2>, color:Color, thickness:float) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, color:Color) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, color:Color, thickness:float) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, x:float, y:float, radius:float, sides:int, color:Color) : void
+    + {static} DrawCircle(spriteBatch:SpriteBatch, x:float, y:float, radius:float, sides:int, color:Color, thickness:float) : void
+    + {static} DrawArc(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, startingAngle:float, radians:float, color:Color) : void
+    + {static} DrawArc(spriteBatch:SpriteBatch, center:Vector2, radius:float, sides:int, startingAngle:float, radians:float, color:Color, thickness:float) : void
+    + {static} DrawRectangle(sb:SpriteBatch, x:int, y:int, w:int, h:int, color:Color, thickness:float) : void
+    + {static} DrawRectangle(sb:SpriteBatch, begin:Point, end:Point, color:Color, thickness:float) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, rect:Rectangle, color:Color, thickness:float) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, rect:RectangleF, color:Color, thickness:float) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color) : void
+    + {static} DrawRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color, thickness:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:Rectangle, color:Color) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:Rectangle, color:Color, angle:float, origine:Vector2) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color, angle:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, location:Vector2, size:Vector2, color:Color, angle:float, origin:Vector2) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:RectangleF, color:Color, angle:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, rect:RectangleF, color:Color, angle:float, origin:Vector2) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, x:float, y:float, w:float, h:float, color:Color) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, x:float, y:float, w:float, h:float, color:Color, angle:float) : void
+    + {static} FillRectangle(spriteBatch:SpriteBatch, x:float, y:float, w:float, h:float, color:Color, angle:float, ox:float, oy:float) : void
+    + {static} DrawSpacing(spriteBatch:SpriteBatch, spacing:Spacing, rect:Rectangle, color:Color) : void
+    + {static} DrawSpacing(spriteBatch:SpriteBatch, spacing:Spacing, rect:RectangleF, color:Color) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, boundary:Rectangle, alignement:TextAlignement, style:TextStyle, color:Color, scale:float) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, boundary:Rectangle, color:Color, alignement:Anchor, scale:float, offset:Point?) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, boundary:Rectangle, color:Color, origin:Anchor, alignement:Anchor, scale:float, offset:Point?) : void
+    + {static} DrawString(spriteBatch:SpriteBatch, font:SpriteFont, text:string, pos:Vector2, color:Color, origin:Anchor, scale:float, offset:Vector2?) : void
+}
+class StringExtension <<static>> {
+    + {static} CombineWith(basePath:string, relative:string) : string
+}
+class ValueExtension <<static>> {
+    + {static} WriteBit(value:byte, selectedBit:byte, bit:bool) : byte
+    + {static} WriteBit(value:int, selectedBit:byte, bit:bool) : int
+    + {static} ReadBit(value:byte, selectedBit:int) : bool
+    + {static} ReadBit(value:int, selectedBit:int) : bool
+    + {static} Clamp(val:T, min:T, max:T) : T
+}
+class Vector2Extention <<static>> {
+    + {static} GetXVector2(vector:Vector2) : Vector2
+    + {static} GetYVector2(vector:Vector2) : Vector2
+}
+class Camera {
+    - _thrauma : double
+    + X : float <<get>> <<set>> = 0
+    + Y : float <<get>> <<set>> = 0
+    + Zoom : float <<get>> <<set>> = 1f
+    + Thrauma : double <<get>> <<set>>
+    + ScreenShake : double <<get>>
+    + MaxShakeOffset : int <<get>> <<set>> = 16
+    + MaxShakeAngle : double <<get>> <<set>>
+    + Bound : RectangleF <<get>>
+    + GetWidth() : float
+    + GetHeight() : float
+    - value : float = 0f
+    + GetTransform() : Matrix
+    + ToWorldSpace(screen:Vector2) : Vector2
+    + ToScreenSpace(world:Vector2) : Vector2
+    + Update(gameTime:GameTime) : void
+    + <<virtual>> Animate(gameTime:GameTime) : void
+}
+class GraphicManager {
+    - _pixel : Texture2D
+    - _fallbackTexture : Texture2D
+    - _graphicsDeviceManager : GraphicsDeviceManager
+    - _graphicsDevice : GraphicsDevice
+    + RenderTarget : RenderTarget2D[] <<get>>
+    + GraphicManager(graphicsDeviceManager:GraphicsDeviceManager, graphicsDevice:GraphicsDevice)
+    + GetPixel() : Texture2D
+    + GetFallbackTexture() : Texture2D
+    + Clear(clearColor:Color) : void
+    + SetFullscreen(width:int, height:int) : void
+    + SetFullscreen() : void
+    + SetWindowed() : void
+    + ResetRenderTargets() : void
+    + CreateSpriteBatch() : SpriteBatch
+    + CreateRenderTarget(width:int, height:int) : RenderTarget2D
+    + CreateFullscreenRenderTarget(id:int) : RenderTarget2D
+    + SetRenderTarget(renderTarget:RenderTarget2D) : void
+    + SetDefaultRenderTarget() : void
+    + SetScissor(rect:Rectangle) : void
+    + ResetScissor() : void
+    + GetWidth() : int
+    + GetHeight() : int
+    + GetSize() : Point
+    + GetCenter() : Point
+    + GetBound() : Rectangle
+    + SetSize(size:Point) : void
+    + SetSize(sx:int, sy:int) : void
+    + AllowUserResizing() : void
+    + HandleClientSizeChanged(sender:object, args:EventArgs) : void
+}
+class ParalaxeBackground {
+    + Layers : ParalaxeLayer[]
+    + Position : double = 0
+    + ParalaxeBackground(layers:ParalaxeLayer[])
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+class ParalaxeLayer {
+    + Texture : Texture2D <<get>>
+    + Factor : double <<get>>
+    + ParalaxeLayer(texture:Texture2D, factor:double)
+}
+class Sprite {
+    - <<readonly>> Sheet : SpriteSheet
+    - <<readonly>> SubSpriteSize : Point
+    + Bound : Rectangle <<get>>
+    + Size : Vector2 <<get>>
+    + Sprite(sheet:SpriteSheet, index:int)
+    + Sprite(sheet:SpriteSheet, position:Point)
+    + Sprite(sheet:SpriteSheet, position:Point, size:Point, subSpriteSize:Point?)
+    + Sprite(sheet:SpriteSheet, index:int, subSpriteSize:Point)
+    + Draw(spriteBatch:SpriteBatch, position:Vector2, color:Color) : void
+    + Draw(spriteBatch:SpriteBatch, position:Vector2, scale:float, color:Color) : void
+    + Draw(spriteBatch:SpriteBatch, position:Vector2, scale:Vector2, color:Color) : void
+    + Draw(spriteBatch:SpriteBatch, destination:Rectangle, color:Color) : void
+    + DrawSubSprite(spriteBatch:SpriteBatch, position:Vector2, subSprite:Point, color:Color) : void
+}
+class SpriteBatchBeginState {
+    + SortMode : SpriteSortMode <<get>> <<set>>
+    + BlendState : BlendState <<get>> <<set>> = null
+    + SamplerState : SamplerState <<get>> <<set>> = null
+    + DepthStencilState : DepthStencilState <<get>> <<set>> = null
+    + RasterizerState : RasterizerState <<get>> <<set>> = null
+    + Effect : Effect <<get>> <<set>> = null
+    + TransformMatrix : Matrix? <<get>> <<set>> = null
+}
+class SpriteSheet {
+    - <<readonly>> TileCount : Point
+    + <<readonly>> Texture : Texture2D
+    + <<readonly>> TileSize : Point
+    + SpriteSheet(texture:Texture2D, tileSize:Point)
+    + GetTile(Index:int) : Rectangle
+    <<internal>> GetTile(position:Point) : Rectangle
+    + Draw(spriteBatch:SpriteBatch, index:int, destination:Rectangle, color:Color) : void
+}
+class _Sprite {
+    + Atlas : _SpriteAtlas <<get>>
+    + Name : string <<get>>
+    + Grid : Point <<get>>
+    + Bound : Rectangle <<get>>
+    + Size : Vector2 <<get>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    + _Sprite(atlas:_SpriteAtlas, name:string, x:int, y:int, width:int, height:int)
+    + _Sprite(atlas:_SpriteAtlas, name:string, x:int, y:int, width:int, height:int, grid:Point)
+    + WithGrid(width:int, height:int) : _Sprite
+    + SubSprite(x:int, y:int) : _Sprite
+    + UpperHalf(split:float) : _Sprite
+    + BottomHalf(split:float) : _Sprite
+}
+class _SpriteAtlas {
+    + <<const>> CELL_SIZE : int = 8
+    + Bitmap : Bitmap <<get>>
+    + Texture : Texture2D <<get>>
+    + Sprites : Dictionary<string, _Sprite> <<get>>
+    - <<readonly>> _graphic : Graphics
+    - <<readonly>> _freeArea : bool[,]
+    + _SpriteAtlas(width:int, height:int, path:string)
+    + GetSprite(name:string) : _Sprite
+    + GetSprites(name:string) : List<_Sprite>
+    - InsertSprites(path:string) : List<_Sprite>
+    - GetPosition(width:int, height:int) : Point
+    - InsertSprite(name:string, bitmap:Bitmap) : void
+}
+class Controller {
+}
+class KeyBinding {
+    + Keyboardkey : Keys <<get>> <<set>>
+    + GamePadButton : Buttons <<get>> <<set>>
+}
+class LegacyInputManager {
+    - _oldKeyboardState : KeyboardState
+    - _newKeyboardState : KeyboardState
+    + Initialize() : void
+    + Update(gameTime:GameTime) : void
+    + AnyKeyDown() : bool
+    + KeyUp(key:Keys) : bool
+    + KeyDown(key:Keys) : bool
+    + KeyTyped(key:Keys) : bool
+}
+class Pointing {
+    - _oldMouseState : MouseState
+    - _mouseState : MouseState
+    + Update() : void
+    + AreaDown(area:Rectangle) : bool
+    + WasAreaDown(area:Rectangle) : bool
+    + AreaUp(area:Rectangle) : bool
+    + AreaClick(area:Rectangle) : bool
+    + GetPosition() : Point
+    + GetDeltaPosition() : Point
+    + AreaOver(area:Rectangle) : bool
+    + WasOver(area:Rectangle) : bool
+}
+abstract class PlatformBase {
+    + Family : PlatformFamily <<get>> <<set>>
+    +  <<event>> TextInput : EventHandler<PlatformTextInputEventArg> 
+    + RaiseTextInput(c:char, key:Keys) : void
+    + <<virtual>> Stop() : void
+    + {abstract} Initialize() : void
+    + {abstract} GetPlatformName() : string
+    + {abstract} GetScreenWidth() : int
+    + {abstract} GetScreenHeight() : int
+    + {abstract} GetStorageFolder() : string
+    + {abstract} Update() : void
+    + <<virtual>> GetScreenScaling() : float
+}
+enum PlatformFamily {
+    Desktop,
+    Mobile,
+    Console,
+}
+class PlatformTextInputEventArg {
+    + Character : char <<get>>
+    + Key : Keys <<get>>
+    + PlatformTextInputEventArg(character:char, key:Keys)
+}
+EventArgs <|-- PlatformTextInputEventArg
+class ResourcesManager {
+    - <<readonly>> _fontCache : Dictionary<string, SpriteFont>
+    - <<readonly>> _textureCache : Dictionary<string, Texture2D>
+    + GetSoundEffect(name:string) : SoundEffect
+    + GetSong(name:string) : Song
+    + GetSpriteFont(name:string) : SpriteFont
+    + GetTexture(name:string) : Texture2D
+    + GetImage(name:string) : Texture2D
+}
+interface IJobArguments {
+}
+class Job {
+    - _progress : float = 0f
+    - _status : string = ""
+    - _job : JobHandler
+    - _args : IJobArguments
+    + Started : bool <<get>>
+    + Canceled : bool <<get>>
+    + Finished : bool <<get>>
+    +  <<event>> Finish : EventHandler 
+    +  <<event>> ProgressChanged : EventHandler 
+    +  <<event>> StatusChanged : EventHandler 
+    +  <<event>> Exception : EventHandler<Exception> 
+    + Result : object <<get>>
+    + Name : string <<get>>
+    + Status : string <<get>> <<set>>
+    + Progress : float <<get>> <<set>>
+    + Job(job:JobHandler)
+    + Job(name:string, job:JobHandler)
+    + {static} NewEmpty(name:string) : Job
+    + SetArguments(args:IJobArguments) : Job
+    + Start(async:bool) : Job
+    + ThrowIfCanceled() : void
+    + Cancel() : void
+    + Wait() : void
+    + Report(status:string) : void
+    + Report(progress:float) : void
+    + Log(level:LoggerLevel, msg:string) : void
+    + Then(action:EventHandler) : Job
+}
+class ProgressRepporter {
+    + Progress : float <<get>>
+    + Status : string <<get>>
+    +  <<event>> ProgressChange : EventHandler<float> 
+    +  <<event>> StatusChange : EventHandler<string> 
+    + RepportStatus(status:string) : void
+    + Report(progress:float) : void
+}
+class Border {
+    + Color : Color <<get>> <<set>>
+    + Border()
+    + Border(all:int)
+    + Border(horizontal:int, vertical:int)
+    + Border(top:int, bottom:int, left:int, right:int)
+}
+Spacing <|-- Border
+abstract class Layout {
+    + Children : List<Widget> <<get>> <<set>>
+    + <<override>> RefreshLayout() : void
+    # {abstract} DoLayout() : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + AddChild(child:T) : Layout
+    + AddChildren(children:Widget[]) : Layout
+}
+Widget <|-- Layout
+class LayoutDock {
+    # <<override>> DoLayout() : void
+}
+Layout <|-- LayoutDock
+class LayoutFlow {
+    + Marging : int <<get>> <<set>> = 0
+    + Flow : LayoutFlowDirection <<get>> <<set>>
+    # <<override>> DoLayout() : void
+}
+Layout <|-- LayoutFlow
+enum LayoutFlowDirection {
+    TopToBottom,
+    BottomToTop,
+    LeftToRight,
+    RightToLeft,
+}
+class LayoutTile {
+    + Flow : LayoutTileDirection <<get>> <<set>>
+    # <<override>> DoLayout() : void
+}
+Layout <|-- LayoutTile
+enum LayoutTileDirection {
+    TopToBottom,
+    BottomToTop,
+    LeftToRight,
+    RightToLeft,
+}
+class Margin {
+    + Color : Color <<get>> <<set>>
+    + Margin()
+    + Margin(all:int)
+    + Margin(horizontal:int, vertical:int)
+    + Margin(top:int, bottom:int, left:int, right:int)
+}
+Spacing <|-- Margin
+class Padding {
+    + Padding()
+    + Padding(all:int)
+    + Padding(horizontal:int, vertical:int)
+    + Padding(top:int, bottom:int, left:int, right:int)
+}
+Spacing <|-- Padding
+class Style {
+    + {static} Idle : Style <<get>>
+    + {static} Focus : Style <<get>>
+    + {static} Over : Style <<get>>
+    + Padding : Padding <<get>> <<set>>
+    + Border : Border <<get>> <<set>>
+    + Margin : Margin <<get>> <<set>>
+    + Font : SpriteFont <<get>> <<set>>
+    + Accent : Color <<get>> <<set>>
+    + TextScale : float <<get>> <<set>>
+    + TextColor : Color <<get>> <<set>>
+    + BackgroundColor : Color <<get>> <<set>>
+    + Style()
+    + GetContent(rectangle:Rectangle) : Rectangle
+    + Draw(spriteBatch:SpriteBatch, destination:RectangleF) : void
+}
+enum TextAlignement {
+    Center,
+    Left,
+    Right,
+    Top,
+    Bottom,
+}
+enum TextStyle {
+    Regular,
+    Bold,
+    DropShadow,
+    Rectangle,
+}
+class UiManager {
+    + Enabled : bool <<get>> <<set>> = true
+    + DefaultFont : SpriteFont <<get>> <<set>>
+    + DebugFont : SpriteFont <<get>> <<set>>
+    + ScaleFactor : float <<get>>
+    + FocusWidget : Widget <<get>> <<set>>
+    + RefreshLayout() : void
+}
+enum Dock {
+    Top,
+    Right,
+    Bottom,
+    Left,
+    Fill,
+    None,
+}
+enum MouseState {
+    Over,
+    Down,
+    None,
+}
+class Widget {
+    - _enabled : bool = true
+    + Enabled : bool <<get>> <<set>>
+    + Disabled : bool <<get>> <<set>>
+    + Focused : bool <<get>>
+    + CanGetFocus : bool <<get>> <<set>>
+    + Padding : Spacing <<get>> <<set>>
+    + Spacing : Spacing <<get>> <<set>>
+    + UnitBound : Rectangle <<get>> <<set>>
+    + UnitHost : Rectangle <<get>>
+    + UnitOffset : Point <<get>> <<set>>
+    # Bound : Rectangle <<get>>
+    # Host : Rectangle <<get>>
+    # Offset : Point <<get>>
+    + Dock : Dock <<get>> <<set>>
+    + Anchor : Anchor <<get>> <<set>>
+    + Origine : Anchor <<get>> <<set>>
+    + MouseState : MouseState <<get>> <<set>>
+    +  <<event>> MouseClick : WidgetEventHandler 
+    +  <<event>> MouseHold : WidgetEventHandler 
+    + <<virtual>> RefreshLayout() : void
+    + <<virtual>> Update(gameTime:GameTime) : void
+    + <<virtual>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + {static} Scale(v:float) : float
+    + {static} Scale(v:int) : int
+    + {static} Scale(s:Spacing) : Spacing
+    + {static} Scale(p:Point) : Point
+    + {static} Scale(p:Vector2) : Vector2
+    + {static} Scale(rect:Rectangle) : Rectangle
+    + {static} Scale(rect:RectangleF) : RectangleF
+    + Enable() : void
+    + Disable() : void
+    + Toggle() : void
+    + UpdateInternal(gameTime:GameTime) : void
+    + DrawIternal(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    - HandleInput() : void
+    + RegisterMouseClickEvent(func:WidgetEventHandler) : Widget
+    + RegisterMouseClickEvent(func:Action) : Widget
+}
+class WidgetButton {
+    + Text : string <<get>> <<set>> = "Button"
+    + Font : SpriteFont <<get>> <<set>>
+    + IdleStyle : Style <<get>> <<set>>
+    + OverStyle : Style <<get>> <<set>>
+    + DownStyle : Style <<get>> <<set>>
+    + WidgetButton()
+    + WidgetButton(text:string)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetButton
+class WidgetImage {
+    + Picture : Texture2D <<get>> <<set>> = null
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetImage
+class WidgetLabel {
+    + Text : string <<get>> <<set>> = "label"
+    + TextSize : float <<get>> <<set>> = 1f
+    + Font : SpriteFont <<get>> <<set>>
+    + TextColor : Color <<get>> <<set>>
+    + TextAlignement : TextAlignement <<get>> <<set>>
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetLabel
+abstract class ListItem {
+    + Parent : WidgetList
+    + {abstract} Draw(spriteBatch:SpriteBatch, host:Rectangle, gameTime:GameTime) : void
+}
+class ListItemText {
+    + Text : string <<get>> <<set>>
+    + ListItemText(text:string)
+    + <<override>> Draw(spriteBatch:SpriteBatch, host:Rectangle, gameTime:GameTime) : void
+}
+class WidgetList {
+    - _scrollOffset : int
+    + AlowUnselecting : bool <<get>> <<set>> = true
+    + ItemHeight : int <<get>> <<set>> = 48
+    + BackColor : Color <<get>> <<set>>
+    + SelectedItem : ListItem <<get>> = null
+    + OverItem : ListItem <<get>> = null
+    + Items : List<ListItem> <<get>>
+    - GetItemBound(index:int) : Rectangle
+    + SelectFirst() : void
+    + AddItem(item:ListItem) : void
+    + RemoveItem(item:ListItem) : void
+    + Clear() : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+ListItem <|-- ListItemText
+Widget <|-- WidgetList
+class WidgetPanel {
+    + Content : Widget <<get>> <<set>> = null
+    + <<override>> RefreshLayout() : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetPanel
+class WidgetProgress {
+    + ProgressColor : Color <<get>> <<set>>
+    + Color : Color <<get>> <<set>>
+    + Value : float <<get>> <<set>> = 0f
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetProgress
+class WidgetSprite {
+    + Sprite : Sprite <<get>> <<set>> = null
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetSprite
+class WidgetTextBox {
+    - _cursorIndex : int = 0
+    - _text : string = ""
+    + Style : Style <<get>> <<set>>
+    + FocusedStyle : Style <<get>> <<set>>
+    + AcceptedChar : string <<get>> <<set>>
+    + Text : string <<get>> <<set>>
+    + CursorIndex : int <<get>> <<set>>
+    + WidgetTextBox()
+    - OnTextInput(sender:object, e:PlatformTextInputEventArg) : void
+    - HandleSpecialChar(c:char, key:Keys) : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetTextBox
+class Recipe {
+    + Result : Item <<get>> <<set>>
+    + Quantity : int <<get>> <<set>>
+    + Costs : List<RecipeCost> <<get>> <<set>>
+    + Recipe(result:Item, quantity:int)
+    + Recipe(result:Item, quantity:int, costs:RecipeCost[])
+    + AddCost(item:Item, quantity:int) : Recipe
+    + <<virtual>> CanBeCrafted(inventory:ItemStorage) : bool
+    + <<virtual>> Craft(inventory:ItemStorage) : bool
+    + <<virtual>> Craft(materialStorage:ItemStorage, destinationStorage:ItemStorage) : bool
+}
+class RecipeCost {
+    + Item : Item <<get>>
+    + Count : int <<get>>
+    + RecipeCost(item:Item, count:int)
+}
+class Belt {
+    - {static} _sprites : Sprite[]
+    + Belt()
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Entity <|-- Belt
+class Bench {
+    + Bench()
+}
+Entity <|-- Bench
+class Boat {
+    + Boat()
+}
+Entity <|-- Boat
+class Chest {
+    + Chest()
+    - EntityInteracte(sender:object, args:InteractEventArg) : void
+}
+Entity <|-- Chest
+class Chicken {
+    + Chicken()
+}
+Entity <|-- Chicken
+class Dog {
+    + Dog()
+}
+Entity <|-- Dog
+class Entity {
+    + X : float <<get>>
+    + Y : float <<get>>
+    + Position : Vector2 <<get>> <<set>>
+    + Initialized : bool <<get>> = false
+    + Removed : bool <<get>> <<set>> = true
+    + Blueprint : EntityBlueprint <<get>> <<set>>
+    + Coordinates : Coordinates <<get>>
+    + FacingCoordinates : Coordinates <<get>>
+    + Facing : Direction <<get>> <<set>>
+    + SortingOffset : int <<get>> <<set>> = 0
+    + Componenents : List<EntityComponent> <<get>> <<set>>
+    + ParticleSystem : ParticleSystem <<get>>
+    + FacingVector : Point <<get>>
+    + Identifier : string <<get>>
+    + TileOver : Tile <<get>> <<set>>
+    + GameState : GameState <<get>>
+    + World : World <<get>>
+    + Level : Level <<get>> <<set>>
+    + Entity()
+    + AddComponent(component:T) : T
+    + GetComponent() : T
+    + GetEntityComponent(type:Type) : EntityComponent
+    + HasComponent(component:T) : bool
+    + HasComponent(type:Type) : bool
+    + HasComponent() : bool
+    + HasAnyComponent(types:Type[]) : bool
+    + HasNoneComponent(types:Type[]) : bool
+    + HasAllComponent(types:Type[]) : bool
+    + Match(filter:Filter) : bool
+    <<internal>> Initialize(level:Level, world:World, gameState:GameState) : void
+    + Load(store:EntityStorage) : Entity
+    + Save() : EntityStorage
+    + Remove() : void
+    + SetPosition(x:float, y:float) : void
+    + MemberOf(groupe:Groupe<EntityBlueprint>) : bool
+    - {static} <<readonly>> DirectionToAnchore : Dictionary<Direction, Anchor>
+    + GetFacingArea(size:int) : Rectangle
+    + GetFacingEntities(areaSize:int) : List<Entity>
+    + GetFacingEntity(area:int) : Entity
+    + GetEntitiesInRadius(radius:float) : IEnumerable<Entity>
+    - _lastUpdateTick : int
+    + Update(gameTime:GameTime) : void
+    - _lastDrawTick : int
+    + Draw(spriteBatchPool:LevelSpriteBatchPool, gameTime:GameTime) : void
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<virtual>> OnLoad(store:EntityStorage) : void
+    + <<virtual>> OnSave(store:EntityStorage) : void
+    + <<virtual>> OnUpdate(gameTime:GameTime) : void
+    + <<virtual>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+class EntityCollection {
+    + SortForRender() : void
+}
+"List`1" "<Entity>" <|-- EntityCollection
+abstract class EntityComponent {
+    + Owner : Entity
+    + Priority : byte <<get>> <<set>> = 0
+}
+class Filter {
+    + <<readonly>> AnyType : HashSet<Type>
+    + <<readonly>> AllType : HashSet<Type>
+    + <<readonly>> NoneType : HashSet<Type>
+    + AnyOf(includeAnyType:Type[]) : Filter
+    + AllOf(includeAllType:Type[]) : Filter
+    + NoneOf(excludeType:Type[]) : Filter
+    + Reset() : void
+}
+class Fish {
+    + Fish()
+}
+Entity <|-- Fish
+class Flower {
+    + Variant : int <<get>> <<set>> = 0
+    - {static} _sprites : Sprite[]
+    + Flower()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Entity <|-- Flower
+class Furnace {
+    + Furnace()
+}
+Entity <|-- Furnace
+class Grass {
+    + Variant : int <<get>> <<set>> = 0
+    - {static} _sprites : Sprite[]
+    + Grass()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Entity <|-- Grass
+class Lamp {
+    + Lamp()
+}
+Entity <|-- Lamp
+class Player {
+    + <<const>> MAX_SPEED : float
+    + LastLevel : int <<get>> <<set>>
+    + Player()
+    - Health_Killed(sender:object, e:System.EventArgs) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+}
+Entity <|-- Player
+class Stairs {
+    + Destination : int <<get>> <<set>> = 1
+    + GoUp : bool <<get>> <<set>> = false
+    - _spriteUp : _Sprite
+    - _spriteDown : _Sprite
+    + Stairs()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+}
+Entity <|-- Stairs
+class TNT {
+    - _age : float
+    - _delay : float
+    - _sprite : _Sprite
+    + TNT()
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+}
+Entity <|-- TNT
+class Torch {
+    + Torch()
+}
+Entity <|-- Torch
+class EntityTree {
+    - <<readonly>> treeSprite : Sprite
+    + EntityTree()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Entity <|-- EntityTree
+class XpOrb {
+    + Value : int <<get>> = 1
+    + XpOrb()
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+}
+Entity <|-- XpOrb
+class Zombie {
+    + Zombie()
+}
+Entity <|-- Zombie
+class Item {
+    + Id : int <<get>>
+    + Sprite : _Sprite <<get>>
+    + Name : string <<get>>
+    - _tags : List<ItemTag>
+    + Item(name:string, sprite:_Sprite)
+    + HasTag() : bool
+    + Tag() : T
+    + AddTag(tag:ItemTag) : void
+    + AddTags(tags:ItemTag[]) : void
+    + Drop(level:Level, x:float, y:float, quantity:int) : void
+    + Drop(level:Level, tilePosition:Coordinates, quantity:int) : void
+}
+class ItemEntity {
+    + Item : Item <<get>> <<set>>
+    + SpeedX : float <<get>> <<set>>
+    + SpeedY : float <<get>> <<set>>
+    + ItemEntity()
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + Pickup(entity:Entity) : bool
+    + <<override>> OnDraw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> OnSave(store:EntityStorage) : void
+    + <<override>> OnLoad(store:EntityStorage) : void
+}
+Entity <|-- ItemEntity
+class ItemStorage {
+    + Items : Dictionary<int, int> <<get>> <<set>>
+    + Capacity : int <<get>>
+    + ItemStorage(capacity:int)
+    + Add(item:Item, quantity:int) : int
+    + Add(item:Item) : bool
+    + HasFreeSlot() : bool
+    + Count() : int
+    + Count(item:Item) : int
+    + GetStackCount() : int
+    + GetStack(index:int) : Item
+    + Remove(item:Item, quantity:int) : void
+    + GetFreeSpace() : int
+    + DropOnGround(level:Level, x:float, y:float) : void
+    + DropOnGround(level:Level, item:Item, pos:Coordinates, count:int) : void
+}
+class ItemTag {
+    <<internal>> AttachedItem : Item <<get>> <<set>>
+}
+class Drop {
+    + Item : Item
+    + Chance : float
+    + Min : int
+    + Max : int
+    + Drop(item:Item, chance:float, min:int, max:int)
+}
+class Jobs <<static>> {
+    + {static} GenerateWorld : Job <<get>>
+    + {static} LoadWorld : Job <<get>>
+    + {static} SaveWorld : Job <<get>>
+}
+class ConnectToServerInfo {
+    + Port : int <<get>>
+    + Address : string <<get>>
+    + ConnectToServerInfo(address:string, port:int)
+}
+class StartServerInfo {
+    + Port : int <<get>>
+    + Slots : int <<get>>
+    + Address : string <<get>>
+    + StartServerInfo(path:string, address:string, port:int, slots:int)
+}
+class WorldGeneratorInfo {
+    + Generator : Generator <<get>>
+    + Seed : int <<get>>
+    + Path : string <<get>>
+    + WorldGeneratorInfo(path:string, seed:int, generator:Generator)
+}
+class WorldLoadInfo {
+    + Path : string <<get>>
+    + WorldLoadInfo(path:string)
+}
+class WorldSaveInfo {
+    + GameState : GameState <<get>>
+    + Path : string <<get>>
+    + WorldSaveInfo(path:string, gameState:GameState)
+}
+Jobs +-- ConnectToServerInfo
+IJobArguments <|-- ConnectToServerInfo
+Jobs +-- StartServerInfo
+WorldLoadInfo <|-- StartServerInfo
+Jobs +-- WorldGeneratorInfo
+IJobArguments <|-- WorldGeneratorInfo
+Jobs +-- WorldLoadInfo
+IJobArguments <|-- WorldLoadInfo
+Jobs +-- WorldSaveInfo
+IJobArguments <|-- WorldSaveInfo
+class LoadingMenu {
+    - _job : Job
+    - _progressLabel : WidgetLabel
+    - _progressBar : WidgetProgress
+    + LoadingMenu(title:string, job:Job, gameState:GameState)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> Update(gameTime:GameTime) : void
+}
+Menu <|-- LoadingMenu
+class LoadingScene {
+    - _job : Job
+    - _progressLabel : WidgetLabel
+    - _progressBar : WidgetProgress
+    + LoadingScene(job:Job)
+    + <<override>> Load() : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> Unload() : void
+}
+Scene <|-- LoadingScene
+class ENTITIES <<static>> {
+    + {static} GROUPE_CREATURE : Groupe<EntityBlueprint>
+    + {static} GROUPE_TREE : Groupe<EntityBlueprint>
+    + {static} GROUPE_SAVE_EXCUDED : Groupe<EntityBlueprint>
+    + {static} ITEM : EntityBlueprint
+    + {static} BELT : EntityBlueprint
+    + {static} BOAT : EntityBlueprint
+    + {static} CHEST : EntityBlueprint
+    + {static} CHIKEN : EntityBlueprint
+    + {static} CRAFTING_BENCH : EntityBlueprint
+    + {static} DOG : EntityBlueprint
+    + {static} FISH : EntityBlueprint
+    + {static} FLOWER : EntityBlueprint
+    + {static} FURNACE : EntityBlueprint
+    + {static} GRASS : EntityBlueprint
+    + {static} PLAYER : EntityBlueprint
+    + {static} STAIRES : EntityBlueprint
+    + {static} TNT : EntityBlueprint
+    + {static} TORCH : EntityBlueprint
+    + {static} LANTERN : EntityBlueprint
+    + {static} TREE : EntityBlueprint
+    + {static} ZOMBIE : EntityBlueprint
+    + {static} XPORB : EntityBlueprint
+    + {static} Initialize() : void
+    - {static} _blueprintLibrary : Dictionary<string, EntityBlueprint>
+    + {static} RegisterEntityBlueprint(blueprint:EntityBlueprint) : EntityBlueprint
+    + {static} Construct(name:string) : Entity
+    + {static} GetBlueprint(name:string) : EntityBlueprint
+}
+class GENERATOR <<static>> {
+    + {static} DEFAULT : Generator
+    + {static} FLAT : Generator
+    + {static} FLAT_LEVEL : LevelGenerator
+    + {static} OVERWORLD : LevelGenerator
+    + {static} CAVE : LevelGenerator
+    + {static} DUNGEON : LevelGenerator
+    + {static} DEEP_CAVE : LevelGenerator
+    + {static} GENERATORS : Dictionary<string, Generator>
+    + {static} Initialize() : void
+}
+class ITEMS <<static>> {
+    + {static} <<readonly>> ById : List<Item>
+    + {static} <<readonly>> ByName : Dictionary<string, Item>
+    + {static} BELT : Item
+    + {static} BOAT : Item
+    + {static} CHEST : Item
+    + {static} COAL : Item
+    + {static} CRAFTING_BENCH : Item
+    + {static} FURNACE : Item
+    + {static} GRASS_PATCH : Item
+    + {static} IRON_ORE : Item
+    + {static} LIGHTER : Item
+    + {static} PINE_CONE : Item
+    + {static} RAW_FISH : Item
+    + {static} SAND : Item
+    + {static} STONE : Item
+    + {static} TNT : Item
+    + {static} TORCH : Item
+    + {static} LANTERN : Item
+    + {static} WOOD_FLOOR : Item
+    + {static} MATERIAL_WOOD_LOG : Item
+    + {static} MATERIAL_WOOD_PLANK : Item
+    + {static} MATERIAL_WOOD_STICK : Item
+    + {static} WOOD_WALL : Item
+    + {static} WOOD_AXE : Item
+    + {static} WOOD_SWORD : Item
+    + {static} WOOD_PICKAXE : Item
+    + {static} WOOD_SHOVEL : Item
+    + {static} WOOD_HOE : Item
+    + {static} Initialize() : void
+    + {static} AttachTags() : void
+}
+class LEVELS <<static>> {
+    - {static} _levelProperties : Dictionary<string, LevelProperties>
+    + {static} SURFACE : LevelProperties
+    + {static} UNDERGROUND : LevelProperties
+    + {static} GetProperties(name:string) : LevelProperties
+    + {static} Register(level:LevelProperties) : LevelProperties
+    + {static} Initialize() : void
+}
+class RECIPIES <<static>> {
+    + {static} <<readonly>> BenchCrafted : List<Recipe>
+    + {static} <<readonly>> HandCrafted : List<Recipe>
+    + {static} InitializeHandCraftedRecipe() : void
+}
+class REGISTRY <<static>> {
+    + {static} Initialize() : void
+}
+class SYSTEMS <<static>> {
+    + {static} Systems : List<EntitySystem> <<get>>
+    + {static} UpdateSystems : List<EntityUpdateSystem> <<get>>
+    + {static} DrawSystems : List<EntityDrawSystem> <<get>>
+    + {static} Register() : void
+    + {static} Initialize() : void
+}
+class TILES <<static>> {
+    - {static} _tiles : Dictionary<string, Tile>
+    + {static} GROUPE_SOIL : Groupe<Tile>
+    + {static} GROUPE_ROCK : Groupe<Tile>
+    + {static} GROUPE_WOOD : Groupe<Tile>
+    + {static} DIRT : Tile
+    + {static} GRASS : Tile
+    + {static} IRON_ORE : Tile
+    + {static} ROCK : Tile
+    + {static} SAND : Tile
+    + {static} VOID : Tile
+    + {static} WATER : Tile
+    + {static} WOOD_FLOOR : Tile
+    + {static} WOOD_WALL : Tile
+    + {static} RegisterTile(tile:Tile) : Tile
+    + {static} GetTile(name:string) : Tile
+    + {static} GetTiles() : List<Tile>
+    + {static} Initialize() : void
+    + {static} AttachRender() : void
+    + {static} AttachTags() : void
+    + {static} GetIDToName() : Dictionary<string, string>
+    + {static} GetTileToID() : Dictionary<Tile, int>
+}
+class GuiFactory <<static>> {
+    + {static} CreateSplitContainer(bound:Rectangle, panelATitle:string, panelAContent:Widget, panelBTitle:string, panelBContent:Widget) : Widget
+}
+class GuiHelper <<static>> {
+    - {static} _loaded : bool = false
+    - {static} TopLeft : Sprite
+    - {static} TopRight : Sprite
+    - {static} BottomLeft : Sprite
+    - {static} BottomRight : Sprite
+    - {static} Top : Sprite
+    - {static} Bottom : Sprite
+    - {static} Left : Sprite
+    - {static} Right : Sprite
+    - {static} LoadSprites() : void
+    + {static} DrawBox(sb:SpriteBatch, Bound:Rectangle, size:int) : void
+}
+class SceneGameplay {
+    + <<readonly>> GameState : GameState
+    + SceneGameplay(gameState:GameState)
+    - Game_CurrentMenuChange(oldMenu:Menu, newMenu:Menu) : void
+    + <<override>> Load() : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+    + <<override>> Unload() : void
+    + <<override>> GetDebugInfo() : string
+}
+Scene <|-- SceneGameplay
+class SceneLoadingScreen {
+    - _loadingDone : bool
+    - _once : bool = true
+    - _time : float = 0.1f
+    - _sb : SpriteBatch
+    + {static} Initialized : bool = false
+    + <<override>> Load() : void
+    + <<override>> Unload() : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+}
+Scene <|-- SceneLoadingScreen
+class SceneTitleScreen {
+    + <<override>> Load() : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> Unload() : void
+}
+Scene <|-- SceneTitleScreen
+class ChunkStorage {
+    + Registry : Dictionary<string, string> <<get>> <<set>>
+    + X : int <<get>> <<set>>
+    + Y : int <<get>> <<set>>
+    + Level : int <<get>> <<set>>
+    + Tiles : int[] <<get>> <<set>>
+    + Data : Dictionary<string, object>[] <<get>> <<set>>
+    + Entities : List<EntityStorage> <<get>> <<set>>
+    + ChunkStorage()
+}
+class EntityStorage {
+    + Type : string <<get>> <<set>>
+    + Data : Dictionary<string, object> <<get>> <<set>>
+    + EntityStorage(type:string)
+    + EntityStorage(type:string, data:Dictionary<string, object>)
+    <<internal>> ValueOf(name:string, defaultValue:T) : T
+    + Value(name:string, value:T) : void
+    + ConstructEntity() : Entity
+}
+class LevelStorage {
+    + Id : int <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Type : string <<get>> <<set>>
+    + Width : int <<get>> <<set>>
+    + Height : int <<get>> <<set>>
+}
+class PlayerStorage {
+    + Name : string <<get>> <<set>>
+    + Token : int <<get>> <<set>>
+    + Entity : EntityStorage <<get>> <<set>>
+}
+class WorldStorage {
+    + Time : double <<get>> <<set>> = 0
+    + SaveVersion : int <<get>> <<set>> = 1
+    + PlayerSpawnLevel : string <<get>> <<set>> = "null"
+    + Levels : List<string> <<get>> <<set>>
+    + WorldStorage()
+}
+abstract class EntityDrawSystem {
+    + {abstract} Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+abstract class EntityUpdateSystem {
+    + {abstract} Update(entity:Entity, gameTime:GameTime) : void
+}
+class EntitySystem {
+    + Enable : bool <<get>> <<set>> = true
+    + Filter : Filter <<get>>
+}
+EntitySystem <|-- EntityDrawSystem
+EntitySystem <|-- EntityUpdateSystem
+class Tile {
+    - _render : TileRender
+    - _tags : List<TileComponent>
+    + Name : string <<get>>
+    + BlockLineOfSight : bool <<get>> <<set>> = false
+    + MinimapColor : Color <<get>>
+    + Render : TileRender <<get>> <<set>>
+    + Tile(name:string, minimapColor:Color?)
+    + Tile(name:string, renderer:TileRender, minimapColor:Color?)
+    + Update(coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+    + Draw(spriteBatch:SpriteBatch, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+    + HasTag() : bool
+    + Tag() : T
+    + AddTag(tag:TileComponent) : void
+    + AddTag(tags:TileComponent[]) : void
+}
+interface IDrawableTileComponent {
+    Draw(tile:Tile, spriteBatch:SpriteBatch, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+}
+interface IUpdatableTileComponent {
+    Update(tile:Tile, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+}
+class TileComponent {
+    + AttachedTile : Tile <<get>> <<set>>
+}
+class BspTreeNode {
+    + HasChildrens : bool <<get>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    + Parent : BspTreeNode <<get>>
+    + Item0 : BspTreeNode <<get>>
+    + Item1 : BspTreeNode <<get>>
+    + BspTreeNode(x:int, y:int, width:int, height:int, parent:BspTreeNode)
+    + SplitVecticaly(where:int) : void
+    + SplitHorizontaly(where:int) : void
+    + Split(where:int, verticaly:bool) : void
+    + Clear() : void
+    + GetCenter() : Point
+    + ToRectangle() : Rectangle
+}
+class BspTree {
+    + Root : BspTreeNode <<get>>
+    + BspTree(x:int, y:int, width:int, height:int)
+    + BspTree(width:int, height:int)
+    + {static} BuildBspTree(x:int, y:int, width:int, height:int, depth:int, rnd:Random) : BspTree
+    - {static} BuildLeaf(parent:BspTreeNode, depth:int, rnd:Random) : void
+}
+enum Direction {
+    North= 0,
+    East= 1,
+    South= 2,
+    West= 3,
+}
+class DirectionMethodes <<static>> {
+    + {static} ToDirection(vec:Vector2) : Direction
+    + {static} ToPoint(dir:Direction) : Point
+    + {static} ToVector2(dir:Direction) : Vector2
+}
+class Maze {
+    + Cells : Cell[,]
+    + Doors : List<Door>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    - <<readonly>> _rnd : Random
+    + Maze(width:int, height:int, rnd:Random)
+    + GetDoor(cell0:Cell, cell1:Cell) : Door
+    + GetCell(p:Point) : Cell
+    + IsGenerated() : bool
+    - ExtendRegion(from:int, to:int, where:Point) : void
+    - Generate() : void
+}
+class Cell {
+    + Id : int <<get>> <<set>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Cell(id:int, x:int, y:int)
+}
+class Door {
+    + Open : bool <<get>> <<set>> = false
+    + Cell0 : Cell <<get>>
+    + Cell1 : Cell <<get>>
+    + Door(cell0:Cell, cell1:Cell)
+}
+Maze +-- Cell
+Maze +-- Door
+class PathFinder <<static>> {
+    - {static} GetNode(nodes:Node[,], level:Level, x:int, y:int, walkable:Predicate<Tile>) : Node
+    + {static} GetNeighbour(nodes:Node[,], level:Level, node:Node, walkable:Predicate<Tile>) : List<Node>
+    + {static} GetPath(level:Level, result:List<Node>, startNode:Node, endNode:Node, walkable:Predicate<Tile>, openSetThreshold:int) : bool
+}
+class Node {
+    + Neighbour : List<Node> <<get>> <<set>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Walkable : bool <<get>> <<set>> = true
+    + Visited : bool <<get>> <<set>> = false
+    + GlobalGoal : float <<get>> <<set>>
+    + LocalGoal : float <<get>> <<set>>
+    + Parent : Node <<get>> <<set>>
+    + Node(x:int, y:int)
+    + DistanceTo(node:Node) : float
+}
+PathFinder +-- Node
+class Functions <<static>> {
+    + {static} Island() : GeneratorFunctions
+    + {static} Flat(value:float) : GeneratorFunctions
+    + {static} Perlin(octaves:int, persistance:double, scretch:double, offsetX:double, offsetY:double) : GeneratorFunctions
+    + {static} Combine(funA:GeneratorFunctions, funB:GeneratorFunctions) : GeneratorFunctions
+}
+class Generator {
+    + LevelsGenerators : List<LevelGenerator> <<get>> <<set>>
+    + WorldFeatures : List<WorldFeature> <<get>> <<set>>
+    + Seed : int <<get>> <<set>> = 0
+    + Size : int <<get>> <<set>> = 1024
+    + Noise : Noise <<get>>
+    + Random : Random <<get>>
+    + Generate(job:Job) : World
+}
+class LevelExtension <<static>> {
+    - {static} Swap(lhs:T, rhs:T) : void
+    + {static} IsValid(level:Level, x:int, y:int, w:int, h:int, needToBeEmpty:bool, AcceptedTiles:List<Tile>) : bool
+    + {static} IsEmpty(level:Level, x:int, y:int, w:int, h:int) : bool
+    + {static} ClearEntitiesAt(level:Level, x:int, y:int, w:int, h:int) : void
+    + {static} Rectangle(level:Level, x:int, y:int, w:int, h:int, tile:Tile) : void
+    + {static} FillRectangle(level:Level, rect:Rectangle, tile:Tile) : void
+    + {static} FillRectangle(level:Level, x:int, y:int, w:int, h:int, tile:Tile) : void
+    + {static} PlotLine(level:Level, x0:int, y0:int, x1:int, y1:int, tile:Tile) : void
+}
+abstract class LevelFeature {
+    + {abstract} GetName() : string
+    + {abstract} GetProgress() : float
+    + {abstract} Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+class LevelGenerator {
+    + Id : int <<get>> <<set>> = 0
+    + Name : string <<get>> <<set>> = "none"
+    + Properties : LevelProperties <<get>> <<set>>
+    + Features : List<LevelFeature> <<get>> <<set>>
+}
+abstract class WorldFeature {
+    + {abstract} GetName() : string
+    + {abstract} GetProgress() : float
+    + {abstract} Apply(gen:Generator, world:World) : void
+}
+class Chunk {
+    + <<const>> SIZE : int = 16
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Tiles : Tile[,] <<get>> <<set>>
+    + Entities : List<Entity> <<get>> <<set>>
+    + Data : Dictionary<string, object>[,] <<get>> <<set>>
+    + EntitiesOnTiles : List<Entity>[,] <<get>> <<set>>
+    + CachedTileConnection : TileConnection[,] <<get>> <<set>>
+    + Level : Level <<get>> <<set>>
+    + Chunk(x:int, y:int)
+    + AddEntity(e:Entity) : void
+    + RemoveEntity(e:Entity) : void
+    + {static} Load(store:ChunkStorage) : Chunk
+    + Save() : ChunkStorage
+}
+class DayStage {
+    + <<readonly>> Name : string
+    + <<readonly>> Duration : double
+    + <<readonly>> LightColor : Color
+    + DayStage(name:string, duration:double, lightColor:Color)
+}
+class DayNightCycle {
+    - _stages : List<DayStage>
+    - _previousStage : DayStage
+    - _currentStage : DayStage
+    + Time : double <<get>> <<set>>
+    + CycleDuration : double <<get>>
+    + Transition : double <<get>> <<set>> = 5
+    + TimeOfTheDay : double <<get>>
+    + DayCount : int <<get>>
+    + DayNightCycle(dayStages:DayStage[])
+    + GetDayStage(time:double) : DayStage
+    + GetCurrentStage() : DayStage
+    + GetTimeOfTheCurrentStage() : double
+    + UpdateTime(elapsedTime:double) : void
+    + GetAmbiantLight() : Color
+}
+class Level {
+    + Id : int <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    + Size : Point <<get>>
+    + Properties : LevelProperties <<get>>
+    + IsInitialized : bool <<get>> = false
+    + Chunks : Chunk[,] <<get>> <<set>>
+    + ParticleSystem : ParticleSystem <<get>>
+    + Minimap : Minimap <<get>> <<set>>
+    - _gameState : GameState
+    - _world : World
+    - {static} <<readonly>> LightBlend : BlendState
+    + Level(properties:LevelProperties, width:int, height:int)
+    + Initialize(world:World, gameState:GameState) : void
+    + Update(gameTime:GameTime) : void
+    + Draw(spriteBatchPool:LevelSpriteBatchPool, gameTime:GameTime) : void
+    - FinalizeDraw(spriteBatchPool:LevelSpriteBatchPool) : void
+    + {static} Load(store:LevelStorage) : Level
+    + Save() : LevelStorage
+    + GetChunkAt(t:Coordinates) : Chunk
+    + GetChunkAt(tx:int, ty:int) : Chunk
+    + GetTile(t:Coordinates) : Tile
+    + GetTile(tx:int, ty:int) : Tile
+    + SetTile(t:Coordinates, tile:Tile) : bool
+    + SetTile(tx:int, ty:int, tile:Tile) : bool
+    + IsAll(area:Rectangle) : bool
+    + IsAll(area:Rectangle, tile:Tile) : bool
+    + IsAll(area:Rectangle, predicat:Predicate<Tile>) : bool
+    + GetTileDataAt(t:Coordinates) : Dictionary<string, object>
+    + GetTileDataAt(tx:int, ty:int) : Dictionary<string, object>
+    + GetTileData(t:Coordinates, dataName:string, defaultValue:T) : T
+    + GetTileData(tx:int, ty:int, dataName:string, defaultValue:T) : T
+    + SetTileDataAt(t:Coordinates, data:Dictionary<string, object>) : void
+    + SetTileDataAt(tx:int, ty:int, data:Dictionary<string, object>) : void
+    <<internal>> SetTileData(t:Coordinates, dataName:string, value:T) : void
+    + SetTileData(tx:int, ty:int, dataName:string, value:T) : void
+    + ClearTileDataAt(tilePosition:Coordinates) : void
+    + ClearTileDataAt(tx:int, ty:int) : void
+    + GetTileConnection(t:Coordinates) : TileConnection
+    + GetTileConnection(tx:int, ty:int) : TileConnection
+    + SetTileConnection(t:Coordinates, tileConnection:TileConnection) : void
+    + SetTileConnection(tx:int, ty:int, tileConnection:TileConnection) : void
+    + AddEntityAt(blueprint:EntityBlueprint, coordinates:Coordinates) : Entity
+    + AddEntityAt(entity:Entity, coordinates:Coordinates) : Entity
+    + AddEntityAt(blueprint:EntityBlueprint, coordinates:Coordinates, offset:Vector2) : Entity
+    + AddEntityAt(entity:Entity, coordinates:Coordinates, offset:Vector2) : Entity
+    + AddEntityAt(blueprint:EntityBlueprint, tx:int, ty:int, offX:float, offY:float) : Entity
+    + AddEntityAt(e:Entity, tx:int, ty:int, offX:float, offY:float) : Entity
+    + AddEntity(e:Entity) : void
+    + RemoveEntity(e:Entity) : void
+    + AnyEntityAt(coords:Coordinates) : bool
+    + QueryCoordinates(center:Vector2, radius:float) : IEnumerable<Coordinates>
+    + QueryCoordinates(c:CircleF) : IEnumerable<Coordinates>
+    + QueryCoordinates(r:Rectangle) : IEnumerable<Coordinates>
+    + QueryCoordinates(r:RectangleF) : IEnumerable<Coordinates>
+    + QueryEntity(center:Vector2, radius:float) : IEnumerable<Entity>
+    + QueryEntity(c:CircleF) : IEnumerable<Entity>
+    + QueryEntity(tx:int, ty:int) : IEnumerable<Entity>
+    + QueryEntity(coords:Coordinates) : IEnumerable<Entity>
+    + QueryEntity(r:Rectangle) : IEnumerable<Entity>
+    + QueryEntity(r:RectangleF) : IEnumerable<Entity>
+}
+class LevelProperties {
+    + Name : string <<get>>
+    + AffectedByDayNightCycle : bool <<get>>
+    + AmbiantLight : Color <<get>>
+    + AmbiantTemperature : float <<get>>
+    + LevelProperties(name:string, affectedByDayNightCycle:bool, ambiantLight:Color, ambiantTemperature:float)
+}
+class RenderState {
+    + RenderBegin : Point
+    + RenderEnd : Point
+    + OnScreenEntities : EntityCollection
+    + AliveEntities : EntityCollection
+    + RenderState(renderBegin:Point, renderEnd:Point, onScreenEntities:EntityCollection, aliveEntities:EntityCollection)
+}
+class LevelSpriteBatchPool {
+    + Tiles : SpriteBatch <<get>>
+    + Entities : SpriteBatch <<get>>
+    + Overlay : SpriteBatch <<get>>
+    + Lights : SpriteBatch <<get>>
+    + Shadows : SpriteBatch <<get>>
+    + Generic : SpriteBatch <<get>>
+    + LevelSpriteBatchPool()
+    + Begin(camera:Camera) : void
+}
+class MinimapWaypoint {
+    + X : int <<get>> <<set>>
+    + Y : int <<get>> <<set>>
+    + Icon : int <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + MinimapWaypoint()
+    + MinimapWaypoint(coordinates:Coordinates, icon:int, name:string)
+}
+class Minimap {
+    - _level : Level
+    + Texture : Texture2D <<get>>
+    + Waypoints : List<MinimapWaypoint> <<get>> <<set>>
+    + Minimap(level:Level)
+    + Reveal(coords:Coordinates) : void
+    + LoadFromFile(fileName:string) : void
+    + SaveToFile(fileName:string) : void
+}
+class World {
+    + GameState : GameState
+    + Levels : List<Level>
+    + DayNightCycle : DayNightCycle <<get>>
+    + PlayerSpawnLevel : string <<get>> <<set>> = "overworld"
+    + World()
+    + {static} Load(store:WorldStorage) : World
+    + Save() : WorldStorage
+    + SpawnPlayer(player:Player) : void
+    + GetLevel(name:string) : Level
+    + GetLevel(id:int) : Level
+    + AddLevel(level:Level) : void
+    + Initialize(gameState:GameState) : void
+}
+class Color2Particle {
+    - maxLife : float
+    + Color : Color <<get>> <<set>>
+    + FadingColor : Color <<get>> <<set>>
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Particle <|-- Color2Particle
+class ColoredParticle {
+    + Color : Color <<get>> <<set>>
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Particle <|-- ColoredParticle
+class Particle {
+    + X : float <<get>> <<set>>
+    + Y : float <<get>> <<set>>
+    + AccelerationX : float <<get>> <<set>> = 0f
+    + AccelerationY : float <<get>> <<set>> = 0f
+    + Size : float <<get>> <<set>> = 2f
+    + Life : float <<get>> <<set>> = 3f
+    + FadeOut : float <<get>> <<set>> = 3f
+    + FadeOutAnimation : float <<get>>
+    + FadeOutEasing : EasingFunctions <<get>> <<set>>
+    + IsAffectedByGravity : bool <<get>> <<set>> = false
+    + SetAcceleration(ax:float, ay:float) : Particle
+    + SetPosition(x:float, y:float) : Particle
+    + Update(particleSystem:ParticleSystem, gameTime:GameTime) : void
+    + <<virtual>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+class ParticleSystem {
+    + Gravity : Vector2 <<get>> <<set>>
+    - <<readonly>> _particles : List<Particle>
+    - _counter : int = 0
+    + EmiteAt(particle:Particle, x:float, y:float, ax:float, ay:float) : void
+    + EmiteAtAngle(particle:Particle, x:float, y:float, angle:float, acceleration:float) : void
+    + Clear() : void
+    + Count() : int
+    + Update(gameTime:GameTime) : void
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+abstract class EntityBlueprint {
+    + Name : string <<get>>
+    + {abstract} Construct() : Entity
+    + EntityBlueprint(name:string)
+}
+class "GenericEntityBlueprint`1"<T> {
+    + GenericEntityBlueprint(name:string)
+    + <<override>> Construct() : Entity
+}
+EntityBlueprint <|-- "GenericEntityBlueprint`1"
+class ComponentPickup {
+    + PickedUpEntity : Entity <<get>>
+    + Offset : int <<get>> <<set>> = 16
+    + Do() : void
+    + HasPickedUpEntity() : bool
+    + PickupEntity(entity:Entity) : bool
+    + LayDownEntity() : bool
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+}
+EntityComponent <|-- ComponentPickup
+IEntityComponentSaveLoad <|-- ComponentPickup
+class ComponentAttack {
+    + IsAttacking : bool <<get>>
+    + BaseDamages : float <<get>> <<set>> = 1f
+    + CanAttackTile : bool <<get>> <<set>> = true
+    + CanAttackEntities : bool <<get>> <<set>> = true
+    + AttackCooldown : double <<get>> <<set>> = 1
+    + HitBoxSize : int <<get>> <<set>> = 26
+    - _lastDirection : Direction
+    - _speedFactor : double = 1
+    - _timer : double
+    - _swingUP : Sprite
+    - _swingDown : Sprite
+    - _swingLeft : Sprite
+    - _swingRight : Sprite
+    + ComponentAttack()
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + Update(gameTime:GameTime) : void
+    + GetBaseDamages() : float
+    + GetDamages(weapon:Item, target:Entity) : float
+    + GetDamages(weapon:Item, tile:Tile) : float
+    + AttackEntity(weapon:Item, target:Entity) : bool
+    + AttackTile(weapon:Item, tilePosition:Coordinates) : bool
+    + Do(weapon:Item) : void
+}
+EntityComponent <|-- ComponentAttack
+IEntityComponentUpdatable <|-- ComponentAttack
+IEntityComponentDrawable <|-- ComponentAttack
+class ComponentBreakable {
+    + DropInventory : bool <<get>> <<set>> = false
+    + Break(item:Item) : void
+}
+EntityComponent <|-- ComponentBreakable
+class ComponentCastShadow {
+    + Scale : float <<get>> <<set>> = 1f
+}
+EntityComponent <|-- ComponentCastShadow
+class ComponentCollider {
+    + CollidePredicat : Func<Entity, bool>
+    - <<readonly>> _hitbox : RectangleF
+    + ComponentCollider(hitbox:Rectangle)
+    + GetHitBox() : RectangleF
+    + ToRectangle() : Rectangle
+    + CanCollideWith(e:Entity) : bool
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentCollider
+IEntityComponentOverlay <|-- ComponentCollider
+class ComponentCraftingStation {
+    + Recipes : List<Recipe> <<get>>
+    + ComponentCraftingStation(recipes:List<Recipe>)
+}
+EntityComponent <|-- ComponentCraftingStation
+class ComponentDropable {
+    + Items : List<Drop> <<get>> <<set>>
+    + Drop() : void
+}
+EntityComponent <|-- ComponentDropable
+class ComponentDropExperience {
+    + OrbCount : int <<get>> <<set>>
+    + ComponentDropExperience(orbCount:int)
+    + Drop() : void
+}
+EntityComponent <|-- ComponentDropExperience
+class ComponentEnergy {
+    + Value : float <<get>> <<set>> = 10f
+    + MaxValue : float <<get>> <<set>> = 10f
+    + ValuePercent : float <<get>>
+    + EnableNaturalRegeneration : bool <<get>> <<set>> = true
+    + Regeneration : float <<get>> <<set>> = 0.01f
+    + MaxRegeneration : float <<get>> <<set>> = 1f
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+    + Update(gameTime:GameTime) : void
+    + Restore() : void
+    + Reduce(value:float) : bool
+}
+EntityComponent <|-- ComponentEnergy
+IEntityComponentUpdatable <|-- ComponentEnergy
+IEntityComponentSaveLoad <|-- ComponentEnergy
+class ComponentExperience {
+    + XP : int <<get>> = 0
+    + TakeXP(points:int) : void
+    + TakeXP(orb:XpOrb) : void
+}
+EntityComponent <|-- ComponentExperience
+class ComponentExplosive {
+    + DamageMyself : bool <<get>>
+    + Range : float <<get>>
+    + Damages : float <<get>>
+    + Detonated : bool <<get>>
+    + ComponentExplosive(damageMyself:bool, range:float, damages:float)
+    + Detonate() : void
+    + GetPowerByDistance(distance:float) : float
+    + GetDamages(distance:float) : float
+}
+EntityComponent <|-- ComponentExplosive
+class ComponentFlammable {
+    + IsBurning : bool <<get>> = false
+    + GotExtinguish : bool <<get>> <<set>> = false
+    + BurnningTimer : float <<get>> <<set>> = 0f
+    + SetInFire() : void
+    + Extinguish() : void
+}
+EntityComponent <|-- ComponentFlammable
+class ComponentHealth <<sealed>> {
+    - _knckbckX : float
+    - _knckbckY : float
+    - _coolDown : float
+    + Invicible : bool <<get>> <<set>> = false
+    + ShowHealthBar : bool <<get>> <<set>> = true
+    + TakeKnockback : bool <<get>> <<set>> = true
+    + NaturalRegeneration : bool <<get>> <<set>> = false
+    + NaturalregenerationSpeed : double <<get>> <<set>> = 1.0
+    + Value : float <<get>>
+    + MaxValue : float <<get>>
+    + ValuePercent : float <<get>>
+    +  <<event>> Killed : EventHandler 
+    +  <<event>> HurtedByTile : GetHurtByTileHandler 
+    +  <<event>> HurtedByEntity : GetHurtByEntityHandle 
+    + ComponentHealth(maxHealth:float)
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+    + Update(gameTime:GameTime) : void
+    + Hurt(entity:Entity, damages:float, knockback:bool) : void
+    + Hurt(entity:Entity, damages:float, attackDirection:Direction) : void
+    + Hurt(entity:Entity, damages:float, knockbackX:float, knockbackY:float) : void
+    + Hurt(tile:Tile, damages:float, tX:int, tY:int) : void
+    + Heal(entity:Entity, damages:float, attackDirection:Direction) : void
+    + Heal(tile:Tile, damages:float, tileX:int, tileY:int) : void
+    + Restore() : void
+    + Die() : void
+}
+EntityComponent <|-- ComponentHealth
+IEntityComponentUpdatable <|-- ComponentHealth
+IEntityComponentSaveLoad <|-- ComponentHealth
+class ComponentInteract {
+    - _cursor : Sprite
+    - _cursorTile : Sprite
+    - _cursorEntity : Sprite
+    - _isEntitySelected : bool = false
+    - _cursorTileX : float = 0
+    - _cursorTileY : float = 0
+    - _cursorX : float = 0
+    - _cursorY : float = 0
+    + ComponentInteract()
+    + SelectedTile : Coordinates <<get>>
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + Update(gameTime:GameTime) : void
+    + Do(item:Item) : void
+}
+EntityComponent <|-- ComponentInteract
+IEntityComponentOverlay <|-- ComponentInteract
+IEntityComponentUpdatable <|-- ComponentInteract
+class InteractEventArg {
+    + <<readonly>> Direction : Direction
+    + <<readonly>> Entity : Entity
+    + <<readonly>> Item : Item
+    + InteractEventArg(entity:Entity, direction:Direction, item:Item)
+}
+class ComponentInteractive {
+    +  <<event>> Interacted : OnInteractHandle 
+    + Interacte(entity:Entity, attackDirection:Direction, item:Item) : void
+}
+EventArgs <|-- InteractEventArg
+EntityComponent <|-- ComponentInteractive
+class ComponentInventory {
+    - _lastAdded : Item
+    - _addedTimer : double = 0
+    - _ix : float
+    - _iy : float
+    - _alowPickUp : bool = false
+    + HasPickup : bool <<get>>
+    + PickupOffset : float = 16f
+    + ComponentInventory(slotCount:int)
+    + Content : ItemStorage <<get>>
+    + AlowPickUp : bool <<get>> <<set>>
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+    + Pickup(item:Item) : bool
+    + Update(gameTime:GameTime) : void
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentInventory
+IEntityComponentSaveLoad <|-- ComponentInventory
+IEntityComponentOverlay <|-- ComponentInventory
+IEntityComponentUpdatable <|-- ComponentInventory
+class ComponentItemHolder {
+    + HoldedItem : Item <<get>> <<set>> = null
+    + OnGameLoad(store:EntityStorage) : void
+    + OnGameSave(store:EntityStorage) : void
+}
+EntityComponent <|-- ComponentItemHolder
+IEntityComponentSaveLoad <|-- ComponentItemHolder
+class ComponentLightSource {
+    + Power : int <<get>> <<set>> = 32
+    + Color : Color <<get>> <<set>>
+    + IsOn : bool <<get>> <<set>> = false
+    + IsOff : bool <<get>>
+}
+EntityComponent <|-- ComponentLightSource
+class ComponentMovable {
+    - _sx : float = 0
+    - _sy : float = 0
+    + Speed : Vector2 <<get>>
+    + IsMoving : bool <<get>>
+    + Move(sx:float, sy:float) : void
+    + MoveTo(coords:Coordinates, speed:float) : void
+    + MoveTo(x:float, y:float, speed:float) : void
+}
+EntityComponent <|-- ComponentMovable
+class ComponentMove {
+    - _moveTick : int
+    + IsMoving : bool <<get>>
+    + NoClip : bool <<get>> <<set>> = false
+    + MoveTo(tilePosition:Coordinates, speed:float, setFacing:bool) : void
+    + MoveTo(x:float, y:float, speed:float, setFacing:bool) : void
+    + Do(sx:float, sy:float, facing:Direction) : bool
+    + Do(sx:float, sy:float) : bool
+}
+EntityComponent <|-- ComponentMove
+class ComponentPickupable {
+}
+EntityComponent <|-- ComponentPickupable
+class ComponentPlayerBody {
+    + ComponentPlayerBody()
+}
+EntityComponent <|-- ComponentPlayerBody
+class ComponentPushable {
+    + IsPushBy : Entity <<get>>
+    + CanBePushBy : List<EntityBlueprint> <<get>> <<set>>
+    + CanBePushByAnything : bool <<get>>
+    + Push(pusher:Entity, direction:Direction, strength:float) : bool
+    + Push(pusher:Entity, sx:float, sy:float) : bool
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentPushable
+IEntityComponentDrawable <|-- ComponentPushable
+class ComponentRevealMap {
+}
+EntityComponent <|-- ComponentRevealMap
+class ComponentRideable {
+    + Rider : Entity <<get>> <<set>>
+}
+EntityComponent <|-- ComponentRideable
+class ComponentRider {
+    + Ride : Entity <<get>> <<set>>
+}
+EntityComponent <|-- ComponentRider
+class ComponentSwim {
+    + IsSwiming : bool <<get>> <<set>> = false
+    + ShowAnimation : bool <<get>> <<set>> = true
+    + WasSwiming : bool <<get>> <<set>> = false
+    + IsSwimingPainfull : bool <<get>> <<set>> = true
+    + Update(gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentSwim
+IEntityComponentUpdatable <|-- ComponentSwim
+class EntityExtension <<static>> {
+    + {static} Pickup(entity:Entity, target:Entity) : void
+    + {static} Mount(entity:Entity, ride:Entity) : void
+    + {static} UnMount(entity:Entity) : void
+    + {static} InteractWith(entity:Entity, target:Entity, item:Item) : void
+    + {static} InteractWith(entity:Entity, coords:Coordinates, item:Item) : void
+    + {static} IsMoving(entity:Entity) : bool
+    + {static} IsSwimming(entity:Entity) : bool
+    + {static} IsHolding(entity:Entity) : bool
+    + {static} IsRiding(entity:Entity) : bool
+    + {static} GetHoldedEntity(entity:Entity) : Entity
+}
+interface IEntityComponentDrawable {
+    Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+interface IEntityComponentOverlay {
+    Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+interface IEntityComponentSaveLoad {
+    OnGameSave(store:EntityStorage) : void
+    OnGameLoad(store:EntityStorage) : void
+}
+interface IEntityComponentUpdatable {
+    Update(gameTime:GameTime) : void
+}
+abstract class Renderer {
+    + {abstract} Render(spriteBatch:SpriteBatch, entity:Entity, position:Vector2, gameTime:GameTime) : void
+}
+EntityComponent <|-- Renderer
+class RendererCreature {
+    - {static} <<readonly>> FRAMES : int[]
+    - {static} <<readonly>> PICKEDUP_ENTITY_OFFSETS : Vector2[]
+    - _defaultSprite : _Sprite
+    - _liftingSprite : _Sprite
+    - _waterEffect : _Sprite
+    + RendererCreature(defaultSprite:_Sprite, liftingSprite:_Sprite)
+    + <<override>> Render(spriteBatch:SpriteBatch, entity:Entity, position:Vector2, gameTime:GameTime) : void
+}
+Renderer <|-- RendererCreature
+class RendererSprite {
+    + Sprite : _Sprite <<get>> <<set>>
+    + Offset : Vector2 <<get>> <<set>>
+    + RendererSprite(sprite:_Sprite)
+    + RendererSprite(sprite:_Sprite, offset:Vector2)
+    + <<override>> Render(spriteBatch:SpriteBatch, entity:Entity, position:Vector2, gameTime:GameTime) : void
+}
+Renderer <|-- RendererSprite
+class ActionItemTag {
+    + Action : Action<Entity, Coordinates>
+    + <<override>> InteracteOn(user:Entity, pos:Coordinates) : void
+}
+InteractItemTag <|-- ActionItemTag
+class "GroupeDamage`1"<TGroupe> {
+    + Groupe : Groupe<TGroupe> <<get>>
+    + Damages : float <<get>>
+    + GroupeDamage(groupe:Groupe<TGroupe>, damages:float)
+}
+class DamageTag {
+    + BaseEntityDamage : float <<get>>
+    + BaseTileDamage : float <<get>>
+    + PerEntityDamage : List<GroupeDamage<EntityBlueprint>> <<get>> <<set>>
+    + PerTileDamages : List<GroupeDamage<Tile>> <<get>> <<set>>
+    + DamageTag(dmg:float, dmgTile:float)
+    + GetDamages(e:Entity) : float
+    + GetDamages(t:Tile) : float
+}
+ItemTag <|-- DamageTag
+abstract class InteractItemTag {
+    + {abstract} InteracteOn(user:Entity, pos:Coordinates) : void
+}
+ItemTag <|-- InteractItemTag
+abstract class PlacableItemTag {
+    + CanBePlaceOn : List<Tile> <<get>> <<set>>
+    + ConsumeItem : bool <<get>> <<set>> = true
+    + <<override>> InteracteOn(user:Entity, coords:Coordinates) : void
+    + {abstract} Place(level:Level, tile:Coordinates, facing:Direction) : void
+}
+InteractItemTag <|-- PlacableItemTag
+class PlaceEntity {
+    - <<readonly>> _blueprint : EntityBlueprint
+    + PlaceEntity(blueprint:EntityBlueprint)
+    + <<override>> Place(level:Level, coords:Coordinates, facing:Direction) : void
+}
+PlacableItemTag <|-- PlaceEntity
+class PlaceTile {
+    - _tile : Tile
+    + PlaceTile(tile:Tile)
+    + <<override>> Place(level:Level, tile:Coordinates, facing:Direction) : void
+}
+PlacableItemTag <|-- PlaceTile
+class Menu {
+    + GameState : GameState
+    + PauseGame : bool <<get>> <<set>> = false
+    + EscapeToClose : bool <<get>> <<set>> = false
+    + Menu(gameState:GameState)
+    + <<override>> Update(gameTime:GameTime) : void
+}
+WidgetPanel <|-- Menu
+class MenuAddMinimapWaypoint {
+    + MenuAddMinimapWaypoint(gameState:GameState)
+    - AddWaypoint(name:string) : void
+}
+Menu <|-- MenuAddMinimapWaypoint
+class MenuChest {
+    - <<readonly>> _inventoryA : WidgetItemContainer
+    - <<readonly>> _inventoryB : WidgetItemContainer
+    + MenuChest(entity:Entity, chest:Entity, gameState:GameState)
+    - Tranfer(sender:Widget) : void
+    - CloseBtnOnMouseClick(sender:Widget) : void
+}
+Menu <|-- MenuChest
+abstract class InventoryTab {
+    + GameState : GameState <<get>>
+    + InventoryTab(gameState:GameState)
+}
+class MenuGamePaused {
+    - _inventory : WidgetItemContainer
+    - _crafting : CraftingTab
+    + MenuGamePaused(gameState:GameState)
+    + InitializeComponents() : void
+    - CloseBtnOnMouseClick(sender:Widget) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Tab <|-- InventoryTab
+Menu <|-- MenuGamePaused
+class MenuInGame {
+    + MenuInGame(gameState:GameState)
+    + <<override>> Update(gameTime:GameTime) : void
+}
+Menu <|-- MenuInGame
+class DesktopMainMenu {
+    + <<override>> Load() : void
+    + <<override>> Unload() : void
+    + <<override>> OnUpdate(gameTime:GameTime) : void
+    + <<override>> OnDraw(gameTime:GameTime) : void
+}
+Scene <|-- DesktopMainMenu
+class MenuPlayerRespawn {
+    + MenuPlayerRespawn(gameState:GameState)
+}
+Menu <|-- MenuPlayerRespawn
+class CraftingListItem {
+    - _recipe : Recipe
+    - _storage : ItemStorage
+    + CraftingListItem(recipe:Recipe, storage:ItemStorage)
+    + GetRecipe() : Recipe
+    + <<override>> Draw(spriteBatch:SpriteBatch, host:Rectangle, gameTime:GameTime) : void
+}
+class CraftingTab {
+    + CraftingList : WidgetList <<get>>
+    + CraftingTab(gameState:GameState, recipies:List<Recipe>)
+    - Craft(widget:Widget) : void
+}
+ListItem <|-- CraftingListItem
+InventoryTab <|-- CraftingTab
+class EquipmentTab {
+    + EquipmentTab()
+}
+Tab <|-- EquipmentTab
+class MinimapTab {
+    + MinimapTab(gameState:GameState)
+}
+InventoryTab <|-- MinimapTab
+class SaveTab {
+    + SaveTab(gameState:GameState)
+}
+Tab <|-- SaveTab
+class ListItemWorld {
+    + WorldPath : string <<get>>
+    + ListItemWorld(worldName:string, worldPath:string)
+}
+class TabLoadWorld {
+    + TabLoadWorld()
+}
+ListItemText <|-- ListItemWorld
+Tab <|-- TabLoadWorld
+class TabNewWorld {
+    + TabNewWorld()
+}
+Tab <|-- TabNewWorld
+class TabOption {
+    + TabOption()
+}
+Tab <|-- TabOption
+class WidgetCheckBox {
+    + Checked : bool <<get>> <<set>> = false
+    + Text : string <<get>> <<set>> = "Checkbox"
+    - _check : Sprite
+    - _unChecked : Sprite
+    + WidgetCheckBox()
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetCheckBox
+class WidgetFancyPanel {
+    - _background : Sprite
+    + WidgetFancyPanel()
+    + <<override>> RefreshLayout() : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+WidgetPanel <|-- WidgetFancyPanel
+class WidgetHotBar {
+    + Inventory : ItemStorage <<get>> <<set>>
+    - _offset : float = 0f
+    - _selected : int = 0
+    +  <<event>> ItemSelected : EventHandler 
+    + WidgetHotBar(inventory:ItemStorage)
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + GetSelectedItem() : Item
+    + Next() : void
+    + Previouse() : void
+}
+Widget <|-- WidgetHotBar
+class WidgetItemContainer {
+    + Content : ItemStorage <<get>>
+    - _scrollOffset : int
+    + WidgetItemContainer(i:ItemStorage)
+    + SelectedItem : Item <<get>> <<set>>
+    + HighlightedItem : Item <<get>> <<set>> = null
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    - IsDown : bool = false
+    - _lastPoint : Point
+    + <<override>> Update(gameTime:GameTime) : void
+}
+Widget <|-- WidgetItemContainer
+class WidgetMinimap {
+    - _gameState : GameState
+    + WidgetMinimap(gameState:GameState)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetMinimap
+class WidgetPlayerStats {
+    - <<readonly>> _energy : Sprite
+    - <<readonly>> _hearth : Sprite
+    - <<readonly>> _player : Player
+    + WidgetPlayerStats(player:Player)
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetPlayerStats
+class Tab {
+    + Transparent : bool <<get>> <<set>> = false
+    + Icon : Sprite <<get>> <<set>>
+    + Content : Layout <<get>> <<set>>
+    + Color : Color <<get>> <<set>>
+}
+enum TabAnchore {
+    Top= 0,
+    Bottom= 1,
+    Right= 2,
+    Left= 3,
+    None,
+}
+class WidgetTabContainer {
+    - _background : Sprite
+    - _tab : Sprite
+    - _tabSelected : Sprite
+    - _clientArea : Rectangle <<get>>
+    - _clientAreaBound : Rectangle <<get>>
+    + TabAnchore : TabAnchore <<get>> <<set>>
+    + SelectedTab : Tab <<get>> <<set>>
+    + Tabs : List<Tab> <<get>> <<set>>
+    + WidgetTabContainer()
+    + <<override>> RefreshLayout() : void
+    - GetTabBound(index:int) : Rectangle
+    - GetTabIconBound(index:int, isSelected:bool) : Rectangle
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetTabContainer
+enum CircleMenuState {
+    Visible,
+    FadingOut,
+    FadingIn,
+    Hidden,
+}
+class CircleMenu {
+    - _animation : float
+    + SelectedItem : int <<get>> <<set>>
+    + State : CircleMenuState <<get>> <<set>>
+    + Animation : float <<get>> <<set>>
+    + Opacity : float <<get>>
+    + Shown() : void
+    + Hide() : void
+    + UpdateAnimation(gameTime:GameTime) : void
+}
+EntityComponent <|-- CircleMenu
+class CircleMenuProcessor {
+    + CircleMenuProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- CircleMenuProcessor
+class CircleMenuRenderer {
+    + <<const>> DISTANCE_FROM_ENTITY : float = 24f
+    + <<const>> SELECTED_SIZE : float = 1.5f
+    + CircleMenuRenderer()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- CircleMenuRenderer
+class FireParticles {
+    + FireParticles()
+    + {static} CreateFireParticle() : Particle
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- FireParticles
+class FireProcessor {
+    + {static} <<readonly>> FIRE_SPREAD_RANGE : float = 32f
+    + {static} <<readonly>> FIRE_DAMAGES : float = 1f
+    + {static} <<readonly>> CHANCE_TO_BREAK_FROM_FIRE : float = 0.01f
+    + FireProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- FireProcessor
+class HealthBarRenderer {
+    + <<const>> HEALTH_BAR_WIDTH : float = 24f
+    + <<const>> HEALTH_BAR_HEIGHT : float = 2f
+    + HealthBarRenderer()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- HealthBarRenderer
+class Extension <<static>> {
+    + {static} HoldedItem(entity:Entity) : Item
+    + {static} HoldItem(entity:Entity, item:Item) : bool
+}
+class LightSystem {
+    + LightSystem()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+    + {static} DrawLight(spriteBatch:SpriteBatch, x:float, y:float, power:float, color:Color) : void
+}
+EntityDrawSystem <|-- LightSystem
+class ShadowSystem {
+    + ShadowSystem()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- ShadowSystem
+class RevealProcessor {
+    + <<const>> REVEAL_RANGE : int = 16
+    + RevealProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- RevealProcessor
+class Extension <<static>> {
+    + {static} Move(e:Entity, sx:float, sy:float) : void
+    - {static} CheckColision(e:Entity, l:Level, hb:RectangleF, ox:float, oy:float) : void
+    + {static} MoveTo(e:Entity, coords:Coordinates, speed:float) : void
+    + {static} MoveTo(e:Entity, x:float, y:float) : void
+    + {static} IsMoving(e:Entity) : bool
+}
+enum PlayerInput {
+    MoveLeft,
+    MoveRight,
+    MoveUp,
+    MoveDown,
+    Action,
+    Attack,
+    Pickup,
+    DropItem,
+    AddWaypoint,
+    ZoomIn,
+    ZoomOut,
+}
+class PlayerInputProcessor {
+    + <<const>> PLAYER_MOVE_SPEED : float = 1f
+    + PlayerInputProcessor()
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+    + HandleInput(player:Entity, input:PlayerInput) : void
+}
+EntityUpdateSystem <|-- PlayerInputProcessor
+class SpriteRenderSystem {
+    + SpriteRenderSystem()
+    + <<override>> Draw(entity:Entity, pool:LevelSpriteBatchPool, gameTime:GameTime) : void
+}
+EntityDrawSystem <|-- SpriteRenderSystem
+class BreakableTile {
+    + ReplacementTile : Tile <<get>> <<set>>
+    + Break(position:Coordinates, level:Level) : void
+}
+TileComponent <|-- BreakableTile
+class DamageTile {
+    + ReplacementTile : Tile <<get>> <<set>>
+    + MaxDamages : float <<get>> <<set>> = 5f
+    + {static} damageSprites : Sprite[]
+    + DamageTile()
+    + Draw(tile:Tile, spriteBatch:SpriteBatch, position:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+    + Hurt(damages:float, position:Coordinates, level:Level) : void
+}
+TileComponent <|-- DamageTile
+IDrawableTileComponent <|-- DamageTile
+class DroppableTile {
+    + Items : List<Drop> <<get>> <<set>>
+    + DroppableTile()
+    + DroppableTile(items:Drop[])
+    + Drop(coords:Coordinates, level:Level) : void
+}
+TileComponent <|-- DroppableTile
+class GroundTile {
+    + MoveSpeed : float <<get>> <<set>> = 1f
+    + <<virtual>> SteppedOn(entity:Entity, coords:Coordinates) : void
+}
+TileComponent <|-- GroundTile
+class LiquideTile {
+    + <<override>> CanPassThrought(entity:Entity) : bool
+}
+SolideTile <|-- LiquideTile
+class SolideTile {
+    + <<virtual>> CanPassThrought(entity:Entity) : bool
+}
+TileComponent <|-- SolideTile
+class Spread {
+    + SpreadTo : List<Tile> <<get>> <<set>>
+    + SpreadChance : int <<get>> <<set>> = 10
+    + Update(tile:Tile, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+}
+TileComponent <|-- Spread
+IUpdatableTileComponent <|-- Spread
+class TileConnection {
+    + Up : bool
+    + Down : bool
+    + Left : bool
+    + Right : bool
+    + UpLeft : bool
+    + UpRight : bool
+    + DownLeft : bool
+    + DownRight : bool
+    + Tile : Tile
+    + TileConnection(tile:Tile, u:bool, d:bool, l:bool, r:bool, ul:bool, ur:bool, dl:bool, dr:bool)
+    + ToByte() : byte
+    + {static} conv : Dictionary<int, byte>
+}
+abstract class TileRender {
+    + Tile : Tile <<get>> <<set>>
+    + {abstract} Draw(spriteBatch:SpriteBatch, coords:Coordinates, level:Level) : void
+}
+class TileRenderComposite {
+    + Sprite : Sprite <<get>>
+    + TileRenderComposite(sprite:Sprite)
+    + <<override>> Draw(spriteBatch:SpriteBatch, coords:Coordinates, level:Level) : void
+    + DrawCorner(spriteBatch:SpriteBatch, a:bool, b:bool, c:bool, case1:Point, case2:Point, case3:Point, case4:Point, case5:Point, x:int, y:int) : void
+}
+TileRenderConnected <|-- TileRenderComposite
+abstract class TileRenderConnected {
+    + ConnectTo : List<Tile> <<get>> <<set>>
+    + OnlyRenderOnConnection : bool = false
+    + DoNotConnectToMe : bool <<get>> <<set>> = false
+    + GetTileConnection(level:Level, pos:Coordinates) : TileConnection
+}
+TileRender <|-- TileRenderConnected
+class TileRenderSpriteSheet {
+    - spriteSheet : SpriteSheet
+    + TileRenderSpriteSheet(spriteSheet:SpriteSheet)
+    + <<override>> Draw(spriteBatch:SpriteBatch, coords:Coordinates, level:Level) : void
+}
+TileRenderConnected <|-- TileRenderSpriteSheet
+class BspDecorator {
+    + Padding : Spacing <<get>> <<set>>
+    + Depth : int <<get>> <<set>> = 3
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + GenerateWall : bool <<get>> <<set>> = false
+    + GenerateFloor : bool <<get>> <<set>> = false
+    + GeneratePath : bool <<get>> <<set>> = false
+    + Wall : Tile <<get>> <<set>>
+    + Floor : Tile <<get>> <<set>>
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+    - Build(node:BspTreeNode, rnd:Random, level:Level) : void
+}
+LevelFeature <|-- BspDecorator
+class CompoundFeature {
+    - _description : string
+    + Content : List<LevelFeature> <<get>> <<set>>
+    + CompoundFeature(description:string)
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+LevelFeature <|-- CompoundFeature
+class Decorator {
+    + CanBePlantOn : List<Tile> <<get>> <<set>>
+    + PlacingFunction : GeneratorFunctions <<get>> <<set>>
+    + Threashold : float <<get>> <<set>> = 1f
+    + Chance : int <<get>> <<set>> = 1
+    + RandomOffset : int <<get>> <<set>> = 4
+    + Spacing : int <<get>> <<set>> = 1
+    - _progress : float = 0
+    - _blueprint : EntityBlueprint
+    + Decorator(blueprint:EntityBlueprint)
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+    + <<override>> GetName() : string
+}
+LevelFeature <|-- Decorator
+class HouseFeature {
+    + Wall : Tile <<get>> <<set>>
+    + Floor : Tile <<get>> <<set>>
+    + MinSize : Point <<get>> <<set>>
+    + MaxSize : Point <<get>> <<set>>
+    + CanBePlacedOn : List<Tile> <<get>> <<set>>
+    - _progress : float = 0f
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+LevelFeature <|-- HouseFeature
+class TerrainLayer {
+    + Tile : Tile <<get>> <<set>>
+    + Function : GeneratorFunctions <<get>> <<set>>
+    + Threashold : float <<get>> <<set>> = 1f
+    + Priority : int <<get>> <<set>> = 0
+    + TileRequired : List<Tile> <<get>> <<set>>
+}
+class Terrain {
+    + Layers : List<TerrainLayer> <<get>> <<set>>
+    - _progress : float = 0
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+LevelFeature <|-- Terrain
+class SpawnAreaFeature {
+    + <<const>> SPAWN_AREA_SIZE : int = 3
+    + SpawnLevelName : string <<get>> <<set>> = "overworld"
+    + <<override>> Apply(gen:Generator, world:World) : void
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+}
+WorldFeature <|-- SpawnAreaFeature
+class StairCaseFeature {
+    - _progress : float = 0f
+    - _from : LevelGenerator
+    - _to : LevelGenerator
+    + CanbegeneratedOn : List<Tile> <<get>> <<set>>
+    + StairesCount : int <<get>> <<set>> = 5
+    + StairCaseFeature(from:LevelGenerator, to:LevelGenerator)
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, world:World) : void
+}
+WorldFeature <|-- StairCaseFeature
+enum AgentAbortReason {
+    None,
+    ImStuck,
+    PickedUp,
+    TagetLost,
+}
+class Agent {
+    - _behavior : Behavior
+    + ActionQueue : Queue<IAction> <<get>>
+    + CurrentAction : IAction <<get>>
+    + Agent(behavior:Behavior)
+    + IsBusy() : bool
+    + Flush() : void
+    + Abort(why:AgentAbortReason) : void
+    + Update(gameTime:GameTime) : void
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- Agent
+IEntityComponentUpdatable <|-- Agent
+IEntityComponentOverlay <|-- Agent
+abstract class Behavior {
+    + Agent : Agent <<get>> <<set>>
+    + <<virtual>> IaAborted(why:AgentAbortReason) : void
+    + <<virtual>> IaFinish() : void
+    + <<virtual>> Update(gameTime:GameTime) : void
+    + <<virtual>> DrawDebug(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+interface IAction {
+    IsStillRunning(agent:Agent) : bool
+    Perform(agent:Agent, gameTime:GameTime) : void
+    DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+}
+class ActionAttackEntity {
+    - <<readonly>> _taget : Entity
+    - <<readonly>> _range : float
+    + ActionAttackEntity(e:Entity, range:float)
+    + IsStillRunning(agent:Agent) : bool
+    + Perform(agent:Agent, gameTime:GameTime) : void
+    + DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+}
+IAction <|-- ActionAttackEntity
+class ActionMoveToLocation {
+    - <<readonly>> _destination : Coordinates
+    - <<readonly>> _speed : float
+    + ActionMoveToLocation(destination:Coordinates, speed:float)
+    + IsStillRunning(agent:Agent) : bool
+    + Perform(agent:Agent, gameTime:GameTime) : void
+    + DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+}
+IAction <|-- ActionMoveToLocation
+class ActionWait {
+    - _time : float = 0f
+    + ActionWait(time:float)
+    + DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+    + IsStillRunning(agent:Agent) : bool
+    + Perform(agent:Agent, gameTime:GameTime) : void
+}
+IAction <|-- ActionWait
+class HelperAction <<static>> {
+    - {static} WalkablePredicat(tile:Tile) : bool
+    + {static} MoveTo(ag:Agent, coords:Coordinates, speed:float, usePathFinding:bool, maxDistance:int) : bool
+}
+class BehaviorAnimal {
+    + NaturalEnvironment : List<Tile> <<get>> <<set>>
+    + MoveSpeedWandering : float <<get>> <<set>> = 1f
+    + IdleChance : float <<get>> <<set>> = 0.5f
+    + IdleTime : float <<get>> <<set>> = 1.0f
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<virtual>> IaAborted(agent:Agent, why:AgentAbortReason) : void
+    + IaFinish(agent:Agent) : void
+}
+Behavior <|-- BehaviorAnimal
+class BehaviorEnemy {
+    + AgroRange : float <<get>> <<set>> = 5f
+    + FollowRange : float <<get>> <<set>> = 7f
+    + MoveSpeedAgro : float <<get>> <<set>> = 0.5f
+    + Targets : Groupe<EntityBlueprint> <<get>> <<set>>
+    + Target : Entity <<get>> = null
+    - _lastTagetPosition : Coordinates = null
+    - _targetsOnSight : List<Entity>
+    - CheckLineOfSight(coords:Coordinates) : bool
+    + <<override>> Update(gameTime:GameTime) : void
+    + <<override>> DrawDebug(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+BehaviorAnimal <|-- BehaviorEnemy
+
+' Core Game Associations
+Rise ||--|| MonoGameHandler : manages
+Rise ||--|| SceneManager : manages
+Rise ||--|| UiManager : manages
+Rise ||--|| GraphicManager : manages
+Rise ||--|| SoundManager : manages
+Rise ||--|| ResourcesManager : manages
+Rise ||--|| Config : manages
+
+' Scene Management
+SceneManager ||--o{ Scene : manages
+Scene ||--|| Widget : contains
+
+' Game State Associations
+GameState ||--|| Camera : has
+GameState ||--|| World : has
+GameState ||--|| PlayerSession : has
+GameState ||--o{ EntitySystem : manages
+GameState ||--o{ Menu : shows
+
+' World Structure
+World ||--o{ Level : contains
+World ||--|| DayNightCycle : has
+Level ||--o{ Chunk : contains
+Chunk ||--o{ Entity : contains
+
+' Entity Framework
+Entity ||--|| EntityBlueprint : instanceOf
+Entity ||--o{ EntityComponent : contains
+Entity ||--|| Coordinates : hasPosition
+EntitySystem ||--o{ Entity : processes
+
+' Component System
+ComponentHealth ||--|| Entity : attachedTo
+ComponentInventory ||--|| ItemStorage : manages
+ComponentAttack ||--|| Entity : attachedTo
+ComponentMovable ||--|| Entity : attachedTo
+
+' Level and Tiles
+Level ||--o{ Tile : contains
+Tile ||--o{ TileComponent : has
+Tile ||--|| TileRender : uses
+
+' Items and Recipes
+Item ||--o{ ItemTag : has
+Recipe ||--o{ RecipeCost : requires
+ItemStorage ||--o{ Item : stores
+
+' UI Framework
+Widget ||--o{ Widget : children
+Layout ||--o{ Widget : arranges
+Menu ||--|| GameState : accesses
+WidgetList ||--o{ ListItem : contains
+
+' Particle System
+Level ||--|| ParticleSystem : has
+ParticleSystem ||--o{ Particle : manages
+
+' Generation System
+Generator ||--o{ LevelGenerator : uses
+LevelGenerator ||--o{ LevelFeature : applies
+Generator ||--o{ WorldFeature : applies
+
+' Player and Session
+PlayerSession ||--|| Player : represents
+Player ||--|| ComponentHealth : has
+Player ||--|| ComponentInventory : has
+
+' Minimap System
+Level ||--|| Minimap : has
+Minimap ||--o{ MinimapWaypoint : contains
+
+' AI System
+Entity ||--o| Agent : mayHave
+Agent ||--|| Behavior : uses
+Agent ||--o{ IAction : queues
+
+' Core Game Associations
+Rise ||--|| MonoGameHandler : manages
+Rise ||--|| SceneManager : manages
+Rise ||--|| UiManager : manages
+Rise ||--|| GraphicManager : manages
+Rise ||--|| SoundManager : manages
+Rise ||--|| ResourcesManager : manages
+Rise ||--|| Config : manages
+
+' Scene Management
+SceneManager ||--o{ Scene : manages
+Scene ||--|| Widget : contains
+
+' Game State Associations
+GameState ||--|| Camera : has
+GameState ||--|| World : has
+GameState ||--|| PlayerSession : has
+GameState ||--o{ EntitySystem : manages
+GameState ||--o{ Menu : shows
+
+' World Structure
+World ||--o{ Level : contains
+World ||--|| DayNightCycle : has
+Level ||--o{ Chunk : contains
+Chunk ||--o{ Entity : contains
+
+' Entity Framework
+Entity ||--|| EntityBlueprint : instanceOf
+Entity ||--o{ EntityComponent : contains
+Entity ||--|| Coordinates : hasPosition
+EntitySystem ||--o{ Entity : processes
+
+' Component System
+ComponentHealth ||--|| Entity : attachedTo
+ComponentInventory ||--|| ItemStorage : manages
+ComponentAttack ||--|| Entity : attachedTo
+ComponentMovable ||--|| Entity : attachedTo
+
+' Level and Tiles
+Level ||--o{ Tile : contains
+Tile ||--o{ TileComponent : has
+Tile ||--|| TileRender : uses
+
+' Items and Recipes
+Item ||--o{ ItemTag : has
+Recipe ||--o{ RecipeCost : requires
+ItemStorage ||--o{ Item : stores
+
+' UI Framework
+Widget ||--o{ Widget : children
+Layout ||--o{ Widget : arranges
+Menu ||--|| GameState : accesses
+WidgetList ||--o{ ListItem : contains
+
+' Particle System
+Level ||--|| ParticleSystem : has
+ParticleSystem ||--o{ Particle : manages
+
+' Generation System
+Generator ||--o{ LevelGenerator : uses
+LevelGenerator ||--o{ LevelFeature : applies
+Generator ||--o{ WorldFeature : applies
+
+' Player and Session
+PlayerSession ||--|| Player : represents
+Player ||--|| ComponentHealth : has
+Player ||--|| ComponentInventory : has
+
+' Minimap System
+Level ||--|| Minimap : has
+Minimap ||--o{ MinimapWaypoint : contains
+
+' AI System
+Entity ||--o| Agent : mayHave
+Agent ||--|| Behavior : uses
+Agent ||--o{ IAction : queues
+
+' Utility and Helper Associations
+Easing ||--|| EasingFunctions : uses
+CircleF ||--|| Vector2 : contains
+RectangleF ||--|| Vector2 : contains
+Spacing ||--|| Rectangle : modifies
+Spacing ||--|| RectangleF : modifies
+
+' Graphics Pipeline
+_SpriteAtlas ||--o{ _Sprite : contains
+SpriteSheet ||--o{ Sprite : creates
+GraphicManager ||--|| SpriteBatch : creates
+ParalaxeBackground ||--o{ ParalaxeLayer : layers
+
+' Storage and Serialization
+EntityStorage ||--|| Entity : serializes
+ChunkStorage ||--|| Chunk : serializes
+LevelStorage ||--|| Level : serializes
+WorldStorage ||--|| World : serializes
+PlayerStorage ||--|| PlayerSession : serializes
+
+' Component Interfaces
+ComponentHealth --|> IEntityComponentUpdatable : implements
+ComponentHealth --|> IEntityComponentSaveLoad : implements
+ComponentInventory --|> IEntityComponentSaveLoad : implements
+ComponentInventory --|> IEntityComponentOverlay : implements
+ComponentInventory --|> IEntityComponentUpdatable : implements
+Agent --|> IEntityComponentUpdatable : implements
+Agent --|> IEntityComponentOverlay : implements
+
+' Tile System
+TileComponent --|> IDrawableTileComponent : mayImplement
+TileComponent --|> IUpdatableTileComponent : mayImplement
+DamageTile --|> IDrawableTileComponent : implements
+Spread --|> IUpdatableTileComponent : implements
+
+' Rendering Chain
+Renderer --|> IEntityComponentDrawable : implements
+RendererSprite --|> Renderer : extends
+RendererCreature --|> Renderer : extends
+
+' Job System
+Job ||--|| IJobArguments : uses
+Job ||--|| ProgressRepporter : uses
+Jobs ||--o{ Job : manages
+
+' Input System
+Controller ||--o{ KeyBinding : manages
+LegacyInputManager ||--|| KeyboardState : tracks
+Pointing ||--|| MouseState : tracks
+
+' Platform System
+PlatformBase ||--|| PlatformFamily : has
+PlatformBase ||--o{ PlatformTextInputEventArg : generates
+
+' UI Style System
+Widget ||--|| Style : uses
+Style ||--|| Padding : contains
+Style ||--|| Border : contains
+Style ||--|| Margin : contains
+
+' Menu System
+Menu ||--|| Widget : extends
+MenuChest ||--|| WidgetItemContainer : uses
+MenuGamePaused ||--|| WidgetTabContainer : uses
+
+' Tab System
+WidgetTabContainer ||--o{ Tab : contains
+Tab ||--|| Layout : hasContent
+InventoryTab --|> Tab : extends
+
+' Resource Management
+Resources ||--o{ Texture2D : manages
+Resources ||--o{ SpriteFont : manages
+Resources ||--o{ SoundEffect : manages
+ResourcesManager ||--o{ Texture2D : caches
+
+' Generation Dependencies
+Generator ||--|| Noise : uses
+Generator ||--|| Random : uses
+LevelGenerator ||--|| LevelProperties : uses
+Terrain ||--o{ TerrainLayer : contains
+
+' Extension Methods
+SpritebatchExtension ||--|| SpriteBatch : extends
+RandomExtension ||--|| Random : extends
+MonoGameExtension ||--|| Texture2D : extends
+
+' Additional missing associations:
+
+' Sound System
+SoundManager ||--o{ SoundEffectInstance : manages
+SoundManager ||--|| Song : currentlyPlaying
+SoundEffectPool ||--o{ SoundEffect : contains
+
+' Camera and Rendering
+Camera ||--|| Entity : follows
+Camera ||--|| Matrix : transform
+SceneGameplay ||--|| Camera : uses
+
+' Debug and Logging
+Rise ||--|| DebugManager : manages
+Logger ||--|| LoggerLevel : uses
+
+' Config and Settings
+Config ||--|| Rise : configures
+MonoGameHandler ||--|| GraphicsDeviceManager : uses
+
+' Coordinates and Math
+Mathf ||--|| Vector2 : operates
+Collision ||--|| RectangleF : checks
+Geometry ||--o{ Vector2 : generates
+
+' Animation and Particles
+Particle ||--|| EasingFunctions : animates
+ParticleSystem ||--|| Vector2 : gravity
+
+' File I/O and Serialization
+JsonReader ||--|| Type : deserializes
+JsonWriter ||--|| Object : serializes
+
+' Platform Integration
+Rise ||--|| PlatformBase : platform
+DesktopPlatform --|> PlatformBase : implements
+
+@enduml

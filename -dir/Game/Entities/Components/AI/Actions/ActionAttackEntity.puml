@@ -1,0 +1,11 @@
+@startuml
+class ActionAttackEntity {
+    - <<readonly>> _taget : Entity
+    - <<readonly>> _range : float
+    + ActionAttackEntity(e:Entity, range:float)
+    + IsStillRunning(agent:Agent) : bool
+    + Perform(agent:Agent, gameTime:GameTime) : void
+    + DrawDebugInfo(agent:Agent, spriteBatch:SpriteBatch) : void
+}
+IAction <|-- ActionAttackEntity
+@enduml

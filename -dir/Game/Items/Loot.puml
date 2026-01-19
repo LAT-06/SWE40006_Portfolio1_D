@@ -1,0 +1,9 @@
+@startuml
+class Drop {
+    + Item : Item
+    + Chance : float
+    + Min : int
+    + Max : int
+    + Drop(item:Item, chance:float, min:int, max:int)
+}
+@enduml

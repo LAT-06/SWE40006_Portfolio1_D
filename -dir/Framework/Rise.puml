@@ -1,0 +1,30 @@
+@startuml
+class Rise <<static>> {
+    + {static} NoGraphic : bool <<get>> = false
+    + {static} BackgroundThread : ConcurrentQueue<Job>
+    + {static} GameLoopThread : ConcurrentQueue<Job>
+    + {static} Controller : Controller
+    + {static} Pointing : Pointing
+    + {static} Input : LegacyInputManager
+    + {static} Graphic : GraphicManager
+    + {static} Sound : SoundManager
+    + {static} Platform : PlatformBase
+    + {static} Debug : DebugManager
+    + {static} MonoGame : MonoGameHandler
+    + {static} Scene : SceneManager
+    + {static} Ui : UiManager
+    + {static} Resources : ResourcesManager
+    + {static} Rnd : Random
+    + {static} Config : Config
+    - {static} _startScene : Scene
+    - {static} _initializeAction : Action
+    + {static} InitializeNoGraphic(platform:PlatformBase) : void
+    + {static} Initialize(platform:PlatformBase) : void
+    + {static} Start(startScene:Scene, initializeAction:Action) : void
+    - {static} MonoGameOnInitialize(sender:object, eventArgs:EventArgs) : void
+    - {static} MonoGameOnLoadContent(sender:object, eventArgs:EventArgs) : void
+    - {static} MonoGameOnUnloadContent(sender:object, eventArgs:EventArgs) : void
+    - {static} MonoGameOnUpdate(sender:Microsoft.Xna.Framework.Game, gameTime:GameTime) : void
+    - {static} MonoGameOnDraw(sender:Microsoft.Xna.Framework.Game, gameTime:GameTime) : void
+}
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class RenderState {
+    + RenderBegin : Point
+    + RenderEnd : Point
+    + OnScreenEntities : EntityCollection
+    + AliveEntities : EntityCollection
+    + RenderState(renderBegin:Point, renderEnd:Point, onScreenEntities:EntityCollection, aliveEntities:EntityCollection)
+}
+@enduml

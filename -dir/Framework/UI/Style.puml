@@ -1,0 +1,18 @@
+@startuml
+class Style {
+    + {static} Idle : Style <<get>>
+    + {static} Focus : Style <<get>>
+    + {static} Over : Style <<get>>
+    + Padding : Padding <<get>> <<set>>
+    + Border : Border <<get>> <<set>>
+    + Margin : Margin <<get>> <<set>>
+    + Font : SpriteFont <<get>> <<set>>
+    + Accent : Color <<get>> <<set>>
+    + TextScale : float <<get>> <<set>>
+    + TextColor : Color <<get>> <<set>>
+    + BackgroundColor : Color <<get>> <<set>>
+    + Style()
+    + GetContent(rectangle:Rectangle) : Rectangle
+    + Draw(spriteBatch:SpriteBatch, destination:RectangleF) : void
+}
+@enduml

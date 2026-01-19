@@ -1,0 +1,14 @@
+@startuml
+class RandomExtension <<static>> {
+    + {static} NextFloat(rnd:Random, max:float) : float
+    + {static} NextFloat(rnd:Random) : float
+    + {static} NextFloatRange(rnd:Random, max:float) : float
+    + {static} NextFloatRange(rnd:Random) : float
+    + {static} NextVector2(random:Random, minX:int, maxX:int, minY:int, maxY:int) : Vector2
+    + {static} NextVector2(random:Random, min:int, max:int) : Vector2
+    + {static} Pick(rnd:Random, values:T[]) : T
+    + {static} Pick(rnd:Random, values:List<T>) : T
+    + {static} Shuffle(rng:Random, array:T[]) : void
+    + {static} NextString(rnd:Random, length:int, charset:string) : string
+}
+@enduml

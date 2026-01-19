@@ -1,0 +1,7 @@
+@startuml
+class MenuAddMinimapWaypoint {
+    + MenuAddMinimapWaypoint(gameState:GameState)
+    - AddWaypoint(name:string) : void
+}
+Menu <|-- MenuAddMinimapWaypoint
+@enduml

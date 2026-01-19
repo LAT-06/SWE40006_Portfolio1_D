@@ -1,0 +1,12 @@
+@startuml
+class LevelExtension <<static>> {
+    - {static} Swap(lhs:T, rhs:T) : void
+    + {static} IsValid(level:Level, x:int, y:int, w:int, h:int, needToBeEmpty:bool, AcceptedTiles:List<Tile>) : bool
+    + {static} IsEmpty(level:Level, x:int, y:int, w:int, h:int) : bool
+    + {static} ClearEntitiesAt(level:Level, x:int, y:int, w:int, h:int) : void
+    + {static} Rectangle(level:Level, x:int, y:int, w:int, h:int, tile:Tile) : void
+    + {static} FillRectangle(level:Level, rect:Rectangle, tile:Tile) : void
+    + {static} FillRectangle(level:Level, x:int, y:int, w:int, h:int, tile:Tile) : void
+    + {static} PlotLine(level:Level, x0:int, y0:int, x1:int, y1:int, tile:Tile) : void
+}
+@enduml

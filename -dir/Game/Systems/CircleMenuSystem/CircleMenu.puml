@@ -1,0 +1,19 @@
+@startuml
+enum CircleMenuState {
+    Visible,
+    FadingOut,
+    FadingIn,
+    Hidden,
+}
+class CircleMenu {
+    - _animation : float
+    + SelectedItem : int <<get>> <<set>>
+    + State : CircleMenuState <<get>> <<set>>
+    + Animation : float <<get>> <<set>>
+    + Opacity : float <<get>>
+    + Shown() : void
+    + Hide() : void
+    + UpdateAnimation(gameTime:GameTime) : void
+}
+EntityComponent <|-- CircleMenu
+@enduml

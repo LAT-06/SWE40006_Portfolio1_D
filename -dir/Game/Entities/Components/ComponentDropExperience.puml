@@ -1,0 +1,8 @@
+@startuml
+class ComponentDropExperience {
+    + OrbCount : int <<get>> <<set>>
+    + ComponentDropExperience(orbCount:int)
+    + Drop() : void
+}
+EntityComponent <|-- ComponentDropExperience
+@enduml

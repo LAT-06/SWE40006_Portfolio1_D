@@ -1,0 +1,6 @@
+@startuml
+class ComponentRider {
+    + Ride : Entity <<get>> <<set>>
+}
+EntityComponent <|-- ComponentRider
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+class CompoundFeature {
+    - _description : string
+    + Content : List<LevelFeature> <<get>> <<set>>
+    + CompoundFeature(description:string)
+    + <<override>> GetName() : string
+    + <<override>> GetProgress() : float
+    + <<override>> Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+LevelFeature <|-- CompoundFeature
+@enduml

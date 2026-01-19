@@ -1,0 +1,8 @@
+@startuml
+class LayoutFlow {
+    + Marging : int <<get>> <<set>> = 0
+    + Flow : LayoutFlowDirection <<get>> <<set>>
+    # <<override>> DoLayout() : void
+}
+Layout <|-- LayoutFlow
+@enduml

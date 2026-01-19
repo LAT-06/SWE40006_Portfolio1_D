@@ -1,0 +1,43 @@
+@startuml
+class Jobs <<static>> {
+    + {static} GenerateWorld : Job <<get>>
+    + {static} LoadWorld : Job <<get>>
+    + {static} SaveWorld : Job <<get>>
+}
+class ConnectToServerInfo {
+    + Port : int <<get>>
+    + Address : string <<get>>
+    + ConnectToServerInfo(address:string, port:int)
+}
+class StartServerInfo {
+    + Port : int <<get>>
+    + Slots : int <<get>>
+    + Address : string <<get>>
+    + StartServerInfo(path:string, address:string, port:int, slots:int)
+}
+class WorldGeneratorInfo {
+    + Generator : Generator <<get>>
+    + Seed : int <<get>>
+    + Path : string <<get>>
+    + WorldGeneratorInfo(path:string, seed:int, generator:Generator)
+}
+class WorldLoadInfo {
+    + Path : string <<get>>
+    + WorldLoadInfo(path:string)
+}
+class WorldSaveInfo {
+    + GameState : GameState <<get>>
+    + Path : string <<get>>
+    + WorldSaveInfo(path:string, gameState:GameState)
+}
+Jobs +-- ConnectToServerInfo
+IJobArguments <|-- ConnectToServerInfo
+Jobs +-- StartServerInfo
+WorldLoadInfo <|-- StartServerInfo
+Jobs +-- WorldGeneratorInfo
+IJobArguments <|-- WorldGeneratorInfo
+Jobs +-- WorldLoadInfo
+IJobArguments <|-- WorldLoadInfo
+Jobs +-- WorldSaveInfo
+IJobArguments <|-- WorldSaveInfo
+@enduml

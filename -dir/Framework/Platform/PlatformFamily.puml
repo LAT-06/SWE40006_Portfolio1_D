@@ -1,0 +1,7 @@
+@startuml
+enum PlatformFamily {
+    Desktop,
+    Mobile,
+    Console,
+}
+@enduml

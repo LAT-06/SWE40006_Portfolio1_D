@@ -1,0 +1,14 @@
+@startuml
+class WidgetItemContainer {
+    + Content : ItemStorage <<get>>
+    - _scrollOffset : int
+    + WidgetItemContainer(i:ItemStorage)
+    + SelectedItem : Item <<get>> <<set>>
+    + HighlightedItem : Item <<get>> <<set>> = null
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    - IsDown : bool = false
+    - _lastPoint : Point
+    + <<override>> Update(gameTime:GameTime) : void
+}
+Widget <|-- WidgetItemContainer
+@enduml

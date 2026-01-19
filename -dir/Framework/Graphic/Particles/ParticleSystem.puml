@@ -1,0 +1,13 @@
+@startuml
+class ParticleSystem {
+    + Gravity : Vector2 <<get>> <<set>>
+    - <<readonly>> _particles : List<Particle>
+    - _counter : int = 0
+    + EmiteAt(particle:Particle, x:float, y:float, ax:float, ay:float) : void
+    + EmiteAtAngle(particle:Particle, x:float, y:float, angle:float, acceleration:float) : void
+    + Clear() : void
+    + Count() : int
+    + Update(gameTime:GameTime) : void
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+@enduml

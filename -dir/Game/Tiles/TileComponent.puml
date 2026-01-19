@@ -1,0 +1,11 @@
+@startuml
+interface IDrawableTileComponent {
+    Draw(tile:Tile, spriteBatch:SpriteBatch, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+}
+interface IUpdatableTileComponent {
+    Update(tile:Tile, coords:Coordinates, data:Dictionary<string, object>, level:Level, gameTime:GameTime) : void
+}
+class TileComponent {
+    + AttachedTile : Tile <<get>> <<set>>
+}
+@enduml

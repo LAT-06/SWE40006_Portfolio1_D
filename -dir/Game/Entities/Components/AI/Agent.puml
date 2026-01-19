@@ -1,0 +1,22 @@
+@startuml
+enum AgentAbortReason {
+    None,
+    ImStuck,
+    PickedUp,
+    TagetLost,
+}
+class Agent {
+    - _behavior : Behavior
+    + ActionQueue : Queue<IAction> <<get>>
+    + CurrentAction : IAction <<get>>
+    + Agent(behavior:Behavior)
+    + IsBusy() : bool
+    + Flush() : void
+    + Abort(why:AgentAbortReason) : void
+    + Update(gameTime:GameTime) : void
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- Agent
+IEntityComponentUpdatable <|-- Agent
+IEntityComponentOverlay <|-- Agent
+@enduml

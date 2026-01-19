@@ -1,0 +1,29 @@
+@startuml
+class Maze {
+    + Cells : Cell[,]
+    + Doors : List<Door>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    - <<readonly>> _rnd : Random
+    + Maze(width:int, height:int, rnd:Random)
+    + GetDoor(cell0:Cell, cell1:Cell) : Door
+    + GetCell(p:Point) : Cell
+    + IsGenerated() : bool
+    - ExtendRegion(from:int, to:int, where:Point) : void
+    - Generate() : void
+}
+class Cell {
+    + Id : int <<get>> <<set>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Cell(id:int, x:int, y:int)
+}
+class Door {
+    + Open : bool <<get>> <<set>> = false
+    + Cell0 : Cell <<get>>
+    + Cell1 : Cell <<get>>
+    + Door(cell0:Cell, cell1:Cell)
+}
+Maze +-- Cell
+Maze +-- Door
+@enduml

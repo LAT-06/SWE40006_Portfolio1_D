@@ -1,0 +1,8 @@
+@startuml
+class FireParticles {
+    + FireParticles()
+    + {static} CreateFireParticle() : Particle
+    + <<override>> Update(entity:Entity, gameTime:GameTime) : void
+}
+EntityUpdateSystem <|-- FireParticles
+@enduml

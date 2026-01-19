@@ -1,0 +1,33 @@
+@startuml
+class GraphicManager {
+    - _pixel : Texture2D
+    - _fallbackTexture : Texture2D
+    - _graphicsDeviceManager : GraphicsDeviceManager
+    - _graphicsDevice : GraphicsDevice
+    + RenderTarget : RenderTarget2D[] <<get>>
+    + GraphicManager(graphicsDeviceManager:GraphicsDeviceManager, graphicsDevice:GraphicsDevice)
+    + GetPixel() : Texture2D
+    + GetFallbackTexture() : Texture2D
+    + Clear(clearColor:Color) : void
+    + SetFullscreen(width:int, height:int) : void
+    + SetFullscreen() : void
+    + SetWindowed() : void
+    + ResetRenderTargets() : void
+    + CreateSpriteBatch() : SpriteBatch
+    + CreateRenderTarget(width:int, height:int) : RenderTarget2D
+    + CreateFullscreenRenderTarget(id:int) : RenderTarget2D
+    + SetRenderTarget(renderTarget:RenderTarget2D) : void
+    + SetDefaultRenderTarget() : void
+    + SetScissor(rect:Rectangle) : void
+    + ResetScissor() : void
+    + GetWidth() : int
+    + GetHeight() : int
+    + GetSize() : Point
+    + GetCenter() : Point
+    + GetBound() : Rectangle
+    + SetSize(size:Point) : void
+    + SetSize(sx:int, sy:int) : void
+    + AllowUserResizing() : void
+    + HandleClientSizeChanged(sender:object, args:EventArgs) : void
+}
+@enduml

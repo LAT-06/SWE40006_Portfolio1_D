@@ -1,0 +1,9 @@
+@startuml
+abstract class Behavior {
+    + Agent : Agent <<get>> <<set>>
+    + <<virtual>> IaAborted(why:AgentAbortReason) : void
+    + <<virtual>> IaFinish() : void
+    + <<virtual>> Update(gameTime:GameTime) : void
+    + <<virtual>> DrawDebug(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+@enduml

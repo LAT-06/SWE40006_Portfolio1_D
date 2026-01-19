@@ -1,0 +1,29 @@
+@startuml
+class ComponentAttack {
+    + IsAttacking : bool <<get>>
+    + BaseDamages : float <<get>> <<set>> = 1f
+    + CanAttackTile : bool <<get>> <<set>> = true
+    + CanAttackEntities : bool <<get>> <<set>> = true
+    + AttackCooldown : double <<get>> <<set>> = 1
+    + HitBoxSize : int <<get>> <<set>> = 26
+    - _lastDirection : Direction
+    - _speedFactor : double = 1
+    - _timer : double
+    - _swingUP : Sprite
+    - _swingDown : Sprite
+    - _swingLeft : Sprite
+    - _swingRight : Sprite
+    + ComponentAttack()
+    + Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + Update(gameTime:GameTime) : void
+    + GetBaseDamages() : float
+    + GetDamages(weapon:Item, target:Entity) : float
+    + GetDamages(weapon:Item, tile:Tile) : float
+    + AttackEntity(weapon:Item, target:Entity) : bool
+    + AttackTile(weapon:Item, tilePosition:Coordinates) : bool
+    + Do(weapon:Item) : void
+}
+EntityComponent <|-- ComponentAttack
+IEntityComponentUpdatable <|-- ComponentAttack
+IEntityComponentDrawable <|-- ComponentAttack
+@enduml

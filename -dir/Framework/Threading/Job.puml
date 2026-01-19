@@ -1,0 +1,31 @@
+@startuml
+class Job {
+    - _progress : float = 0f
+    - _status : string = ""
+    - _job : JobHandler
+    - _args : IJobArguments
+    + Started : bool <<get>>
+    + Canceled : bool <<get>>
+    + Finished : bool <<get>>
+    +  <<event>> Finish : EventHandler 
+    +  <<event>> ProgressChanged : EventHandler 
+    +  <<event>> StatusChanged : EventHandler 
+    +  <<event>> Exception : EventHandler<Exception> 
+    + Result : object <<get>>
+    + Name : string <<get>>
+    + Status : string <<get>> <<set>>
+    + Progress : float <<get>> <<set>>
+    + Job(job:JobHandler)
+    + Job(name:string, job:JobHandler)
+    + {static} NewEmpty(name:string) : Job
+    + SetArguments(args:IJobArguments) : Job
+    + Start(async:bool) : Job
+    + ThrowIfCanceled() : void
+    + Cancel() : void
+    + Wait() : void
+    + Report(status:string) : void
+    + Report(progress:float) : void
+    + Log(level:LoggerLevel, msg:string) : void
+    + Then(action:EventHandler) : Job
+}
+@enduml

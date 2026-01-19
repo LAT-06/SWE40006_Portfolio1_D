@@ -1,0 +1,7 @@
+@startuml
+class PlayerStorage {
+    + Name : string <<get>> <<set>>
+    + Token : int <<get>> <<set>>
+    + Entity : EntityStorage <<get>> <<set>>
+}
+@enduml

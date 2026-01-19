@@ -1,0 +1,19 @@
+@startuml
+class _Sprite {
+    + Atlas : _SpriteAtlas <<get>>
+    + Name : string <<get>>
+    + Grid : Point <<get>>
+    + Bound : Rectangle <<get>>
+    + Size : Vector2 <<get>>
+    + X : int <<get>>
+    + Y : int <<get>>
+    + Width : int <<get>>
+    + Height : int <<get>>
+    + _Sprite(atlas:_SpriteAtlas, name:string, x:int, y:int, width:int, height:int)
+    + _Sprite(atlas:_SpriteAtlas, name:string, x:int, y:int, width:int, height:int, grid:Point)
+    + WithGrid(width:int, height:int) : _Sprite
+    + SubSprite(x:int, y:int) : _Sprite
+    + UpperHalf(split:float) : _Sprite
+    + BottomHalf(split:float) : _Sprite
+}
+@enduml

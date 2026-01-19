@@ -1,0 +1,6 @@
+@startuml
+class Chicken {
+    + Chicken()
+}
+Entity <|-- Chicken
+@enduml

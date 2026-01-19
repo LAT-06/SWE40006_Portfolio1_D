@@ -1,0 +1,9 @@
+@startuml
+class LevelStorage {
+    + Id : int <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Type : string <<get>> <<set>>
+    + Width : int <<get>> <<set>>
+    + Height : int <<get>> <<set>>
+}
+@enduml

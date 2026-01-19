@@ -1,0 +1,7 @@
+@startuml
+abstract class LevelFeature {
+    + {abstract} GetName() : string
+    + {abstract} GetProgress() : float
+    + {abstract} Apply(gen:Generator, levelGen:LevelGenerator, level:Level) : void
+}
+@enduml

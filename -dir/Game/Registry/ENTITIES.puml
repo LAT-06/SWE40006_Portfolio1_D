@@ -1,0 +1,31 @@
+@startuml
+class ENTITIES <<static>> {
+    + {static} GROUPE_CREATURE : Groupe<EntityBlueprint>
+    + {static} GROUPE_TREE : Groupe<EntityBlueprint>
+    + {static} GROUPE_SAVE_EXCUDED : Groupe<EntityBlueprint>
+    + {static} ITEM : EntityBlueprint
+    + {static} BELT : EntityBlueprint
+    + {static} BOAT : EntityBlueprint
+    + {static} CHEST : EntityBlueprint
+    + {static} CHIKEN : EntityBlueprint
+    + {static} CRAFTING_BENCH : EntityBlueprint
+    + {static} DOG : EntityBlueprint
+    + {static} FISH : EntityBlueprint
+    + {static} FLOWER : EntityBlueprint
+    + {static} FURNACE : EntityBlueprint
+    + {static} GRASS : EntityBlueprint
+    + {static} PLAYER : EntityBlueprint
+    + {static} STAIRES : EntityBlueprint
+    + {static} TNT : EntityBlueprint
+    + {static} TORCH : EntityBlueprint
+    + {static} LANTERN : EntityBlueprint
+    + {static} TREE : EntityBlueprint
+    + {static} ZOMBIE : EntityBlueprint
+    + {static} XPORB : EntityBlueprint
+    + {static} Initialize() : void
+    - {static} _blueprintLibrary : Dictionary<string, EntityBlueprint>
+    + {static} RegisterEntityBlueprint(blueprint:EntityBlueprint) : EntityBlueprint
+    + {static} Construct(name:string) : Entity
+    + {static} GetBlueprint(name:string) : EntityBlueprint
+}
+@enduml

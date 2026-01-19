@@ -1,0 +1,18 @@
+@startuml
+class ComponentEnergy {
+    + Value : float <<get>> <<set>> = 10f
+    + MaxValue : float <<get>> <<set>> = 10f
+    + ValuePercent : float <<get>>
+    + EnableNaturalRegeneration : bool <<get>> <<set>> = true
+    + Regeneration : float <<get>> <<set>> = 0.01f
+    + MaxRegeneration : float <<get>> <<set>> = 1f
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+    + Update(gameTime:GameTime) : void
+    + Restore() : void
+    + Reduce(value:float) : bool
+}
+EntityComponent <|-- ComponentEnergy
+IEntityComponentUpdatable <|-- ComponentEnergy
+IEntityComponentSaveLoad <|-- ComponentEnergy
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+abstract class Layout {
+    + Children : List<Widget> <<get>> <<set>>
+    + <<override>> RefreshLayout() : void
+    # {abstract} DoLayout() : void
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+    + <<override>> Update(gameTime:GameTime) : void
+    + AddChild(child:T) : Layout
+    + AddChildren(children:Widget[]) : Layout
+}
+Widget <|-- Layout
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+class "GroupeDamage`1"<TGroupe> {
+    + Groupe : Groupe<TGroupe> <<get>>
+    + Damages : float <<get>>
+    + GroupeDamage(groupe:Groupe<TGroupe>, damages:float)
+}
+class DamageTag {
+    + BaseEntityDamage : float <<get>>
+    + BaseTileDamage : float <<get>>
+    + PerEntityDamage : List<GroupeDamage<EntityBlueprint>> <<get>> <<set>>
+    + PerTileDamages : List<GroupeDamage<Tile>> <<get>> <<set>>
+    + DamageTag(dmg:float, dmgTile:float)
+    + GetDamages(e:Entity) : float
+    + GetDamages(t:Tile) : float
+}
+ItemTag <|-- DamageTag
+@enduml

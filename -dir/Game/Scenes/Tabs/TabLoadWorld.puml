@@ -1,0 +1,11 @@
+@startuml
+class ListItemWorld {
+    + WorldPath : string <<get>>
+    + ListItemWorld(worldName:string, worldPath:string)
+}
+class TabLoadWorld {
+    + TabLoadWorld()
+}
+ListItemText <|-- ListItemWorld
+Tab <|-- TabLoadWorld
+@enduml

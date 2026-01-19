@@ -1,0 +1,11 @@
+@startuml
+class EntityStorage {
+    + Type : string <<get>> <<set>>
+    + Data : Dictionary<string, object> <<get>> <<set>>
+    + EntityStorage(type:string)
+    + EntityStorage(type:string, data:Dictionary<string, object>)
+    <<internal>> ValueOf(name:string, defaultValue:T) : T
+    + Value(name:string, value:T) : void
+    + ConstructEntity() : Entity
+}
+@enduml

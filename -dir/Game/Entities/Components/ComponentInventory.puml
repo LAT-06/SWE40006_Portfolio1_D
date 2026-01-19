@@ -1,0 +1,23 @@
+@startuml
+class ComponentInventory {
+    - _lastAdded : Item
+    - _addedTimer : double = 0
+    - _ix : float
+    - _iy : float
+    - _alowPickUp : bool = false
+    + HasPickup : bool <<get>>
+    + PickupOffset : float = 16f
+    + ComponentInventory(slotCount:int)
+    + Content : ItemStorage <<get>>
+    + AlowPickUp : bool <<get>> <<set>>
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+    + Pickup(item:Item) : bool
+    + Update(gameTime:GameTime) : void
+    + Overlay(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+EntityComponent <|-- ComponentInventory
+IEntityComponentSaveLoad <|-- ComponentInventory
+IEntityComponentOverlay <|-- ComponentInventory
+IEntityComponentUpdatable <|-- ComponentInventory
+@enduml

@@ -1,0 +1,6 @@
+@startuml
+class SaveTab {
+    + SaveTab(gameState:GameState)
+}
+Tab <|-- SaveTab
+@enduml

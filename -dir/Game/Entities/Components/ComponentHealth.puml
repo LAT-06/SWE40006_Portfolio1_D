@@ -1,0 +1,33 @@
+@startuml
+class ComponentHealth <<sealed>> {
+    - _knckbckX : float
+    - _knckbckY : float
+    - _coolDown : float
+    + Invicible : bool <<get>> <<set>> = false
+    + ShowHealthBar : bool <<get>> <<set>> = true
+    + TakeKnockback : bool <<get>> <<set>> = true
+    + NaturalRegeneration : bool <<get>> <<set>> = false
+    + NaturalregenerationSpeed : double <<get>> <<set>> = 1.0
+    + Value : float <<get>>
+    + MaxValue : float <<get>>
+    + ValuePercent : float <<get>>
+    +  <<event>> Killed : EventHandler 
+    +  <<event>> HurtedByTile : GetHurtByTileHandler 
+    +  <<event>> HurtedByEntity : GetHurtByEntityHandle 
+    + ComponentHealth(maxHealth:float)
+    + OnGameSave(store:EntityStorage) : void
+    + OnGameLoad(store:EntityStorage) : void
+    + Update(gameTime:GameTime) : void
+    + Hurt(entity:Entity, damages:float, knockback:bool) : void
+    + Hurt(entity:Entity, damages:float, attackDirection:Direction) : void
+    + Hurt(entity:Entity, damages:float, knockbackX:float, knockbackY:float) : void
+    + Hurt(tile:Tile, damages:float, tX:int, tY:int) : void
+    + Heal(entity:Entity, damages:float, attackDirection:Direction) : void
+    + Heal(tile:Tile, damages:float, tileX:int, tileY:int) : void
+    + Restore() : void
+    + Die() : void
+}
+EntityComponent <|-- ComponentHealth
+IEntityComponentUpdatable <|-- ComponentHealth
+IEntityComponentSaveLoad <|-- ComponentHealth
+@enduml

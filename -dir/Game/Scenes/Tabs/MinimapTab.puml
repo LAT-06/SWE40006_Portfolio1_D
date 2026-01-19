@@ -1,0 +1,6 @@
+@startuml
+class MinimapTab {
+    + MinimapTab(gameState:GameState)
+}
+InventoryTab <|-- MinimapTab
+@enduml

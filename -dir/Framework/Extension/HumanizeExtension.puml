@@ -1,0 +1,5 @@
+@startuml
+class HumanizeExtension <<static>> {
+    + {static} Humanize(timeSpan:TimeSpan) : string
+}
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class WidgetImage {
+    + Picture : Texture2D <<get>> <<set>> = null
+    + <<override>> Draw(spriteBatch:SpriteBatch, gameTime:GameTime) : void
+}
+Widget <|-- WidgetImage
+@enduml

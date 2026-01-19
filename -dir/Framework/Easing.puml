@@ -1,0 +1,69 @@
+@startuml
+enum EasingFunctions {
+    Linear,
+    QuadraticEaseIn,
+    QuadraticEaseOut,
+    QuadraticEaseInOut,
+    CubicEaseIn,
+    CubicEaseOut,
+    CubicEaseInOut,
+    QuarticEaseIn,
+    QuarticEaseOut,
+    QuarticEaseInOut,
+    QuinticEaseIn,
+    QuinticEaseOut,
+    QuinticEaseInOut,
+    SineEaseIn,
+    SineEaseOut,
+    SineEaseInOut,
+    CircularEaseIn,
+    CircularEaseOut,
+    CircularEaseInOut,
+    ExponentialEaseIn,
+    ExponentialEaseOut,
+    ExponentialEaseInOut,
+    ElasticEaseIn,
+    ElasticEaseOut,
+    ElasticEaseInOut,
+    BackEaseIn,
+    BackEaseOut,
+    BackEaseInOut,
+    BounceEaseIn,
+    BounceEaseOut,
+    BounceEaseInOut,
+}
+class Easing <<static>> {
+    + {static} Interpolate(p:float, function:EasingFunctions) : float
+    + {static} Linear(p:float) : float
+    + {static} QuadraticEaseIn(p:float) : float
+    + {static} QuadraticEaseOut(p:float) : float
+    + {static} QuadraticEaseInOut(p:float) : float
+    + {static} CubicEaseIn(p:float) : float
+    + {static} CubicEaseOut(p:float) : float
+    + {static} CubicEaseInOut(p:float) : float
+    + {static} QuarticEaseIn(p:float) : float
+    + {static} QuarticEaseOut(p:float) : float
+    + {static} QuarticEaseInOut(p:float) : float
+    + {static} QuinticEaseIn(p:float) : float
+    + {static} QuinticEaseOut(p:float) : float
+    + {static} QuinticEaseInOut(p:float) : float
+    + {static} SineEaseIn(p:float) : float
+    + {static} SineEaseOut(p:float) : float
+    + {static} SineEaseInOut(p:float) : float
+    + {static} CircularEaseIn(p:float) : float
+    + {static} CircularEaseOut(p:float) : float
+    + {static} CircularEaseInOut(p:float) : float
+    + {static} ExponentialEaseIn(p:float) : float
+    + {static} ExponentialEaseOut(p:float) : float
+    + {static} ExponentialEaseInOut(p:float) : float
+    + {static} ElasticEaseIn(p:float) : float
+    + {static} ElasticEaseOut(p:float) : float
+    + {static} ElasticEaseInOut(p:float) : float
+    + {static} BackEaseIn(p:float) : float
+    + {static} BackEaseOut(p:float) : float
+    + {static} BackEaseInOut(p:float) : float
+    + {static} BounceEaseIn(p:float) : float
+    + {static} BounceEaseOut(p:float) : float
+    + {static} BounceEaseInOut(p:float) : float
+}
+@enduml

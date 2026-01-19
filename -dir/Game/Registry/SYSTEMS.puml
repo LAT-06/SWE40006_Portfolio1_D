@@ -1,0 +1,9 @@
+@startuml
+class SYSTEMS <<static>> {
+    + {static} Systems : List<EntitySystem> <<get>>
+    + {static} UpdateSystems : List<EntityUpdateSystem> <<get>>
+    + {static} DrawSystems : List<EntityDrawSystem> <<get>>
+    + {static} Register() : void
+    + {static} Initialize() : void
+}
+@enduml

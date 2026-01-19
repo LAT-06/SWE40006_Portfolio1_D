@@ -1,0 +1,25 @@
+@startuml
+class TILES <<static>> {
+    - {static} _tiles : Dictionary<string, Tile>
+    + {static} GROUPE_SOIL : Groupe<Tile>
+    + {static} GROUPE_ROCK : Groupe<Tile>
+    + {static} GROUPE_WOOD : Groupe<Tile>
+    + {static} DIRT : Tile
+    + {static} GRASS : Tile
+    + {static} IRON_ORE : Tile
+    + {static} ROCK : Tile
+    + {static} SAND : Tile
+    + {static} VOID : Tile
+    + {static} WATER : Tile
+    + {static} WOOD_FLOOR : Tile
+    + {static} WOOD_WALL : Tile
+    + {static} RegisterTile(tile:Tile) : Tile
+    + {static} GetTile(name:string) : Tile
+    + {static} GetTiles() : List<Tile>
+    + {static} Initialize() : void
+    + {static} AttachRender() : void
+    + {static} AttachTags() : void
+    + {static} GetIDToName() : Dictionary<string, string>
+    + {static} GetTileToID() : Dictionary<Tile, int>
+}
+@enduml

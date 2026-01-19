@@ -1,0 +1,11 @@
+@startuml
+class ResourcesManager {
+    - <<readonly>> _fontCache : Dictionary<string, SpriteFont>
+    - <<readonly>> _textureCache : Dictionary<string, Texture2D>
+    + GetSoundEffect(name:string) : SoundEffect
+    + GetSong(name:string) : Song
+    + GetSpriteFont(name:string) : SpriteFont
+    + GetTexture(name:string) : Texture2D
+    + GetImage(name:string) : Texture2D
+}
+@enduml

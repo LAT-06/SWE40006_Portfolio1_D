@@ -1,0 +1,6 @@
+@startuml
+class LiquideTile {
+    + <<override>> CanPassThrought(entity:Entity) : bool
+}
+SolideTile <|-- LiquideTile
+@enduml

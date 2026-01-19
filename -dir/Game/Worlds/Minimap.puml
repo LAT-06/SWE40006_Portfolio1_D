@@ -1,0 +1,19 @@
+@startuml
+class MinimapWaypoint {
+    + X : int <<get>> <<set>>
+    + Y : int <<get>> <<set>>
+    + Icon : int <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + MinimapWaypoint()
+    + MinimapWaypoint(coordinates:Coordinates, icon:int, name:string)
+}
+class Minimap {
+    - _level : Level
+    + Texture : Texture2D <<get>>
+    + Waypoints : List<MinimapWaypoint> <<get>> <<set>>
+    + Minimap(level:Level)
+    + Reveal(coords:Coordinates) : void
+    + LoadFromFile(fileName:string) : void
+    + SaveToFile(fileName:string) : void
+}
+@enduml

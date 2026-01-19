@@ -1,0 +1,16 @@
+@startuml
+class TileConnection {
+    + Up : bool
+    + Down : bool
+    + Left : bool
+    + Right : bool
+    + UpLeft : bool
+    + UpRight : bool
+    + DownLeft : bool
+    + DownRight : bool
+    + Tile : Tile
+    + TileConnection(tile:Tile, u:bool, d:bool, l:bool, r:bool, ul:bool, ur:bool, dl:bool, dr:bool)
+    + ToByte() : byte
+    + {static} conv : Dictionary<int, byte>
+}
+@enduml

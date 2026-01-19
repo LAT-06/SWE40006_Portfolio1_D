@@ -1,0 +1,9 @@
+@startuml
+class DroppableTile {
+    + Items : List<Drop> <<get>> <<set>>
+    + DroppableTile()
+    + DroppableTile(items:Drop[])
+    + Drop(coords:Coordinates, level:Level) : void
+}
+TileComponent <|-- DroppableTile
+@enduml

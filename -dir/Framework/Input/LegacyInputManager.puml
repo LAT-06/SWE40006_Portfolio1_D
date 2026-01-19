@@ -1,0 +1,12 @@
+@startuml
+class LegacyInputManager {
+    - _oldKeyboardState : KeyboardState
+    - _newKeyboardState : KeyboardState
+    + Initialize() : void
+    + Update(gameTime:GameTime) : void
+    + AnyKeyDown() : bool
+    + KeyUp(key:Keys) : bool
+    + KeyDown(key:Keys) : bool
+    + KeyTyped(key:Keys) : bool
+}
+@enduml
